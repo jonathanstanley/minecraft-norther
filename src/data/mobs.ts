@@ -73,7 +73,7 @@ export const mobs: Mob[] = [
   { current: "Creeper", proposed: "Skunk", concept: "Already said. Same fuse and blast. Stink instead of hiss.", role: "Gunpowder. Music discs if killed by a skeleton.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
   { current: "Elder Guardian", proposed: "Frost Narwhal", concept: "Same mining fatigue and monument fight.", role: "Wet sponge. Mining fatigue. Tide trim.", hostile: "Always hostile.", creep: 6, group: "Hostile" },
   { current: "Endermite", proposed: "Snow Mite", concept: "Same pearl spawn and short life.", role: "", hostile: "Always hostile.", creep: 5, group: "Hostile" },
-  { current: "Evoker", proposed: "Nutcracker Captain", concept: "Same fangs, vexes, and totem.", role: "Only source of the totem of undying.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
+  { current: "Evoker", proposed: "Mayor", concept: "Same fangs, aides, and badge. No spells.", role: "Only source of the totem of undying.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
   { current: "Frostbite", proposed: "Snowball Kid", concept: "Frostbite as a name was rejected. Same ice balls and freezing.", role: "Ice balls. Freezing effect.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
   { current: "Ghast", proposed: "Cloud Puff", concept: "Same flying blast. Cloud, not a ghost.", role: "Ghast tears. Regeneration and end crystals.", hostile: "Always hostile.", creep: 7, group: "Hostile" },
   { current: "Guardian", proposed: "Ice Fish", concept: "Same laser and monument.", role: "Prismarine shards and crystals.", hostile: "Always hostile.", creep: 5, group: "Hostile" },
@@ -90,10 +90,10 @@ export const mobs: Mob[] = [
   { current: "Skeleton", proposed: "Nutcracker Archer", concept: "Same bow. Toy soldier, not bones.", role: "Bones and arrows.", hostile: "Always hostile.", creep: 9, group: "Hostile" },
   { current: "Slime", proposed: "Slime", concept: "Already said to keep. Mild fantasy, not evil.", role: "Slimeballs.", hostile: "Always hostile.", creep: 3, group: "Hostile" },
   { current: "Stray", proposed: "Snowy Lookout", concept: "Same slowness arrows.", role: "Slowness arrows.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
-  { current: "Vex", proposed: "Tin Sprite", concept: "Same flying summon.", role: "Summoned by evokers.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
+  { current: "Vex", proposed: "Campaign Aide", concept: "Same flying helper. Called in by the mayor.", role: "Summoned by evokers.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
   { current: "Vindicator", proposed: "Toy Soldier", concept: "Same axe and raids.", role: "Raid axe attacker.", hostile: "Always hostile.", creep: 7, group: "Hostile" },
   { current: "Warden", proposed: "Cave Guardian", concept: "Same vibration hunt. Guardian, not a horror monster.", role: "Sculk catalyst.", hostile: "Always hostile. Hunts by sound and vibration.", creep: 8, group: "Hostile" },
-  { current: "Witch", proposed: "Winter Herbalist", concept: "Same potions. Listed as imaginary evil to replace.", role: "Potion ingredients.", hostile: "Always hostile.", creep: 9, group: "Hostile" },
+  { current: "Witch", proposed: "Politician", concept: "Same bottles and drinks. Campaign costume, not a spellcaster.", role: "Potion ingredients.", hostile: "Always hostile.", creep: 9, group: "Hostile" },
   { current: "Wither Skeleton", proposed: "Nutcracker Royal Guard", concept: "Already said. Same sword and wither effect.", role: "Wither skeleton skulls. Needed to summon the wither.", hostile: "Always hostile.", creep: 10, group: "Hostile" },
   { current: "Zoglin", proposed: "Toy Hog", concept: "Same rampage after leaving the dimension. Toy hog look only.", role: "", hostile: "Always hostile.", creep: 8, group: "Hostile" },
   { current: "Zombie", proposed: "Toy Walker", concept: "Same night chase. Toy walker. Can still infect villagers.", role: "Can infect villagers.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
@@ -101,7 +101,7 @@ export const mobs: Mob[] = [
   { current: "Ender Dragon", proposed: "Aurora Dragon", concept: "Same End fight.", role: "End fight. Dragon egg. Exit portal.", hostile: "Boss fight.", creep: 6, group: "Boss" },
   { current: "Wither", proposed: "Frost King", concept: "Same summon and star. Listed as something to remove as imaginary evil.", role: "Only source of the nether star. Beacons.", hostile: "Boss fight.", creep: 10, group: "Boss" },
   { current: "Giant", proposed: "Giant Toy Walker", concept: "Unused giant zombie. Same unused body, toy costume.", role: "", hostile: "Unused. Would be hostile.", creep: 8, group: "Unused" },
-  { current: "Illusioner", proposed: "Toy Illusionist", concept: "Unused illager. Same unused spells.", role: "", hostile: "Unused. Would be hostile.", creep: 8, group: "Unused" },
+  { current: "Illusioner", proposed: "Rival Candidate", concept: "Unused. Same unused fight. Doubles and blindness stay. No spells.", role: "", hostile: "Unused. Would be hostile.", creep: 8, group: "Unused" },
 ];
 
 export const slug = (name: string) => name.toLowerCase().replaceAll(" ", "-");

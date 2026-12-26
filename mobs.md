@@ -12,6 +12,7 @@
 - Pigmen can be elves or snowmen.
 - Blaze can become Jack Frost.
 - Wither skeleton can become a nutcracker / royal guard, with the same actions and effect.
+- No magic, illusions, or spells. Witch, evoker, vex, and illusioner can be politicians. Chemist and doctor are the other ideas.
 
 ## Not decided
 
