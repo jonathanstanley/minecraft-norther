@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+*.pem
+node_modules/
+
+# Local T3 preview pages with machine-specific image paths
+*.html
