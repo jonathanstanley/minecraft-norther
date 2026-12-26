@@ -4,22 +4,27 @@ Kid-friendly presentation pass for Minecraft. Same fights, same terrain, same pr
 
 This repo is the decision record. Implementation comes after the locked items stay stable.
 
-## How to use this repo
+## Where decisions live
 
-- [DECISIONS.md](DECISIONS.md) is the itemized source of truth.
-- Each decision has an ID, status, date, and the rule it sets.
-- New choices get a new ID. Old choices stay in the log if they were later changed.
-- [OPEN.md](OPEN.md) lists questions that are not decided yet.
-- [docs/reference](docs/reference) holds the mockups that decisions point at.
+Decisions are split by topic in [decisions/](decisions/).
+
+- Language: [decisions/language](decisions/language/)
+- Death messages: [decisions/language/death-messages.md](decisions/language/death-messages.md)
+- Mob names: [decisions/language/mob-names.md](decisions/language/mob-names.md)
+- Open questions: [decisions/open.md](decisions/open.md)
+- Mockups: [docs/reference](docs/reference)
 
 ## Status key
 
 | Status | Meaning |
 |---|---|
 | Locked | Current rule. Follow it. |
+| Locked direction | Chosen in conversation, full roster not finished. |
+| Proposed | Suggested wording, waiting for review. |
 | Open | Not decided yet. |
 | Rejected | Considered and turned down. |
-| Superseded | Was decided, then replaced by a later ID. |
+| Superseded | Was decided, then replaced. |
+| Keep | Vanilla text or name stays. |
 
 ## Current build rule
 
