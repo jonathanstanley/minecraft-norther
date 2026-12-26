@@ -3,15 +3,15 @@ import Layout from "../layouts/Layout.astro";
 import Filters from "../components/Filters.astro";
 
 const undead = [
-  ["Zombie", "Night walker. Can infect villagers."],
+  ["Zombie", "Night chase. Can infect villagers."],
   ["Zombie Villager", "Same cure loop."],
-  ["Husk", "Desert zombie. Hunger on hit."],
+  ["Husk", "Desert night walker. Hunger on hit."],
   ["Drowned", "Water hunter. Trident."],
   ["Zombified Piglin", "Same group-anger rule."],
-  ["Zombie Horse", "Undead horse mount."],
-  ["Camel Husk", "Undead camel mount."],
+  ["Zombie Horse", "Horse mount. Same spawn and ride rules."],
+  ["Camel Husk", "Camel mount. Husk jockeys."],
   ["Zombie Nautilus", "Mount for drowned."],
-  ["Zoglin", "Hoglin after leaving the dimension."],
+  ["Zoglin", "Hoglin after leaving the dimension. Same rampage."],
   ["Giant", "Unused giant zombie."],
 ];
 
@@ -20,18 +20,18 @@ const bones = [
   ["Stray", "Slowness arrows."],
   ["Bogged", "Poison arrows."],
   ["Parched", "Weakness arrows."],
-  ["Wither Skeleton", "Sword. Rare head drop used to summon the wither."],
-  ["Skeleton Horse", "Skeleton trap mount."],
-  ["Wither", "Summoned with three wither skeleton heads. Nether star."],
+  ["Wither Skeleton", "Sword. Rare hat drop used to summon the wither."],
+  ["Skeleton Horse", "Trap mount. Same trap and riders."],
+  ["Wither", "Summoned with three royal guard hats. Nether star."],
 ];
 ---
 <Layout title="Theme ideas">
   <h1>Theme ideas</h1>
-  <p>None of these are chosen. Same fights, drops, and recipes. Only the look and words change.</p>
+  <p>None of these are chosen. Same fights, drops, recipes, and effects. Only the look and words change.</p>
   <Filters current="themes" />
 
   <h2>Dead and zombified</h2>
-  <p>These currently read as undead. A shared theme would make the night set feel like one family.</p>
+  <p>These currently read as undead. The names below use plain costume words.</p>
   <table class="ideas">
     <thead>
       <tr><th>Current</th><th>What stays</th></tr>
@@ -50,38 +50,58 @@ const bones = [
     <tbody>
       <tr>
         <td>Toy / wind-up</td>
-        <td>Wind-up Walker, Wind-up Villager, Dusty Wind-up, Soaked Wind-up, Wind-up Elf, Wind-up Horse</td>
-        <td>Painted wood or tin. A key in the back. They keep walking because the spring is still going.</td>
+        <td>Wind-up Walker, Toy Villager, Desert Wind-up, Sailor Wind-up, Wind-up Elf, Toy Unicorn</td>
+        <td>Painted wood or tin. Same AI and effects. A unicorn horn is decoration only.</td>
       </tr>
       <tr>
         <td>Silly</td>
-        <td>Silly Walker, Dizzy Villager, Dusty Goof, Soaked Goof, Dizzy Elf, Goofy Horse</td>
-        <td>Same bodies, goofy faces, mismatched clothes. Harmless-looking, still dangerous.</td>
-      </tr>
-      <tr>
-        <td>Sleepy / worn out</td>
-        <td>Night Wanderer, Sleepy Villager, Dusty Traveler, Soaked Sailor, Tired Horse</td>
-        <td>Current table direction. Tired people and animals, not corpses.</td>
+        <td>Silly Walker, Silly Villager, Desert Goof, Sailor Goof, Silly Elf, Toy Unicorn</td>
+        <td>Same bodies, brighter faces, mismatched clothes. Still dangerous.</td>
       </tr>
       <tr>
         <td>Clockwork</td>
-        <td>Clockwork Walker, Clockwork Villager, Sandy Clockwork, Rusty Clockwork, Clockwork Elf</td>
+        <td>Clockwork Walker, Clockwork Villager, Desert Clockwork, Sailor Clockwork, Clockwork Elf</td>
         <td>Gears and tin. Fits a workshop Norther. Can share a look with copper golems.</td>
       </tr>
       <tr>
-        <td>Stuffed / ragdoll</td>
-        <td>Stuffed Walker, Yarn Villager, Dusty Doll, Soaked Doll, Stuffed Elf, Stuffed Horse</td>
-        <td>Cloth and stuffing. Soft look. Drops can be cloth scraps that still craft the same items.</td>
+        <td>Stuffed</td>
+        <td>Stuffed Walker, Yarn Villager, Desert Doll, Sailor Doll, Stuffed Elf, Stuffed Unicorn</td>
+        <td>Cloth and stitching. Soft look. Drops can be cloth scraps that still craft the same items.</td>
       </tr>
       <tr>
         <td>Costume party</td>
-        <td>Costume Walker, Costume Villager, Dusty Costume, Soaked Costume, Elf Costume</td>
-        <td>Kids or villagers in night costumes. The costume is the scary part, not the person.</td>
+        <td>Costume Walker, Costume Villager, Desert Costume, Sailor Costume, Elf Costume</td>
+        <td>Kids or villagers in night costumes. The costume is the night look.</td>
       </tr>
       <tr>
-        <td>Snow-day clothes</td>
-        <td>Bundled Walker, Bundled Villager, Dusty Coat, Soaked Coat, Snowsuit Elf</td>
-        <td>Ordinary people in heavy winter clothes. Works in the Overworld without a toy look.</td>
+        <td>Winter clothes</td>
+        <td>Night Walker, Village Walker, Desert Walker, Sailor, Snowsuit Elf</td>
+        <td>People in winter clothes. Works in the Overworld without a toy look.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Toy horse and toy unicorn</h2>
+  <p>Two horse mobs need two names. The split is look only.</p>
+  <table class="ideas">
+    <thead>
+      <tr><th>Current</th><th>Idea</th><th>What stays</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Skeleton Horse</td>
+        <td>Toy Horse</td>
+        <td>Same trap, same riders, same speed and health.</td>
+      </tr>
+      <tr>
+        <td>Zombie Horse</td>
+        <td>Toy Unicorn</td>
+        <td>Same spawn, same ride, same health. The horn does not add a new attack.</td>
+      </tr>
+      <tr>
+        <td>Horse</td>
+        <td>Horse</td>
+        <td>Unchanged. The toy pair stays separate from ordinary horses.</td>
       </tr>
     </tbody>
   </table>
@@ -106,33 +126,33 @@ const bones = [
     <tbody>
       <tr>
         <td>Nutcracker guards</td>
-        <td>Nutcracker Archer, Snowy Nutcracker, Holly Nutcracker, Dry Nutcracker, Nutcracker Royal Guard, Nutcracker Horse</td>
+        <td>Nutcracker Archer, Snowy Nutcracker, Holly Nutcracker, Desert Nutcracker, Nutcracker Royal Guard, Toy Horse</td>
         <td>Toy soldiers with a shared uniform. Variants keep bow, frost, poison, weakness, and sword. Broken pieces smash into bone meal. Skulls become collectible nutcracker hats.</td>
       </tr>
       <tr>
         <td>Wooden toy soldiers</td>
-        <td>Toy Archer, Snowy Toy Archer, Holly Toy Archer, Dry Toy Archer, Toy Captain, Toy Horse</td>
+        <td>Toy Archer, Snowy Toy Archer, Holly Toy Archer, Desert Toy Archer, Toy Captain, Toy Horse</td>
         <td>Same family as nutcrackers, less Christmas-specific. Pieces still smash into bone meal.</td>
       </tr>
       <tr>
         <td>Marionettes</td>
-        <td>Marionette Archer, Frost Marionette, Holly Marionette, Dry Marionette, Royal Marionette</td>
+        <td>Marionette Archer, Frost Marionette, Holly Marionette, Desert Marionette, Royal Marionette</td>
         <td>Visible strings. Same ranged roles. Drop wooden limbs.</td>
       </tr>
       <tr>
         <td>Ice statues</td>
-        <td>Ice Archer, Frost Statue, Holly Statue, Dry Statue, Palace Ice Guard</td>
+        <td>Ice Archer, Frost Statue, Holly Statue, Desert Statue, Palace Ice Guard</td>
         <td>Carved ice. Fits the Norther. Drops ice chips that still craft bone meal if the recipe stays.</td>
       </tr>
       <tr>
         <td>Snow figures</td>
-        <td>Snow Archer, Packed Snow Archer, Holly Snow Archer, Dry Snow Archer, Snow Guard</td>
-        <td>Stick arms and coal smiles. Soft winter look. Less military than nutcrackers.</td>
+        <td>Snow Archer, Packed Snow Archer, Holly Snow Archer, Desert Snow Archer, Snow Guard</td>
+        <td>Stick arms and coal smiles. Soft winter look.</td>
       </tr>
       <tr>
         <td>Tin wind-ups</td>
-        <td>Tin Archer, Snowy Tin Archer, Holly Tin Archer, Dry Tin Archer, Tin Royal Guard</td>
-        <td>Matches a wind-up undead theme, so night mobs share one toy language.</td>
+        <td>Tin Archer, Snowy Tin Archer, Holly Tin Archer, Desert Tin Archer, Tin Royal Guard</td>
+        <td>Matches a wind-up night theme, so those mobs share one toy language.</td>
       </tr>
     </tbody>
   </table>
