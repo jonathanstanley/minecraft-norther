@@ -7,13 +7,18 @@ Kid-friendly Minecraft presentation notes.
 The mob list is an Astro site:
 
 - Local: `bun install && bun run dev`
+- 3D originals come from `public/vanilla/`, copied from the local Horizon 26.4.1 files
+- Pack rebuild: `bun run pack`
+- Horizon trial instance: `Norther`
 - Live: https://jonathanstanley.github.io/minecraft-norther/
+- Wording: `/wording/` has death messages, advancements, subtitles, effects, and screens. Block, item, place, and mob names stay on the asset and mob catalogs.
 
 ## Notes
 
-- [language/death-messages.md](language/death-messages.md)
-- [language/place-names.md](language/place-names.md)
+- Site data in `src/data/` is the source of truth for names and wording
 - [norther.md](norther.md)
 - [mobs.md](mobs.md)
 - [scope.md](scope.md)
 - [OPEN.md](OPEN.md)
+- [language/looks.md](language/looks.md)
+- [language/names.md](language/names.md)

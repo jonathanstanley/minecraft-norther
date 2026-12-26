@@ -1,0 +1,13 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import AssetFilters from "../../components/AssetFilters.astro";
+import AssetTable from "../../components/AssetTable.astro";
+import { listedAssets, sortAssets } from "../../data/assets";
+
+const list = sortAssets(listedAssets(), "impact");
+---
+<Layout title="Asset catalog" section="assets">
+  <h1>Asset catalog</h1>
+  <AssetFilters current="all" />
+  <AssetTable assets={list} />
+</Layout>

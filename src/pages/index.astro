@@ -2,13 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import Filters from "../components/Filters.astro";
 import MobTable from "../components/MobTable.astro";
-import { mobs, sortMobs } from "../data/mobs";
+import { listedMobs, sortMobs } from "../data/mobs";
 
-const list = sortMobs(mobs, "creep");
+const list = sortMobs(listedMobs(), "creep");
 ---
 <Layout title="Mob names">
   <h1>Mob names</h1>
-  <p>{list.length} mobs. Proposed names are ideas. Neutral mobs can turn hostile. Click a picture to enlarge. Click anywhere or press Escape to close.</p>
   <Filters current="all" />
   <MobTable mobs={list} sort="creep" group="all" />
 </Layout>

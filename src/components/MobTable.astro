@@ -1,51 +1,342 @@
 ---
-import { slug, type Mob } from "../data/mobs";
+import ShownCount from "./ShownCount.astro";
+import {
+  dropOf,
+  hasNewLook,
+  isChanged,
+  isDropped,
+  isRenamed,
+  isUsualMob,
+  listedMobs,
+  relationLabels,
+  relationsFor,
+  slug,
+  vanillaGroupOf,
+  variantFor,
+  type HostileVariant,
+  type Mob,
+} from "../data/mobs";
+import { countLabel } from "../lib/count";
+import {
+  angryCardsForGroup,
+  extraAngryMobCards,
+  hideAngryMobCards,
+} from "../lib/mob-cards";
+import Preview3D from "./Preview3D.astro";
 
 interface Props {
   mobs: Mob[];
   sort: string;
   group?: string;
+  relation?: string;
 }
 
 const { mobs, sort, group = "all" } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
-const sortHref = (key: string) =>
-  group === "all" ? `${base}sort/${key}/` : `${base}group/${group}/sort/${key}/`;
-const sorts = [
-  ["creep", "Creepiness"],
-  ["name", "Current name"],
-  ["proposed", "Proposed name"],
-  ["hostile", "Hostile state"],
-  ["group", "Group"],
-];
+
+const pic = (image: string) => `${base}mobs/${image.includes(".") ? image : `${image}.png`}`;
+const renamedPic = (name: string) => `${base}mobs/renamed/${slug(name)}.png`;
+
+type Card = {
+  id: string;
+  current: string;
+  proposed: string;
+  image: string;
+  creep: number;
+  group: Mob["group"];
+  vanillaGroup: Mob["group"];
+  hostile: string;
+  role: string;
+  parent: string;
+  dropName: string;
+  dropped: boolean;
+  note: string;
+  lookChanged: boolean;
+};
+
+type Shot = {
+  src: string;
+  label: string;
+  preview?: boolean;
+};
+
+type StateBlock = {
+  title: string;
+  shots: Shot[];
+};
+
+const parentMob = (name: string) => listedMobs().find((mob) => mob.current === name);
+const cardSrc = (card: Card) => {
+  const parent = card.parent ? parentMob(card.parent) : undefined;
+  const variant = card.parent ? variantFor(card.parent) : undefined;
+  if (variant?.skinChanged) return renamedPic(card.current);
+  if (parent && isChanged(parent)) return renamedPic(parent.current);
+  if ((card.proposed || card.lookChanged) && !card.parent) return renamedPic(card.dropName);
+  return pic(card.image);
+};
+
+function mainCard(mob: Mob): Card {
+  const dropped = isDropped(mob.current);
+  return {
+    id: slug(mob.current),
+    current: mob.current,
+    proposed: dropped || mob.proposed === mob.current ? "" : mob.proposed,
+    image: slug(mob.current),
+    creep: mob.creep,
+    group: mob.group,
+    vanillaGroup: vanillaGroupOf(mob),
+    hostile: mob.hostile,
+    role: mob.role,
+    parent: "",
+    dropName: mob.current,
+    dropped,
+    note: mob.concept,
+    lookChanged: !dropped && hasNewLook(mob),
+  };
+}
+
+function variantCard(mob: Mob): Card | null {
+  const variant = variantFor(mob.current);
+  if (!variant) return null;
+  const dropped = isDropped(mob.current);
+  return {
+    id: slug(variant.current),
+    current: variant.current,
+    proposed: dropped ? "" : variant.proposed || (mob.proposed ? `Angry ${mob.proposed}` : ""),
+    image: variant.image,
+    creep: mob.creep,
+    group: "Hostile",
+    vanillaGroup: "Hostile",
+    hostile: mob.hostile,
+    role: "",
+    parent: mob.current,
+    dropName: mob.current,
+    dropped,
+    note: "",
+    lookChanged: false,
+  };
+}
+
+function sortCards(list: Card[]): Card[] {
+  const copy = [...list];
+  copy.sort((a, b) => {
+    if (sort === "name") return a.current.localeCompare(b.current);
+    if (sort === "proposed") return (a.proposed || a.current).localeCompare(b.proposed || b.current) || a.current.localeCompare(b.current);
+    if (sort === "impact") return dropOf(b.dropName).impact - dropOf(a.dropName).impact || a.current.localeCompare(b.current);
+    if (sort === "hostile") return a.hostile.localeCompare(b.hostile) || a.current.localeCompare(b.current);
+    return b.creep - a.creep || a.current.localeCompare(b.current);
+  });
+  return copy;
+}
+
+function stateBlocks(mob: Mob, variant: HostileVariant): StateBlock[] {
+  const calmTitle = isRenamed(mob) ? `${mob.current} → ${mob.proposed}` : mob.current;
+  const angryName = variant.proposed || (mob.proposed ? `Angry ${mob.proposed}` : variant.current);
+  const angryTitle = angryName !== variant.current ? `${variant.current} → ${angryName}` : variant.current;
+  const calmShots: Shot[] = isChanged(mob)
+    ? [
+        { src: pic(slug(mob.current)), label: `Before · ${mob.current}` },
+        { src: renamedPic(mob.current), label: `After · ${mob.proposed || mob.current}`, preview: true },
+      ]
+    : [{ src: pic(slug(mob.current)), label: mob.current }];
+  const angryShots: Shot[] = variant.skinChanged
+    ? [
+        { src: pic(variant.image), label: `Before · ${variant.current}` },
+        { src: renamedPic(variant.current), label: `After · ${angryName}`, preview: true },
+      ]
+    : isChanged(mob)
+      ? [
+          { src: pic(variant.image), label: `Before · ${variant.current}` },
+          { src: renamedPic(mob.current), label: `After · ${angryName}`, preview: true },
+        ]
+      : [{ src: pic(variant.image), label: variant.current }];
+  return [
+    { title: calmTitle, shots: calmShots },
+    { title: angryTitle, shots: angryShots },
+  ];
+}
+
+function statesFor(card: Card) {
+  const name = card.parent || card.current;
+  const parent = parentMob(name);
+  const variant = variantFor(name);
+  if (!parent || !variant || card.dropped) return null;
+  return { parent, variant };
+}
+
+const hideAngryCards = hideAngryMobCards(group);
+const parentCards = mobs.flatMap((mob) => {
+  const main = mainCard(mob);
+  if (extraAngryMobCards(group) || hideAngryCards) return [main];
+  const variant = variantCard(mob);
+  return variant ? [main, variant] : [main];
+});
+const angryCards = angryCardsForGroup(group).flatMap((mob) => {
+  const card = variantCard(mob);
+  return card ? [card] : [];
+});
+const cards = extraAngryMobCards(group) ? sortCards([...parentCards, ...angryCards]) : parentCards;
+const mobCount = countLabel(mobs.length, "mob");
 ---
-<nav class="sorts">
-  {sorts.map(([key, label]) => (
-    <a class:list={["chip", sort === key && "on"]} href={sortHref(key)}>{label}</a>
-  ))}
-</nav>
+<ShownCount n={cards.length} one="card" live prefix={mobCount} />
 <div class="cards">
-  {mobs.map((mob) => (
-    <article class="card">
-      <a class="card-pic" href={`#pic-${slug(mob.current)}`}>
-        <img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} />
-      </a>
-      <div class="card-body">
-        <h2>{mob.current}</h2>
-        {mob.proposed && <p class="proposed">{mob.proposed}</p>}
-        {mob.concept && <p>{mob.concept}</p>}
-        {mob.role && <p><strong>Job.</strong> {mob.role}</p>}
-        <p><strong>Hostile state.</strong> {mob.hostile}</p>
-        <p class="meta">{mob.group} · creepiness {mob.creep}</p>
-      </div>
-    </article>
-  ))}
+  {cards.map((card) => {
+    const rels = relationsFor(card.parent || card.current);
+    const next = card.proposed || card.current;
+    const drop = dropOf(card.dropName);
+    const relationHref = `${base}relation/${rels[0]}/`;
+    return (
+      <article class:list={["card", card.parent && "variant", !card.parent && variantFor(card.current) && "states", card.dropped && "dropped"]} data-id={card.id} data-usual={isUsualMob(card.parent || card.current) ? "1" : "0"}>
+        <a class="card-pic" href={`#pic-${card.id}`}>
+          <Preview3D
+            kind="mob"
+            name={card.parent || card.current}
+            slug={card.parent ? slug(card.parent) : card.id}
+            variant={card.parent ? card.id : undefined}
+            mode={card.proposed || card.lookChanged ? "proposed" : "original"}
+            size="card"
+            fallback={cardSrc(card)}
+            fallbackProposed={cardSrc(card)}
+            alt={card.proposed || card.current}
+          />
+        </a>
+        <div class="card-body">
+          <p class="names">
+            <span class="old">{card.current}</span>
+            {card.dropped ? (
+              <span class="new">Dropped</span>
+            ) : card.proposed ? (
+              <span class="new">→ {next}</span>
+            ) : null}
+          </p>
+          {!card.parent && card.vanillaGroup !== card.group && (
+            <p class="group-change">{card.vanillaGroup} → {card.group}</p>
+          )}
+          {card.note && card.note !== "Keep the Minecraft name." && card.note !== "Keep the Minecraft original unchanged." && (
+            <p class="change-note">{card.note}</p>
+          )}
+          <p class="meta">
+            {card.vanillaGroup !== card.group ? (
+              <>
+                <span class:list={["dot", card.vanillaGroup.toLowerCase()]} title={card.vanillaGroup}></span>
+                <span class="group-arrow" aria-hidden="true">→</span>
+                <span class:list={["dot", card.group.toLowerCase()]} title={card.group}></span>
+              </>
+            ) : (
+              <span class:list={["dot", card.group.toLowerCase()]} title={card.group}></span>
+            )}
+            {!card.parent && (
+              <span class="impact" style={`--n:${drop.impact}`} title={`Importance ${drop.impact} of 10`}>
+                {drop.impact}
+              </span>
+            )}
+            {card.dropped && <span class="dropped-tag">Dropped</span>}
+            <span class="meta-actions">
+              <button class="ok" type="button" data-id={card.id} aria-pressed="false" aria-label="Satisfied" title="Satisfied">✓</button>
+              <span class="info">
+                <a class="info-btn" href={relationHref} aria-label={`Info and ${rels.map((rel) => relationLabels[rel]).join(" and ")} filter`}>i</a>
+              </span>
+            </span>
+          </p>
+          <span class="info-pop">
+            {card.parent && <span class="native-note">Hostile state of {card.parent}.</span>}
+            {!card.parent && <span class="note-label">Native</span>}
+            {!card.parent && <span class="native-note">Importance {drop.impact} of 10. {drop.note}</span>}
+            {!card.parent && card.role && <span class="native-note">{card.role}</span>}
+            {card.hostile && card.hostile !== "None" && <span class="native-note">{card.hostile}</span>}
+            {!card.parent && (card.note || card.vanillaGroup !== card.group) && <span class="note-label">Change</span>}
+            {!card.parent && card.vanillaGroup !== card.group && (
+              <span class="change-note">{card.vanillaGroup} → {card.group}.</span>
+            )}
+            {!card.parent && card.note && <span class="change-note">{card.note}</span>}
+            {rels.length > 0 && (
+              <span class="info-rels">
+                {rels.map((rel) => (
+                  <a href={`${base}relation/${rel}/`}>{relationLabels[rel]}</a>
+                ))}
+              </span>
+            )}
+          </span>
+        </div>
+      </article>
+    );
+  })}
 </div>
-{mobs.map((mob) => (
-  <a class="lightbox" id={`pic-${slug(mob.current)}`} href="#top">
-    <img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} />
-    <p>{mob.current}</p>
+{cards.map((card) => {
+  const states = statesFor(card);
+  const blocks = states ? stateBlocks(states.parent, states.variant) : [];
+  return (
+  <a class="lightbox" id={`pic-${card.id}`} href="#top">
+    {states ? (
+      <span class="lightbox-states">
+        <span class="lightbox-state">
+          <span class="state-name">{blocks[0]?.title}</span>
+          <Preview3D
+            kind="mob"
+            name={states.parent.current}
+            slug={slug(states.parent.current)}
+            mode={isChanged(states.parent) ? "pair" : "original"}
+            size="lightbox"
+            fallback={pic(slug(states.parent.current))}
+            fallbackProposed={renamedPic(states.parent.current)}
+            originalLabel={`Original · ${states.parent.current}`}
+            proposedLabel={`Proposed · ${states.parent.proposed || states.parent.current}`}
+            alt={states.parent.proposed || states.parent.current}
+          />
+        </span>
+        <span class="lightbox-state">
+          <span class="state-name">{blocks[1]?.title}</span>
+          <Preview3D
+            kind="mob"
+            name={states.parent.current}
+            slug={slug(states.parent.current)}
+            variant={slug(states.variant.current)}
+            mode={states.variant.skinChanged || isChanged(states.parent) ? "pair" : "original"}
+            size="lightbox"
+            fallback={pic(states.variant.image)}
+            fallbackProposed={states.variant.skinChanged ? renamedPic(states.variant.current) : renamedPic(states.parent.current)}
+            originalLabel={`Original · ${states.variant.current}`}
+            proposedLabel={`Proposed · ${states.variant.proposed || states.variant.current}`}
+            alt={states.variant.proposed || states.variant.current}
+          />
+        </span>
+      </span>
+    ) : (card.proposed || card.lookChanged) && !card.parent ? (
+      <Preview3D
+        kind="mob"
+        name={card.current}
+        slug={card.id}
+        mode="pair"
+        size="lightbox"
+        fallback={pic(card.image)}
+        fallbackProposed={renamedPic(card.dropName)}
+        originalLabel={`Original · ${card.current}`}
+        proposedLabel={`Proposed · ${card.proposed || card.current}`}
+        alt={card.proposed || card.current}
+      />
+    ) : (
+      <Preview3D
+        kind="mob"
+        name={card.parent || card.current}
+        slug={card.parent ? slug(card.parent) : card.id}
+        variant={card.parent ? card.id : undefined}
+        mode="original"
+        size="lightbox"
+        fallback={cardSrc(card)}
+        alt={card.proposed || card.current}
+      />
+    )}
+    <p>
+      {card.dropped
+        ? `${card.current} · Dropped`
+        : states
+          ? blocks.map((block) => block.title).join(" · ")
+          : card.proposed
+            ? `${card.current} → ${card.proposed}`
+            : card.current}
+    </p>
   </a>
-))}
+  );
+})}

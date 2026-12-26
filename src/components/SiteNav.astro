@@ -1,0 +1,18 @@
+---
+import { listedAssets } from "../data/assets";
+import { listedMobs } from "../data/mobs";
+import { wordingCount } from "../data/wording";
+import { siteBase } from "../lib/base";
+
+interface Props {
+  current: "mobs" | "assets" | "wording";
+}
+
+const { current } = Astro.props;
+const base = siteBase();
+---
+<nav class="site-nav">
+  <a class:list={["chip", current === "mobs" && "on"]} href={base}>Mob names <span class="n">{listedMobs().length}</span></a>
+  <a class:list={["chip", current === "assets" && "on"]} href={`${base}assets/`}>Asset catalog <span class="n">{listedAssets().length}</span></a>
+  <a class:list={["chip", current === "wording" && "on"]} href={`${base}wording/`}>Wording <span class="n">{wordingCount()}</span></a>
+</nav>

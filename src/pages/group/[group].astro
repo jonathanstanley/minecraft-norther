@@ -2,36 +2,29 @@
 import Layout from "../../layouts/Layout.astro";
 import Filters from "../../components/Filters.astro";
 import MobTable from "../../components/MobTable.astro";
-import { mobs, sortMobs, type MobGroup } from "../../data/mobs";
+import { mobsForGroup, sortMobs } from "../../data/mobs";
 
 export function getStaticPaths() {
   return [
+    { params: { group: "renamed" } },
+    { params: { group: "changed" } },
     { params: { group: "passive" } },
     { params: { group: "neutral" } },
     { params: { group: "hostile" } },
+    { params: { group: "unchosen" } },
     { params: { group: "boss" } },
-    { params: { group: "unused" } },
-    { params: { group: "creepy" } },
+    { params: { group: "gate" } },
     { params: { group: "unique" } },
     { params: { group: "hostile-state" } },
+    { params: { group: "dropped" } },
   ];
 }
 
 const group = Astro.params.group ?? "passive";
-const filtered = mobs.filter((mob) => {
-  if (group === "creepy") return mob.creep >= 4;
-  if (group === "unique") return mob.role !== "";
-  if (group === "hostile-state") return mob.hostile !== "None";
-  return mob.group.toLowerCase() === group;
-});
-const list = sortMobs(filtered, "creep");
-const note = group === "neutral"
-  ? " Neutral means they can turn hostile. Each card says when."
-  : "";
+const list = sortMobs(mobsForGroup(group), "creep");
 ---
 <Layout title={`Mob names: ${group}`}>
   <h1>Mob names</h1>
-  <p>{list.length} mobs. Click a picture to enlarge. Click anywhere or press Escape to close.{note}</p>
   <Filters current={group} />
   <MobTable mobs={list} sort="creep" group={group} />
 </Layout>

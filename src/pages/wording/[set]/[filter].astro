@@ -1,0 +1,27 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import WordingFilters from "../../../components/WordingFilters.astro";
+import WordingList from "../../../components/WordingList.astro";
+import { isWordingChanged, wordingRows, wordingRowsFor, wordingSet, wordingSets } from "../../../data/wording";
+
+export function getStaticPaths() {
+  return wordingSets.flatMap((set) => [
+    { params: { set: set.id, filter: "changed" } },
+    { params: { set: set.id, filter: "open" } },
+  ]);
+}
+
+const set = Astro.params.set ?? "deaths";
+const filter = Astro.params.filter ?? "all";
+const info = wordingSet(set);
+if (!info) return Astro.redirect("/");
+const rows = wordingRowsFor(set, filter);
+const changed = wordingRows(set).filter(isWordingChanged).length;
+const open = wordingRows(set).length - changed;
+---
+<Layout title={`${info.label}: ${filter}`} section="wording">
+  <h1>Wording</h1>
+  <WordingFilters current={set} filter={filter} />
+  <div class="note">{changed} rewritten. {open} still use the Minecraft line.</div>
+  <WordingList rows={rows} one={info.one} many={info.many} />
+</Layout>

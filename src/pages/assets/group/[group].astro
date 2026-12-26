@@ -1,0 +1,20 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import AssetFilters from "../../../components/AssetFilters.astro";
+import AssetTable from "../../../components/AssetTable.astro";
+import { assetsForGroup, sortAssets } from "../../../data/assets";
+
+export function getStaticPaths() {
+  return ["changed", "place", "biome", "structure", "feature", "fluid", "block", "item", "gate", "dropped"].map((group) => ({
+    params: { group },
+  }));
+}
+
+const group = Astro.params.group ?? "changed";
+const list = sortAssets(assetsForGroup(group), "impact");
+---
+<Layout title={`Asset catalog: ${group}`} section="assets">
+  <h1>Asset catalog</h1>
+  <AssetFilters current={group} />
+  <AssetTable assets={list} />
+</Layout>

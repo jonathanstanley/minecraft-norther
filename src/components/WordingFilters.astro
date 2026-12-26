@@ -1,0 +1,29 @@
+---
+import { wordingRows, wordingRowsFor, wordingSets } from "../data/wording";
+import { siteBase } from "../lib/base";
+
+interface Props {
+  current: string;
+  filter: string;
+}
+
+const { current, filter } = Astro.props;
+const base = siteBase();
+const setHref = (id: string) => `${base}wording/${id}/`;
+const filterHref = (id: string, next: string) =>
+  next === "all" ? `${base}wording/${id}/` : `${base}wording/${id}/${next}/`;
+---
+<div class="toolbar">
+  <nav>
+    {wordingSets.map((set) => (
+      <a class:list={["chip", current === set.id && "on"]} href={setHref(set.id)}>
+        {set.label} <span class="n">{wordingRows(set.id).length}</span>
+      </a>
+    ))}
+  </nav>
+  <nav>
+    <a class:list={["chip", filter === "all" && "on"]} href={filterHref(current, "all")}>All <span class="n">{wordingRows(current).length}</span></a>
+    <a class:list={["chip", filter === "changed" && "on"]} href={filterHref(current, "changed")}>Changed <span class="n">{wordingRowsFor(current, "changed").length}</span></a>
+    <a class:list={["chip", filter === "open" && "on"]} href={filterHref(current, "open")}>Open <span class="n">{wordingRowsFor(current, "open").length}</span></a>
+  </nav>
+</div>

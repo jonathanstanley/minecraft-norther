@@ -3,11 +3,15 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "looks": "bun scripts/make-asset-previews.ts",
+    "vanilla": "bun scripts/copy-vanilla-preview-assets.ts && bun scripts/make-proposed-vanilla-textures.ts",
+    "pack": "bun scripts/make-proposed-vanilla-textures.ts && bun scripts/build-norther-pack.ts",
+    "dev": "bun scripts/make-asset-previews.ts && bun scripts/make-proposed-vanilla-textures.ts && astro dev",
+    "build": "bun scripts/make-asset-previews.ts && bun scripts/make-proposed-vanilla-textures.ts && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "three": "^0.188.0"
   }
 }

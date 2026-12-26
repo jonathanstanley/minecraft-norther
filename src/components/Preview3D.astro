@@ -1,0 +1,152 @@
+---
+interface Props {
+  kind?: string;
+  id?: string;
+  name?: string;
+  slug?: string;
+  variant?: string;
+  mode?: "original" | "proposed" | "pair";
+  size?: "card" | "lightbox";
+  fallback?: string;
+  fallbackProposed?: string;
+  alt?: string;
+  originalLabel?: string;
+  proposedLabel?: string;
+}
+
+const {
+  kind,
+  id,
+  name,
+  slug,
+  variant,
+  mode = "original",
+  size = "card",
+  fallback,
+  fallbackProposed,
+  alt = name || id || "Preview",
+  originalLabel = "Original",
+  proposedLabel = "Proposed",
+} = Astro.props;
+
+const pair = mode === "pair";
+const hostMode = pair ? "pair" : mode;
+const vanillaBase = `${import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`}vanilla/`;
+---
+<figure
+  class:list={["preview3d", `preview3d-${size}`, pair && "preview3d-pair"]}
+  data-preview3d
+  data-kind={kind}
+  data-id={id}
+  data-name={name}
+  data-slug={slug}
+  data-variant={variant}
+  data-mode={hostMode}
+  data-size={size}
+  data-fallback={fallback}
+  data-fallback-proposed={fallbackProposed}
+  data-vanilla-base={vanillaBase}
+  data-alt={alt}
+>
+  {pair ? (
+    <div class="preview3d-pair-row">
+      <div class="preview3d-shot">
+        <div class="preview3d-stage">
+          {fallback && <img data-preview-fallback data-mode="original" src={fallback} alt={`${alt} original`} />}
+          <canvas data-preview-canvas data-mode="original" hidden></canvas>
+        </div>
+        <figcaption>{originalLabel}</figcaption>
+      </div>
+      <div class="preview3d-shot">
+        <div class="preview3d-stage">
+          {(fallbackProposed || fallback) && (
+            <img data-preview-fallback data-mode="proposed" src={fallbackProposed || fallback} alt={`${alt} proposed`} />
+          )}
+          <canvas data-preview-canvas data-mode="proposed" hidden></canvas>
+        </div>
+        <figcaption>{proposedLabel}</figcaption>
+      </div>
+    </div>
+  ) : (
+    <div class="preview3d-stage">
+      {fallback && <img data-preview-fallback src={fallback} alt={alt} />}
+      <canvas data-preview-canvas data-mode={mode === "proposed" ? "proposed" : "original"} hidden></canvas>
+    </div>
+  )}
+  <p class="preview3d-status" data-preview-status></p>
+</figure>
+
+<style>
+  .preview3d {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--fg, CanvasText);
+  }
+  .preview3d-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    background: transparent;
+    overflow: hidden;
+  }
+  .preview3d-lightbox .preview3d-stage {
+    width: 280px;
+    height: 280px;
+  }
+  .preview3d-pair-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 24px;
+  }
+  .preview3d-shot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .preview3d-shot figcaption {
+    color: var(--muted, GrayText);
+    font-size: 0.85rem;
+  }
+  .preview3d canvas,
+  .preview3d img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    background: transparent;
+    touch-action: none;
+  }
+  .preview3d canvas[hidden],
+  .preview3d img[hidden] {
+    display: none;
+  }
+  .preview3d-status {
+    margin: 0;
+    min-height: 0;
+    color: var(--muted, GrayText);
+    font-size: 0.72rem;
+    text-align: center;
+  }
+  .preview3d-status:empty {
+    display: none;
+  }
+  .preview3d[data-state="error"] .preview3d-stage {
+    border: 1px dashed var(--line, color-mix(in srgb, CanvasText 18%, transparent));
+    border-radius: 8px;
+  }
+</style>
+
+<script>
+  import { bootPreview3D } from "../lib/preview3d/client";
+  bootPreview3D();
+</script>

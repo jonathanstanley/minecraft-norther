@@ -1,0 +1,21 @@
+---
+import Layout from "../../../../../layouts/Layout.astro";
+import AssetFilters from "../../../../../components/AssetFilters.astro";
+import AssetTable from "../../../../../components/AssetTable.astro";
+import { assetsForFamily, familyLabels, sortAssets } from "../../../../../data/assets";
+
+export function getStaticPaths() {
+  const families = Object.keys(familyLabels);
+  const keys = ["impact", "name", "proposed", "kind", "family"];
+  return families.flatMap((family) => keys.map((key) => ({ params: { family, key } })));
+}
+
+const family = Astro.params.family ?? "place";
+const key = Astro.params.key ?? "impact";
+const list = sortAssets(assetsForFamily(family), key);
+---
+<Layout title={`Asset catalog: ${familyLabels[family] ?? family}`} section="assets">
+  <h1>Asset catalog</h1>
+  <AssetFilters current="all" family={family} />
+  <AssetTable assets={list} />
+</Layout>

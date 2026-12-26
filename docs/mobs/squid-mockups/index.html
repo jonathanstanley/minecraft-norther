@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Squid mockups</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--foreground);
+      font-family: var(--font-sans, system-ui, sans-serif);
+    }
+    h1 { font-size: 1.05rem; margin: 0 0 0.25rem; font-weight: 650; }
+    h2 { font-size: 0.88rem; margin: 1.1rem 0 0.4rem; font-weight: 650; }
+    p { font-size: 0.8rem; line-height: 1.45; margin: 0 0 0.55rem; color: var(--muted, var(--foreground)); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius, 10px);
+      overflow: hidden;
+    }
+    .pic {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    .cap { padding: 8px 10px 10px; }
+    .cap b { display: block; font-size: 0.8rem; }
+    .cap span { display: block; margin-top: 3px; font-size: 0.7rem; line-height: 1.35; color: var(--muted, var(--foreground)); }
+    .note { margin-top: 0.9rem; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Squid mockups</h1>
+  <p>New cube models, not restyles of the vanilla squid. Each one stays Minecraft: rectangular boxes, pixel textures, and the same 3/4 preview angle. Faces are bigger and friendlier.</p>
+
+  <h2>Current</h2>
+  <div class="grid">
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/public/mobs/squid.png" alt="Vanilla squid" />
+      </div>
+      <figcaption class="cap"><b>Squid now</b><span>Tall dark cube, small eyes, long hanging tentacles.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/public/mobs/glow-squid.png" alt="Vanilla glow squid" />
+      </div>
+      <figcaption class="cap"><b>Glow Squid now</b><span>Same model, cyan glow and sparkles.</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>New squid designs</h2>
+  <div class="grid">
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/squid-reef.jpg" alt="Reef squid with a wide blue cube body and short tentacles" />
+      </div>
+      <figcaption class="cap"><b>Reef squid</b><span>Wider, shorter cube mantle. Short thick tentacles. Big friendly eyes.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/squid-baby.jpg" alt="Small cyan baby squid" />
+      </div>
+      <figcaption class="cap"><b>Baby squid</b><span>Small cyan cube, stubby tentacles, oversized eyes.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/squid-dumbo.jpg" alt="Dumbo squid with cube ear fins" />
+      </div>
+      <figcaption class="cap"><b>Dumbo squid</b><span>Periwinkle cube with rectangular ear fins, like blocky axolotl gills.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/squid-cuttle.jpg" alt="Box cuttlefish with side fins and orange spots" />
+      </div>
+      <figcaption class="cap"><b>Box cuttlefish</b><span>Wide flat teal body, side fins, orange pixel spots.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/squid-lantern.jpg" alt="Lantern squid with a sea lantern cube body" />
+      </div>
+      <figcaption class="cap"><b>Lantern squid</b><span>Sea-lantern cube body with a small cap and short tentacles.</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>New glow squid designs</h2>
+  <div class="grid">
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/glow-squid-reef.jpg" alt="Glow reef squid" />
+      </div>
+      <figcaption class="cap"><b>Glow reef squid</b><span>Same new reef model, cyan glow and sparkles.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/glow-squid-baby.jpg" alt="Glow baby squid" />
+      </div>
+      <figcaption class="cap"><b>Glow baby squid</b><span>Small cyan cube, stubby tentacles, sparkles.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/glow-squid-dumbo.jpg" alt="Glow dumbo squid" />
+      </div>
+      <figcaption class="cap"><b>Glow dumbo squid</b><span>Ear-fin model in glow-squid cyan.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/glow-squid-cuttle.jpg" alt="Glow box cuttlefish" />
+      </div>
+      <figcaption class="cap"><b>Glow box cuttlefish</b><span>Wide body and side fins, lime glow spots.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/squid-mockups/glow-squid-lantern.jpg" alt="Glow lantern squid" />
+      </div>
+      <figcaption class="cap"><b>Glow lantern squid</b><span>Brighter sea-lantern body with sparkles.</span></figcaption>
+    </figure>
+  </div>
+
+  <p class="note">Box cuttlefish is the chosen look. Squid and Glow Squid catalog previews now use it. The Minecraft names stay.</p>
+</body>
+</html>

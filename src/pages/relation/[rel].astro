@@ -1,0 +1,25 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Filters from "../../components/Filters.astro";
+import MobTable from "../../components/MobTable.astro";
+import { listedMobs, relationLabels, relationsFor, retiredRelations, sortMobs } from "../../data/mobs";
+
+export function getStaticPaths() {
+  return [...Object.keys(relationLabels), ...Object.keys(retiredRelations)].map((rel) => ({ params: { rel } }));
+}
+
+const requested = Astro.params.rel ?? "skeleton";
+const rel = retiredRelations[requested] ?? requested;
+if (retiredRelations[requested]) {
+  const base = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  return Astro.redirect(`${base}relation/${rel}/`);
+}
+const list = sortMobs(listedMobs().filter((mob) => relationsFor(mob.current).includes(rel)), "creep");
+---
+<Layout title={`Mob names: ${relationLabels[rel] ?? rel}`}>
+  <h1>Mob names</h1>
+  <Filters current="all" relation={rel} />
+  <MobTable mobs={list} sort="creep" relation={rel} />
+</Layout>

@@ -1,0 +1,141 @@
+---
+import ShownCount from "./ShownCount.astro";
+import {
+  familyLabels,
+  hasNewLook,
+  isDropped,
+  isRenamed,
+  isScenePending,
+  slug,
+  type Asset,
+} from "../data/assets";
+import { siteBase } from "../lib/base";
+import Preview3D from "./Preview3D.astro";
+
+interface Props {
+  assets: Asset[];
+}
+
+const { assets } = Astro.props;
+const base = siteBase();
+const pic = (asset: Asset) =>
+  asset.current === "The Nether"
+    ? `${base}reference/norther-landscape-mockup.jpg`
+    : `${base}assets/${slug(asset.current)}.png`;
+const lookPic = (asset: Asset) =>
+  hasNewLook(asset) ? `${base}assets/renamed/${slug(asset.current)}.png` : pic(asset);
+const kinds = new Set(assets.map((asset) => asset.kind));
+const countOne = kinds.size === 1 && assets[0] ? assets[0].kind.toLowerCase() : "asset";
+const countMany = `${countOne}s`;
+---
+<ShownCount n={assets.length} one={countOne} many={countMany} live />
+<div class="cards">
+  {assets.map((asset) => {
+    const dropped = isDropped(asset.current);
+    const renamed = isRenamed(asset);
+    const look = hasNewLook(asset);
+    const pending = isScenePending(asset);
+    const id = `asset-${slug(asset.current)}`;
+    const next = asset.proposed || asset.current;
+    const familyHref = `${base}assets/family/${asset.family}/`;
+    return (
+      <article class:list={["card", dropped && "dropped"]} data-id={id}>
+        <a class="card-pic" href={`#pic-${id}`}>
+          {pending ? (
+            <span class="scene-pending">Scene pending</span>
+          ) : (
+            <Preview3D
+              kind={asset.kind}
+              name={asset.current}
+              slug={slug(asset.current)}
+              mode={look && !dropped ? "proposed" : "original"}
+              size="card"
+              fallback={pic(asset)}
+              fallbackProposed={lookPic(asset)}
+              alt={renamed ? next : asset.current}
+            />
+          )}
+        </a>
+        <div class="card-body">
+          <p class="names">
+            <span class="old">{asset.current}</span>
+            {dropped ? (
+              <span class="new">Dropped</span>
+            ) : renamed ? (
+              <span class="new">→ {next}</span>
+            ) : null}
+          </p>
+          {dropped && asset.concept && <p class="change-note">{asset.concept}</p>}
+          <p class="meta">
+            <span class:list={["dot", asset.kind.toLowerCase()]} title={asset.kind}></span>
+            <span class="impact" style={`--n:${asset.impact}`} title={`Importance ${asset.impact} of 10`}>
+              {asset.impact}
+            </span>
+            {dropped && <span class="dropped-tag">Dropped</span>}
+            <span class="meta-actions">
+              <button class="ok" type="button" data-id={id} aria-pressed="false" aria-label="Satisfied" title="Satisfied">✓</button>
+              <span class="info">
+                <a class="info-btn" href={familyHref} aria-label={`Info and ${familyLabels[asset.family]} filter`}>i</a>
+              </span>
+            </span>
+          </p>
+          <span class="info-pop">
+            <span class="note-label">Native</span>
+            <span class="native-note">Importance {asset.impact} of 10. {asset.kind}. {familyLabels[asset.family]}.</span>
+            {asset.role && <span class="native-note">{asset.role}</span>}
+            {asset.concept && <span class="note-label">Change</span>}
+            {asset.concept && <span class="change-note">{asset.concept}</span>}
+            <span class="info-rels">
+              <a href={familyHref}>{familyLabels[asset.family]}</a>
+            </span>
+          </span>
+        </div>
+      </article>
+    );
+  })}
+</div>
+{assets.map((asset) => {
+  const dropped = isDropped(asset.current);
+  const renamed = isRenamed(asset);
+  const look = hasNewLook(asset);
+  const pending = isScenePending(asset);
+  const id = `asset-${slug(asset.current)}`;
+  const next = asset.proposed || asset.current;
+  return (
+    <a class="lightbox" id={`pic-${id}`} href="#top">
+      {pending ? (
+        <span class="scene-pending">Scene pending</span>
+      ) : look && !dropped ? (
+        <Preview3D
+          kind={asset.kind}
+          name={asset.current}
+          slug={slug(asset.current)}
+          mode="pair"
+          size="lightbox"
+          fallback={pic(asset)}
+          fallbackProposed={lookPic(asset)}
+          originalLabel={`Original · ${asset.current}`}
+          proposedLabel={`Proposed · ${next}`}
+          alt={next}
+        />
+      ) : (
+        <Preview3D
+          kind={asset.kind}
+          name={asset.current}
+          slug={slug(asset.current)}
+          mode="original"
+          size="lightbox"
+          fallback={pic(asset)}
+          alt={asset.current}
+        />
+      )}
+      <p>
+        {dropped
+          ? `${asset.current} · Dropped`
+          : renamed
+            ? `${asset.current} → ${asset.proposed}`
+            : asset.current}
+      </p>
+    </a>
+  );
+})}

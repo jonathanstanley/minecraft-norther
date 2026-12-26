@@ -1,0 +1,18 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import AssetFilters from "../../../components/AssetFilters.astro";
+import AssetTable from "../../../components/AssetTable.astro";
+import { listedAssets, sortAssets } from "../../../data/assets";
+
+export function getStaticPaths() {
+  return ["impact", "name", "proposed", "kind", "family"].map((key) => ({ params: { key } }));
+}
+
+const key = Astro.params.key ?? "impact";
+const list = sortAssets(listedAssets(), key);
+---
+<Layout title={`Asset catalog sorted by ${key}`} section="assets">
+  <h1>Asset catalog</h1>
+  <AssetFilters current="all" />
+  <AssetTable assets={list} />
+</Layout>

@@ -1,0 +1,43 @@
+---
+import { assetsForFamily, assetsForGroup, familyLabels, listedAssets } from "../data/assets";
+import { siteBase } from "../lib/base";
+
+interface Props {
+  current: string;
+  family?: string;
+}
+
+const { current, family = "" } = Astro.props;
+const base = siteBase();
+const root = `${base}assets/`;
+const links = [
+  ["all", "All", root, listedAssets().length],
+  ["changed", "Changed", `${root}group/changed/`, assetsForGroup("changed").length],
+  ["place", "Place", `${root}group/place/`, assetsForGroup("place").length],
+  ["biome", "Biome", `${root}group/biome/`, assetsForGroup("biome").length],
+  ["structure", "Structure", `${root}group/structure/`, assetsForGroup("structure").length],
+  ["feature", "Feature", `${root}group/feature/`, assetsForGroup("feature").length],
+  ["fluid", "Fluid", `${root}group/fluid/`, assetsForGroup("fluid").length],
+  ["block", "Block", `${root}group/block/`, assetsForGroup("block").length],
+  ["item", "Item", `${root}group/item/`, assetsForGroup("item").length],
+  ["gate", "Gate", `${root}group/gate/`, assetsForGroup("gate").length],
+  ["dropped", "Dropped", `${root}group/dropped/`, assetsForGroup("dropped").length],
+] as const;
+---
+<div class="toolbar">
+  <nav>
+    {links.map(([id, label, href, count]) => (
+      <a class:list={["chip", current === id && !family && "on"]} href={href}>{label} <span class="n">{count}</span></a>
+    ))}
+    <details class="menu">
+      <summary class:list={["chip", family && "on"]}>{family ? familyLabels[family] : "Family"}{family ? <> <span class="n">{assetsForFamily(family).length}</span></> : null} ▾</summary>
+      <div class="menu-list">
+        <a href={root}>All families <span class="n">{listedAssets().length}</span></a>
+        {Object.entries(familyLabels).map(([id, label]) => (
+          <a class:list={[family === id && "on"]} href={`${root}family/${id}/`}>{label} <span class="n">{assetsForFamily(id).length}</span></a>
+        ))}
+      </div>
+    </details>
+    <button class="chip satisfy" type="button">Satisfied</button>
+  </nav>
+</div>

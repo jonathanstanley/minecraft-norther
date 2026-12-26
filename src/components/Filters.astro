@@ -1,27 +1,44 @@
 ---
+import { listedMobs, mobsForGroup, relationLabels, relationsFor } from "../data/mobs";
+
 interface Props {
   current: string;
+  relation?: string;
 }
 
-const { current } = Astro.props;
+const { current: currentProp, relation = "" } = Astro.props;
+const current = currentProp === "renamed" ? "changed" : currentProp;
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 const links = [
-  ["all", "All", base],
-  ["passive", "Passive", `${base}group/passive/`],
-  ["neutral", "Neutral", `${base}group/neutral/`],
-  ["hostile", "Hostile", `${base}group/hostile/`],
-  ["boss", "Boss", `${base}group/boss/`],
-  ["unused", "Unused", `${base}group/unused/`],
-  ["creepy", "Creepy only", `${base}group/creepy/`],
-  ["unique", "Has unique job", `${base}group/unique/`],
-  ["hostile-state", "Has hostile state", `${base}group/hostile-state/`],
-  ["themes", "Theme ideas", `${base}themes/`],
-];
+  ["all", "All", base, listedMobs().length],
+  ["changed", "Changed", `${base}group/changed/`, mobsForGroup("changed").length],
+  ["passive", "Passive", `${base}group/passive/`, mobsForGroup("passive").length],
+  ["neutral", "Neutral", `${base}group/neutral/`, mobsForGroup("neutral").length],
+  ["hostile", "Hostile", `${base}group/hostile/`, mobsForGroup("hostile").length],
+  ["unchosen", "Unchosen", `${base}group/unchosen/`, mobsForGroup("unchosen").length],
+  ["boss", "Boss", `${base}group/boss/`, mobsForGroup("boss").length],
+  ["gate", "Gate", `${base}group/gate/`, mobsForGroup("gate").length],
+  ["dropped", "Dropped", `${base}group/dropped/`, mobsForGroup("dropped").length],
+] as const;
+const relationCount = (id: string) => listedMobs().filter((mob) => relationsFor(mob.current).includes(id)).length;
 ---
-<nav>
-  {links.map(([id, label, href]) => (
-    <a class:list={["chip", current === id && "on"]} href={href}>{label}</a>
-  ))}
-</nav>
+<div class="toolbar">
+  <nav>
+    {links.map(([id, label, href, count]) => (
+      <a class:list={["chip", current === id && !relation && "on"]} href={href}>{label} <span class="n">{count}</span></a>
+    ))}
+    <details class="menu">
+      <summary class:list={["chip", relation && "on"]}>{relation ? relationLabels[relation] : "Relation"}{relation ? <> <span class="n">{relationCount(relation)}</span></> : null} ▾</summary>
+      <div class="menu-list">
+        <a href={base}>All relations <span class="n">{listedMobs().length}</span></a>
+        {Object.entries(relationLabels).map(([id, label]) => (
+          <a class:list={[relation === id && "on"]} href={`${base}relation/${id}/`}>{label} <span class="n">{relationCount(id)}</span></a>
+        ))}
+      </div>
+    </details>
+    <button class="chip satisfy" type="button">Satisfied</button>
+    <button class="chip usual" type="button" title="Mobs seen in most gameplay">Usual</button>
+  </nav>
+</div>

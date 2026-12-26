@@ -16,4 +16,4 @@
 
 ## Not decided
 
-Most mob names and costumes are still open. See [language/mob-names.md](language/mob-names.md).
+Most mob names and costumes are still open. The working list is the mob catalog on the site.

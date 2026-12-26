@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guardian mockups</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--foreground);
+      font-family: var(--font-sans, system-ui, sans-serif);
+    }
+    h1 { font-size: 1.05rem; margin: 0 0 0.25rem; font-weight: 650; }
+    h2 { font-size: 0.88rem; margin: 1.1rem 0 0.4rem; font-weight: 650; }
+    p { font-size: 0.8rem; line-height: 1.45; margin: 0 0 0.55rem; color: var(--muted, var(--foreground)); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius, 10px);
+      overflow: hidden;
+    }
+    .pic {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    .cap { padding: 8px 10px 10px; }
+    .cap b { display: block; font-size: 0.8rem; }
+    .cap span { display: block; margin-top: 3px; font-size: 0.7rem; line-height: 1.35; color: var(--muted, var(--foreground)); }
+    .note { margin-top: 0.9rem; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Guardian mockups</h1>
+  <p>Look ideas only. The catalog is unchanged. If Guardian stays, it is neutral: a tractor beam that pulls or holds, blunt nubs, and no damage.</p>
+
+  <h2>Current</h2>
+  <div class="grid">
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/public/mobs/guardian.png" alt="Vanilla Guardian with a staring cyclops eye and orange spikes" />
+      </div>
+      <figcaption class="cap"><b>Guardian now</b><span>Vanilla look. One staring eye, orange spikes, always hostile.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/guardian-rebuild.png" alt="Rebuilt vanilla Guardian voxel model" />
+      </div>
+      <figcaption class="cap"><b>Rebuilt vanilla</b><span>Same cube, tail, spikes, and cyclops eye, rendered as a Minecraft voxel model.</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>Keep ideas</h2>
+  <div class="grid">
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/guardian-nubs.png" alt="Softened Guardian with two eyes and blunt orange nubs" />
+      </div>
+      <figcaption class="cap"><b>Softened nubs</b><span>Same Guardian body and tail. Two friendly eyes, blunt nubs, no laser.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/guardian-nubs-beam.png" alt="Softened Guardian holding a prismarine crystal in a tractor beam" />
+      </div>
+      <figcaption class="cap"><b>Tractor beam</b><span>Soft cyan pull from a forehead crystal. Holds a crystal cluster. No damage.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/lantern-fish.png" alt="Sea lantern cube fish with a gold cap and friendly face" />
+      </div>
+      <figcaption class="cap"><b>Lantern keeper</b><span>Sea-lantern cube, gold cap, short fins. Ties the mob to its crystal drop.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/lantern-fish-beam.png" alt="Lantern keeper holding a crystal in a tractor beam from the cap" />
+      </div>
+      <figcaption class="cap"><b>Lantern beam</b><span>Same lantern keeper. Beam leaves the cap, not the face.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/prismarine-keeper.png" alt="Prismarine cube keeper with a crystal on the cap" />
+      </div>
+      <figcaption class="cap"><b>Prismarine keeper</b><span>Monument prismarine body, dark cap, crystal on top. Still a monument guardian.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/guardian-soft.png" alt="Guardian with two eyes and no spikes" />
+      </div>
+      <figcaption class="cap"><b>No spikes</b><span>Friendliest vanilla restyle. Loses the Guardian silhouette.</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>If Guardian is dropped</h2>
+  <p>Ocean monuments already use prismarine and sea lanterns. Mining still gives those blocks. What goes away is the renewable shard and crystal drops used to craft extra prismarine and new sea lanterns.</p>
+  <div class="grid">
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/recover-mine.png" alt="Pickaxe breaking prismarine into shards" />
+      </div>
+      <figcaption class="cap"><b>Monument mining</b><span>Breaking prismarine drops shards. The monument stays the source.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/recover-lantern.png" alt="Sea lantern breaking into prismarine crystals" />
+      </div>
+      <figcaption class="cap"><b>Sea lantern recovery</b><span>Breaking monument lanterns drops crystals. Silk Touch still keeps the block.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/recover-glow.png" alt="Glow ink sac plus prismarine shard crafts prismarine crystals" />
+      </div>
+      <figcaption class="cap"><b>Glow ink craft</b><span>Glow squid stay. Glow ink plus a shard crafts a crystal, so lanterns stay craftable.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/recover-pickle.png" alt="Sea pickle plus prismarine shard crafts a sea lantern" />
+      </div>
+      <figcaption class="cap"><b>Sea pickle lantern</b><span>A sea pickle plus shards crafts a sea lantern. Skips the crystal item.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/recover-prismarine.png" alt="Four prismarine shards craft a prismarine block" />
+      </div>
+      <figcaption class="cap"><b>Prismarine craft</b><span>Four shards still craft prismarine, same as vanilla.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/recover-lantern-craft.png" alt="Prismarine shard plus crystals craft a sea lantern" />
+      </div>
+      <figcaption class="cap"><b>Lantern craft</b><span>Once crystals exist, sea lanterns stay on the vanilla recipe.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/recover-fish.png" alt="Fishing rod catching prismarine shards and crystals" />
+      </div>
+      <figcaption class="cap"><b>Fishing</b><span>Rare shard or crystal, like nautilus shells. Slower, but renewable.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/recover-chest.png" alt="Underwater chest holding prismarine shards and crystals" />
+      </div>
+      <figcaption class="cap"><b>Ocean chests</b><span>Shipwrecks, ruins, buried treasure, and monument chests can hold the drops.</span></figcaption>
+    </figure>
+  </div>
+  <p class="note">A practical drop path is monument mining for shards, plus glow ink to craft crystals. Sea lanterns then stay available without the Guardian.</p>
+</body>
+</html>

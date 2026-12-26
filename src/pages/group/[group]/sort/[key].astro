@@ -2,27 +2,20 @@
 import Layout from "../../../../layouts/Layout.astro";
 import Filters from "../../../../components/Filters.astro";
 import MobTable from "../../../../components/MobTable.astro";
-import { mobs, sortMobs } from "../../../../data/mobs";
+import { mobsForGroup, sortMobs } from "../../../../data/mobs";
 
 export function getStaticPaths() {
-  const groups = ["passive", "neutral", "hostile", "boss", "unused", "creepy", "unique", "hostile-state"];
-  const keys = ["name", "proposed", "concept", "role", "hostile", "creep", "group"];
+  const groups = ["renamed", "changed", "passive", "neutral", "hostile", "unchosen", "boss", "gate", "unique", "hostile-state", "dropped"];
+  const keys = ["name", "proposed", "concept", "role", "hostile", "creep", "group", "impact"];
   return groups.flatMap((group) => keys.map((key) => ({ params: { group, key } })));
 }
 
 const group = Astro.params.group ?? "passive";
 const key = Astro.params.key ?? "creep";
-const filtered = mobs.filter((mob) => {
-  if (group === "creepy") return mob.creep >= 4;
-  if (group === "unique") return mob.role !== "";
-  if (group === "hostile-state") return mob.hostile !== "None";
-  return mob.group.toLowerCase() === group;
-});
-const list = sortMobs(filtered, key);
+const list = sortMobs(mobsForGroup(group), key);
 ---
 <Layout title={`Mob names: ${group}, sorted by ${key}`}>
   <h1>Mob names</h1>
-  <p>{list.length} mobs. Sorted by {key}. Click a picture to enlarge. Click anywhere or press Escape to close.</p>
   <Filters current={group} />
   <MobTable mobs={list} sort={key} group={group} />
 </Layout>

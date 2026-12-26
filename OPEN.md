@@ -2,7 +2,101 @@
 
 - Java, Bedrock, or both?
 - Which mob names are actually wanted, beyond the ones already said?
+- If skeletons are dropped, where do music discs come from?
+- Hostile mobs still need names that can fight. Friendly names such as elf or kid should not attack.
 - Should item names such as blaze rod change on screen?
 - Should Overworld lava stay as lava?
-- How should the rest of the death messages be softened?
+- How should the remaining death messages be softened, beyond the lines already rewritten?
 - Treehouse village and hollow giant were liked or interesting, but the plan also says no structure generator. Which one wins?
+- If drowned are dropped, should tridents get another source?
+
+# Answered
+
+- Drop bat, mooshroom, endermite, silverfish, creaking, zombie, husk, frostbite, zombie horse, camel husk, zombie nautilus, zombified piglin, zoglin, skeleton horse, spider, cave spider, skeleton, stray, bogged, parched, drowned, piglin brute, and elder guardian. They appear only in the Dropped filter.
+- Fungus, mushrooms, wart, and other food stay. Mooshroom stays dropped.
+- Each dropped mob has a note about the gameplay effect. Spiders also drop cobwebs, and string is increased through cats, wool to string, and other leftover sources.
+- Drop cobwebs. String will be more available through cats and wool. Cats gift string more often. Wool can craft into string.
+- Drop skeletons, including Stray, Bogged, and Parched. Wither Skeleton stays. Bone meal comes from chickens, fish, kelp, and other sources such as composters.
+- Zombie Villager stays. It is the only kept zombie or zombified mob.
+- Drop drowned. Tridents mainly come from drowned. Nautilus shells still come from fishing.
+- Zombie Villager becomes Sick Villager. Same cure loop.
+- Snow Golem becomes Snowman.
+- Enderman keeps the Minecraft name.
+- Squid stay. In Java, squid are the survival source of ink sacs. Fishing ink is rare. Spawn rate can be lowered.
+- Squid and Glow Squid keep their Minecraft names and use the box cuttlefish look. Squid is teal with orange spots. Glow Squid is the same model with cyan glow and sparkles.
+- Piglins keep their sword and gold hostility. They are not renamed to elves.
+- Piglin becomes Guard and uses the red wind-up toy look with metal legs. The face is emotionless, with no mouth. Piglin Brute is dropped. Hoglin becomes Yak. They share the Guard relation.
+- Yak starts neutral and can become an angry yak. Same charge and breeding. Charges if hit.
+- Angry yak eyes are closed a bit. The calm yak keeps the open eyes.
+- Satisfaction is a manual toggle. A rename or a like does not mark a mob satisfied. The checkmark turns on. The card outline stays the same.
+- The Satisfied filter cycles through all cards, only satisfied cards, and only not satisfied cards.
+- The Usual filter cycles through all cards, only mobs seen in most gameplay, and only the rest. Usual hides player-spawned mobs such as Wither, Snowman, Copper Golem, and Happy Gas; illagers, Ravager, and Vex; Buzzard, which appears after sleepless nights and not on Peaceful; and Warden.
+- The Changed filter shows kept mobs that have a new name, a new look, or a changed fight group, plus angry states with a changed skin.
+- Neutral does not show angry cards. Mobs with another state use a different card outline.
+- Dual-state mobs keep one card image. The modal shows every state, with before and after for each changed state.
+- Angry Enderman stays the original Minecraft screaming look.
+- Angry cards use the vanilla angry original, not the calm parent. Llama, trader llama, dolphin, and nautilus keep the same vanilla look when angry.
+- Only angry skins with evil red eyes are changed: wolf and bee. The angry pose stays. Only the eyes change. Other angry states keep the Minecraft look.
+- Iron Golem never has red eyes. Calm and angry both use cream eyes. The angry pose stays.
+- Each renamed mob has a new preview image. Clicking the image shows the original and the new preview together.
+- Renamed previews are transparent PNGs at the original image size. They stay within Minecraft voxel models and texture resolution.
+- Gas keeps the vanilla ghast look. Both Gas previews use the original ghast and happy ghast images.
+- Breeze keeps the Minecraft name and vanilla look.
+- Wither Skeleton becomes Royal Guard. It is a person, not a dark skeleton. The navy and gold outfit stays.
+- Guardian keeps the Minecraft name and belongs to Sea. Elder Guardian is dropped. Wet sponges and Tide armor trim go away. Mining fatigue from ocean monuments goes away.
+- Guardian stays and uses the Prismarine keeper look: prismarine cube, two open eyes, no mouth, short fins, and a crystal on top. It is neutral. The beam locks on and does not hurt. It fights if hit.
+- Phantom becomes Buzzard. Same sleepless-night dive, with a different skin. Not an owl.
+- Creeper keeps the Minecraft name. Stinker was dropped.
+- Shulker keeps the Minecraft name. Gift Box was dropped because a gift should not attack.
+- Giant and Illusioner are unused in normal play. Drop them from the catalog.
+- Ender Dragon keeps the Minecraft original unchanged.
+- Warden keeps the Minecraft name.
+- Wither keeps the Minecraft name. Frost King was dropped.
+- Creaking is dropped. Mining a creaking heart still drops resin clumps. Hitting a creaking is the renewable resin farm.
+- Ghast and Happy Ghast both become Gas. Ghast stays in the catalog.
+- Ghast becomes neutral. It stays on the Hostile page with a Hostile → Neutral indicator.
+- Blaze becomes Frost. Same shots, ice instead of fire.
+- Breeze keeps the Minecraft original unchanged.
+- Vindicator, Pillager, and Ravager keep their original Minecraft names.
+- Frostbite is a zombie variant and belongs in the Zombie relation.
+- Mobs with no family relation belong in Unrelated.
+- Food-source mobs share the Food relation: Cow, Mooshroom, Sheep, Chicken, Pig, Rabbit, Hoglin, Cod, Salmon, and Tropical Fish.
+- Crimson Fungus becomes Dusted Fir Sprout. Warped Fungus becomes Frost Fir Sprout. Huge fungi become Huge Dusted Fir and Huge Frost Fir.
+- Crimson wood becomes the Dusted series: brown wood with a snow dusting.
+- Weeping vines hang from the ceiling and become Holly. Same climb.
+- Nether always becomes Norther. Nether Wart becomes Norther Sparkle Berry. Nether Wart Block becomes Norther Sparkle Block. Warped Wart Block becomes Frost Leaves.
+- Real-world blocks keep the Minecraft look: quartz, basalt, obsidian, crying obsidian, gravel, and magma. Red Nether Bricks become Deep Norther Bricks. Frost items take the pale ice color.
+- Brown Mushroom becomes Cocoa Bloom. Red Mushroom becomes Berry Bloom. Mushroom Stew becomes Bloom Stew.
+- Other animals are grouped as Tamable, Sea, and Wild.
+- Nautilus, Zombie Nautilus, and Guardian belong to Sea. Elder Guardian is dropped.
+- Ghast, Happy Ghast, Iron Golem, Snow Golem, and Copper Golem belong to Unrelated.
+- Each mob belongs to one family, except zombified mobs may also join Zombie and skeletonified mobs may also join Skeleton. Zombie Horse and Skeleton Horse also stay in Horse. Zombie Villager also stays in Villager. Zombie Nautilus also stays in Sea. Zombified Piglin and Zoglin also stay in Guard. Camel Husk also stays in Horse.
+- Skeleton Horse is dropped. Skeleton traps would no longer appear.
+- Wither Skeleton stays. It is still the source of skulls for summoning the Wither.
+- Spider and Cave Spider belonged to Wild. Both are dropped.
+- Strider keeps the Minecraft name. The winter coat look stays.
+- Strider is not Wild. It is not a real creature. It belongs in Unrelated.
+- Wild family is Fox, Panda, Polar Bear, Goat, Armadillo, Sniffer, Bee, and Ocelot. Those wild mobs are satisfied.
+- Sea mobs are satisfied, including Guardian. Squid and Glow Squid are satisfied.
+- Tamable mobs are satisfied: Wolf, Cat, Parrot, Llama, and Trader Llama.
+- Food mobs are satisfied: Cow, Sheep, Chicken, Pig, Rabbit, Cod, Salmon, and Tropical Fish.
+- Villager mobs are satisfied: Villager, Wandering Trader, and Sick Villager.
+- Cube mobs are satisfied: Slime, Hail Cube, and Sulfur Cube.
+- Horse family is satisfied: Horse, Donkey, Mule, and Camel.
+- Illager family is satisfied: Pillager, Vindicator, Politician, and Ravager.
+- Skeleton family is satisfied: Royal Guard and Wither.
+- Satisfied: Buzzard, Vex, Frost, Ender Dragon, Yak, Snowman, Strider, Allay, Breeze, and Shulker.
+- Satisfied: Enderman, Bureaucrat, Iron Golem, Copper Golem, and Snowman.
+- Satisfied: both Gas, Ghast and Happy Ghast.
+- Satisfied: Creeper and Warden.
+- Satisfied: Guard.
+- Satisfied: Yak, including Angry Yak.
+- Satisfied: Guardian.
+- No creepy filter.
+- Drop killer bunny
+- Hostile filter includes angry and hostile states, including Angry Iron Golem.
+- Unchosen filter starts with hostile mobs, then removes bosses, angry states, and illagers.
+- Death messages: arrows become pricked. Fireballed stays. Died from dehydration becomes was too thirsty. Freeze, burn, sting, poke, and prick drop to death. Starved to death becomes was too hungry. Was killed or died becomes was hurt. Was killed by, slain by, or died because of becomes was hit by. Magic becomes trickery. Speared, impaled, and skewered become poked. Drowned becomes ran out of air. Blown up becomes couldn't stand the shock. Suffocated in a wall becomes trapped in a wall. Shriek becomes boom. Wording describes what happened and does not say died, death, killed, or lost.
+- Fire keeps the fire name. Fire crackles. Soul fire can stay the blue Norther flame. In the Norther, blue fire can appear more often than regular fire if that is only a theme change.
+- Wording changes stay limited to dark, evil, creepy, death-like, or already decided names. Ordinary verbs stay: fangs snap, giggles, curses, whispers, lurks, watches, groans, roars, attacks, and stomped. Eerie becomes strange. Ghast cries becomes Gas calls. Growl becomes grunt. Explodes and blasts become bursts.
+- Ominous trial rewards are the floating items an ominous Trial Spawner puts out, including the ominous trial key. Ominous becomes marked. Omen becomes sign.

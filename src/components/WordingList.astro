@@ -1,0 +1,36 @@
+---
+import ShownCount from "./ShownCount.astro";
+import { type WordingRow } from "../data/wording";
+import { lineParts } from "../lib/diff";
+
+interface Props {
+  rows: WordingRow[];
+  one: string;
+  many: string;
+}
+
+const { rows, one, many } = Astro.props;
+---
+<ShownCount n={rows.length} one={one} many={many} />
+<div class="death-list">
+  {rows.map((row) => (
+    <article class="death-line">
+      <div class="cause">{row.label}</div>
+      <p class="phrase">
+        {lineParts(row.vanilla, row.next).map((part) => {
+          if (part.kind === "same") return <span class="word same">{part.text}</span>;
+          if (part.old && part.next) {
+            return (
+              <span class="word replace">
+                <span class="was">{part.old}</span>
+                <span class="now">{part.next}</span>
+              </span>
+            );
+          }
+          if (part.old) return <span class="word remove">{part.old}</span>;
+          return <span class="word add">{part.next}</span>;
+        })}
+      </p>
+    </article>
+  ))}
+</div>

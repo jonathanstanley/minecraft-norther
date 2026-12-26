@@ -1,0 +1,28 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import Filters from "../../../../components/Filters.astro";
+import MobTable from "../../../../components/MobTable.astro";
+import { listedMobs, relationLabels, relationsFor, retiredRelations, sortMobs } from "../../../../data/mobs";
+
+export function getStaticPaths() {
+  const rels = [...Object.keys(relationLabels), ...Object.keys(retiredRelations)];
+  const keys = ["name", "proposed", "hostile", "creep", "impact"];
+  return rels.flatMap((rel) => keys.map((key) => ({ params: { rel, key } })));
+}
+
+const requested = Astro.params.rel ?? "skeleton";
+const rel = retiredRelations[requested] ?? requested;
+const key = Astro.params.key ?? "creep";
+if (retiredRelations[requested]) {
+  const base = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  return Astro.redirect(`${base}relation/${rel}/sort/${key}/`);
+}
+const list = sortMobs(listedMobs().filter((mob) => relationsFor(mob.current).includes(rel)), key);
+---
+<Layout title={`Mob names: ${relationLabels[rel] ?? rel}`}>
+  <h1>Mob names</h1>
+  <Filters current="all" relation={rel} />
+  <MobTable mobs={list} sort={key} relation={rel} />
+</Layout>

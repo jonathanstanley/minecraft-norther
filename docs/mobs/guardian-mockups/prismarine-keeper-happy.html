@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happier Prismarine keeper</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--foreground);
+      font-family: var(--font-sans, system-ui, sans-serif);
+    }
+    h1 { font-size: 1.05rem; margin: 0 0 0.25rem; font-weight: 650; }
+    p { font-size: 0.8rem; line-height: 1.45; margin: 0 0 0.55rem; color: var(--muted, var(--foreground)); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius, 10px);
+      overflow: hidden;
+    }
+    .pic {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    .shot img { image-rendering: auto; }
+    .cap { padding: 8px 10px 10px; }
+    .cap b { display: block; font-size: 0.8rem; }
+    .cap span { display: block; margin-top: 3px; font-size: 0.7rem; line-height: 1.35; color: var(--muted, var(--foreground)); }
+    .wide { grid-column: 1 / -1; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <h1>Happier Prismarine keeper</h1>
+  <p>Laser and tractor beam are the same Guardian beam. It locks on, charges from purple to yellow, then hurts. It does not slow you. Slow mining in monuments came from Elder Guardian, which is already dropped. The catalog is unchanged.</p>
+  <div class="grid">
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/prismarine-keeper.png" alt="Current Prismarine keeper with a frown" />
+      </div>
+      <figcaption class="cap"><b>Last keeper</b><span>Same prismarine cube. The mouth turns down, so the face looks sad.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/prismarine-keeper-happy.png" alt="Happier Prismarine keeper with bigger eyes, a smile, and a crystal on top" />
+      </div>
+      <figcaption class="cap"><b>Happy keeper</b><span>Bigger eyes, a smile, blush, lighter cap, brighter crystal.</span></figcaption>
+    </figure>
+    <figure class="card">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/prismarine-keeper-lantern.png" alt="Happy Prismarine keeper with a sea lantern on top" />
+      </div>
+      <figcaption class="cap"><b>Lantern keeper</b><span>Same happy face. A sea lantern sits on top, so the monument glow stays with the mob.</span></figcaption>
+    </figure>
+    <figure class="card shot">
+      <div class="pic">
+        <img src="/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536/docs/mobs/guardian-mockups/vanilla-guardian-laser.png" alt="Real Minecraft screenshot of Guardians firing lasers at a squid" />
+      </div>
+      <figcaption class="cap"><b>Vanilla beam</b><span>Real in-game laser. Guardians lock this beam on a target, then it hurts. Screenshot from Minecraft Wiki.</span></figcaption>
+    </figure>
+  </div>
+  <p>Look ideas only. No catalog change until you say so.</p>
+</body>
+</html>

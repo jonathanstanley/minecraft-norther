@@ -1,0 +1,22 @@
+---
+import { countLabel } from "../lib/count";
+
+interface Props {
+  n: number;
+  one: string;
+  many?: string;
+  live?: boolean;
+  prefix?: string;
+}
+
+const { n, one, many = `${one}s`, live = false, prefix = "" } = Astro.props;
+---
+<div class="note shown-count">
+  {prefix && <span>{prefix}</span>}
+  {prefix && <span aria-hidden="true"> · </span>}
+  <span
+    data-shown-count={live ? "" : undefined}
+    data-one={live ? one : undefined}
+    data-many={live ? many : undefined}
+  >{countLabel(n, one, many)}</span>
+</div>
