@@ -1,0 +1,40 @@
+---
+import { slug, type Mob } from "../data/mobs";
+
+interface Props {
+  mobs: Mob[];
+  sort: string;
+}
+
+const { mobs, sort } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const sortHref = (key: string) => `${base}sort/${key}/`;
+---
+<table>
+  <thead>
+    <tr>
+      <th>Picture</th>
+      <th><a href={sortHref("name")}>Current name</a></th>
+      <th><a href={sortHref("proposed")}>Proposed name</a></th>
+      <th>Concept</th>
+      <th>Unique job</th>
+      <th><a href={sortHref("creep")}>Creepiness</a></th>
+      <th><a href={sortHref("group")}>Group</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    {mobs.map((mob) => (
+      <tr>
+        <td><img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} /></td>
+        <td>{mob.current}</td>
+        <td>{mob.proposed}</td>
+        <td>{mob.concept}</td>
+        <td>{mob.role}</td>
+        <td class="num">{mob.creep}</td>
+        <td>{mob.group}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

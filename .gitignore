@@ -3,6 +3,8 @@
 .env.*
 *.pem
 node_modules/
+dist/
+.astro/
 
 # Local T3 preview pages with machine-specific image paths
 /norther-*.html

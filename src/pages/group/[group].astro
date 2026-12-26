@@ -1,0 +1,32 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Filters from "../../components/Filters.astro";
+import MobTable from "../../components/MobTable.astro";
+import { mobs, sortMobs, type MobGroup } from "../../data/mobs";
+
+export function getStaticPaths() {
+  return [
+    { params: { group: "passive" } },
+    { params: { group: "neutral" } },
+    { params: { group: "hostile" } },
+    { params: { group: "boss" } },
+    { params: { group: "unused" } },
+    { params: { group: "creepy" } },
+    { params: { group: "unique" } },
+  ];
+}
+
+const group = Astro.params.group ?? "passive";
+const filtered = mobs.filter((mob) => {
+  if (group === "creepy") return mob.creep >= 4;
+  if (group === "unique") return mob.role !== "";
+  return mob.group.toLowerCase() === group;
+});
+const list = sortMobs(filtered, "creep");
+---
+<Layout title={`Mob names: ${group}`}>
+  <h1>Mob names</h1>
+  <p>{list.length} mobs.</p>
+  <Filters current={group} />
+  <MobTable mobs={list} sort="creep" />
+</Layout>

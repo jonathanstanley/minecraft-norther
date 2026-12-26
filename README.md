@@ -1,16 +1,19 @@
 # Minecraft Norther plan
 
-This repo holds the plan for a kid-friendly Minecraft presentation pass.
+Kid-friendly Minecraft presentation notes.
 
-The notes here only record what was actually said. Names and wording that were never chosen are left blank.
+## Site
 
-## Folders
+The mob list is an Astro site:
 
-- [language/](language/) — names and on-screen text
-  - [language/death-messages.md](language/death-messages.md)
-  - [language/mobs.html](language/mobs.html) — every mob, including unique jobs
-  - [language/place-names.md](language/place-names.md)
-- [norther.md](norther.md) — Norther look
-- [mobs.md](mobs.md) — mob presentation
-- [scope.md](scope.md) — what the plan does and does not change
-- [OPEN.md](OPEN.md) — questions still unanswered
+- Local: `bun install && bun run dev`
+- Live: https://jonathanstanley.github.io/minecraft-norther/
+
+## Notes
+
+- [language/death-messages.md](language/death-messages.md)
+- [language/place-names.md](language/place-names.md)
+- [norther.md](norther.md)
+- [mobs.md](mobs.md)
+- [scope.md](scope.md)
+- [OPEN.md](OPEN.md)

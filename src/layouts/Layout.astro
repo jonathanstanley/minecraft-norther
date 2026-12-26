@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: CanvasText;
+        --muted: GrayText;
+        --bg: Canvas;
+        --line: color-mix(in srgb, CanvasText 18%, transparent);
+        --chip: color-mix(in srgb, CanvasText 8%, Canvas);
+      }
+      html, body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; }
+      main { padding: 12px; }
+      h1 { font-size: 1.1rem; margin: 0 0 0.3rem; }
+      p { margin: 0 0 0.6rem; color: var(--muted); }
+      nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+      a.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--fg); text-decoration: none; font-size: 0.8rem; }
+      a.chip.on { background: var(--chip); }
+      table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+      th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      th a { color: inherit; }
+      img { display: block; width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

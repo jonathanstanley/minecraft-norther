@@ -1,0 +1,24 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Filters from "../../components/Filters.astro";
+import MobTable from "../../components/MobTable.astro";
+import { mobs, sortMobs } from "../../data/mobs";
+
+export function getStaticPaths() {
+  return [
+    { params: { key: "name" } },
+    { params: { key: "proposed" } },
+    { params: { key: "creep" } },
+    { params: { key: "group" } },
+  ];
+}
+
+const key = Astro.params.key ?? "creep";
+const list = sortMobs(mobs, key);
+---
+<Layout title={`Mob names sorted by ${key}`}>
+  <h1>Mob names</h1>
+  <p>{list.length} mobs. Sorted by {key}.</p>
+  <Filters current="all" />
+  <MobTable mobs={list} sort={key} />
+</Layout>
