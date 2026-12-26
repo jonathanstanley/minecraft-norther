@@ -23,6 +23,7 @@ const sortHref = (key: string) =>
         <th><a href={sortHref("proposed")}>Proposed name</a></th>
         <th><a href={sortHref("concept")}>Concept</a></th>
         <th><a href={sortHref("role")}>Unique job</a></th>
+        <th><a href={sortHref("hostile")}>Hostile state</a></th>
         <th><a href={sortHref("creep")}>Creepiness</a></th>
         <th><a href={sortHref("group")}>Group</a></th>
       </tr>
@@ -39,6 +40,7 @@ const sortHref = (key: string) =>
           <td>{mob.proposed}</td>
           <td>{mob.concept}</td>
           <td>{mob.role}</td>
+          <td>{mob.hostile}</td>
           <td class="num">{mob.creep}</td>
           <td>{mob.group}</td>
         </tr>

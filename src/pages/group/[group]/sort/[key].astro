@@ -5,8 +5,8 @@ import MobTable from "../../../../components/MobTable.astro";
 import { mobs, sortMobs } from "../../../../data/mobs";
 
 export function getStaticPaths() {
-  const groups = ["passive", "neutral", "hostile", "boss", "unused", "creepy", "unique"];
-  const keys = ["name", "proposed", "concept", "role", "creep", "group"];
+  const groups = ["passive", "neutral", "hostile", "boss", "unused", "creepy", "unique", "hostile-state"];
+  const keys = ["name", "proposed", "concept", "role", "hostile", "creep", "group"];
   return groups.flatMap((group) => keys.map((key) => ({ params: { group, key } })));
 }
 
@@ -15,6 +15,7 @@ const key = Astro.params.key ?? "creep";
 const filtered = mobs.filter((mob) => {
   if (group === "creepy") return mob.creep >= 4;
   if (group === "unique") return mob.role !== "";
+  if (group === "hostile-state") return mob.hostile !== "None";
   return mob.group.toLowerCase() === group;
 });
 const list = sortMobs(filtered, key);
