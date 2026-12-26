@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Every mob</title>
+  <style>
+    :root { color-scheme: light dark; }
+    html, body { margin: 0; padding: 0; background: transparent; color: var(--foreground); font-family: var(--font-sans, system-ui, sans-serif); }
+    h1 { font-size: 1.05rem; margin: 0 0 0.25rem; font-weight: 650; }
+    p { font-size: 0.8rem; line-height: 1.35; margin: 0 0 0.5rem; color: var(--muted, var(--foreground)); }
+    .scroll { overflow: auto; max-height: 720px; border: 1px solid var(--border); border-radius: var(--radius, 10px); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    th { position: sticky; top: 0; background: var(--secondary); color: var(--secondary-foreground, var(--foreground)); cursor: pointer; }
+    td { background: var(--card); }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <h1>Every mob</h1>
+  <p>Click a column heading to sort. New name is blank unless a name was already said. Creepiness rates the current vanilla look from 0 to 10.</p>
+  <div class="scroll">
+    <table id="mobs">
+      <thead>
+        <tr>
+          <th data-key="0">Current name</th>
+          <th data-key="1">New name</th>
+          <th data-key="2">Creepiness</th>
+          <th data-key="3">Group</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Wither</td><td></td><td>10</td><td>Boss</td></tr>
+<tr><td>Wither Skeleton</td><td>nutcracker / royal guard</td><td>10</td><td>Hostile</td></tr>
+<tr><td>Skeleton</td><td></td><td>9</td><td>Hostile</td></tr>
+<tr><td>Witch</td><td></td><td>9</td><td>Hostile</td></tr>
+<tr><td>Bogged</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Creeper</td><td>Stinker / skunk</td><td>8</td><td>Hostile</td></tr>
+<tr><td>Drowned</td><td></td><td>8</td><td>Neutral</td></tr>
+<tr><td>Evoker</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Frostbite</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Giant</td><td></td><td>8</td><td>Unused</td></tr>
+<tr><td>Husk</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Illusioner</td><td></td><td>8</td><td>Unused</td></tr>
+<tr><td>Parched</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Phantom</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Stray</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Vex</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Warden</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Zoglin</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Zombie</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Zombie Villager</td><td></td><td>8</td><td>Hostile</td></tr>
+<tr><td>Zombified Piglin</td><td></td><td>8</td><td>Neutral</td></tr>
+<tr><td>Blaze</td><td>Jack Frost</td><td>7</td><td>Hostile</td></tr>
+<tr><td>Camel Husk</td><td></td><td>7</td><td>Passive</td></tr>
+<tr><td>Cave Spider</td><td></td><td>7</td><td>Neutral</td></tr>
+<tr><td>Creaking</td><td></td><td>7</td><td>Hostile</td></tr>
+<tr><td>Ghast</td><td></td><td>7</td><td>Hostile</td></tr>
+<tr><td>Skeleton Horse</td><td></td><td>7</td><td>Passive</td></tr>
+<tr><td>Vindicator</td><td></td><td>7</td><td>Hostile</td></tr>
+<tr><td>Zombie Horse</td><td></td><td>7</td><td>Passive</td></tr>
+<tr><td>Zombie Nautilus</td><td></td><td>7</td><td>Neutral</td></tr>
+<tr><td>Elder Guardian</td><td></td><td>6</td><td>Hostile</td></tr>
+<tr><td>Ender Dragon</td><td></td><td>6</td><td>Boss</td></tr>
+<tr><td>Enderman</td><td>spaceman</td><td>6</td><td>Neutral</td></tr>
+<tr><td>Pillager</td><td></td><td>6</td><td>Hostile</td></tr>
+<tr><td>Ravager</td><td></td><td>6</td><td>Hostile</td></tr>
+<tr><td>Spider</td><td>raccoon</td><td>6</td><td>Neutral</td></tr>
+<tr><td>Endermite</td><td></td><td>5</td><td>Hostile</td></tr>
+<tr><td>Guardian</td><td></td><td>5</td><td>Hostile</td></tr>
+<tr><td>Magma Cube</td><td></td><td>5</td><td>Hostile</td></tr>
+<tr><td>Piglin Brute</td><td></td><td>5</td><td>Hostile</td></tr>
+<tr><td>Hoglin</td><td></td><td>4</td><td>Hostile</td></tr>
+<tr><td>Piglin</td><td>elves or snowmen</td><td>4</td><td>Neutral</td></tr>
+<tr><td>Shulker</td><td></td><td>4</td><td>Hostile</td></tr>
+<tr><td>Silverfish</td><td></td><td>4</td><td>Hostile</td></tr>
+<tr><td>Breeze</td><td></td><td>3</td><td>Hostile</td></tr>
+<tr><td>Slime</td><td>slime</td><td>3</td><td>Hostile</td></tr>
+<tr><td>Allay</td><td></td><td>2</td><td>Passive</td></tr>
+<tr><td>Happy Ghast</td><td></td><td>2</td><td>Passive</td></tr>
+<tr><td>Iron Golem</td><td></td><td>2</td><td>Neutral</td></tr>
+<tr><td>Strider</td><td></td><td>2</td><td>Passive</td></tr>
+<tr><td>Sulfur Cube</td><td></td><td>2</td><td>Passive</td></tr>
+<tr><td>Bat</td><td></td><td>1</td><td>Passive</td></tr>
+<tr><td>Bee</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Copper Golem</td><td></td><td>1</td><td>Passive</td></tr>
+<tr><td>Fox</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Glow Squid</td><td></td><td>1</td><td>Passive</td></tr>
+<tr><td>Goat</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Llama</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Mooshroom</td><td></td><td>1</td><td>Passive</td></tr>
+<tr><td>Nautilus</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Panda</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Polar Bear</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Pufferfish</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Sniffer</td><td></td><td>1</td><td>Passive</td></tr>
+<tr><td>Snow Golem</td><td></td><td>1</td><td>Passive</td></tr>
+<tr><td>Squid</td><td></td><td>1</td><td>Passive</td></tr>
+<tr><td>Trader Llama</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Wolf</td><td></td><td>1</td><td>Neutral</td></tr>
+<tr><td>Armadillo</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Axolotl</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Camel</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Cat</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Chicken</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Cod</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Cow</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Dolphin</td><td></td><td>0</td><td>Neutral</td></tr>
+<tr><td>Donkey</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Frog</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Horse</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Mule</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Ocelot</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Parrot</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Pig</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Rabbit</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Salmon</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Sheep</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Tadpole</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Tropical Fish</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Turtle</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Villager</td><td></td><td>0</td><td>Passive</td></tr>
+<tr><td>Wandering Trader</td><td></td><td>0</td><td>Passive</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <script>
+    const table = document.getElementById("mobs");
+    const tbody = table.tBodies[0];
+    let lastKey = "2";
+    let asc = false;
+    table.tHead.addEventListener("click", (event) => {
+      const th = event.target.closest("th");
+      if (!th) return;
+      const key = th.dataset.key;
+      asc = lastKey === key ? !asc : key !== "2";
+      lastKey = key;
+      const rows = [...tbody.rows];
+      rows.sort((a, b) => {
+        const av = a.cells[key].textContent.trim();
+        const bv = b.cells[key].textContent.trim();
+        const an = Number(av);
+        const bn = Number(bv);
+        const cmp = Number.isFinite(an) && Number.isFinite(bn) && av !== "" && bv !== ""
+          ? an - bn
+          : av.localeCompare(bv);
+        return asc ? cmp : -cmp;
+      });
+      rows.forEach((row) => tbody.appendChild(row));
+    });
+  </script>
+</body>
+</html>

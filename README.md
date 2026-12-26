@@ -8,7 +8,8 @@ The notes here only record what was actually said. Names and wording that were n
 
 - [language/](language/) — names and on-screen text
   - [language/death-messages.md](language/death-messages.md)
-  - [language/mob-names.md](language/mob-names.md)
+  - [language/mob-names.md](language/mob-names.md) — every mob
+  - [language/mobs.csv](language/mobs.csv) — sortable mob table
   - [language/place-names.md](language/place-names.md)
 - [norther.md](norther.md) — Norther look
 - [mobs.md](mobs.md) — mob presentation

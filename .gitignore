@@ -5,4 +5,4 @@
 node_modules/
 
 # Local T3 preview pages with machine-specific image paths
-*.html
+/*.html
