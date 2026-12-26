@@ -1,31 +1,16 @@
-# Minecraft Norther
+# Minecraft Norther plan
 
-Kid-friendly presentation pass for Minecraft. Same fights, same terrain, same progression. New costumes, names, and softer words.
+This repo holds the plan for a kid-friendly Minecraft presentation pass.
 
-This repo is the decision record. Implementation comes after the locked items stay stable.
+The notes here only record what was actually said. Names and wording that were never chosen are left blank.
 
-## Where decisions live
+## Folders
 
-Decisions are split by topic in [decisions/](decisions/).
-
-- Language: [decisions/language](decisions/language/)
-- Death messages: [decisions/language/death-messages.md](decisions/language/death-messages.md)
-- Mob names: [decisions/language/mob-names.md](decisions/language/mob-names.md)
-- Open questions: [decisions/open.md](decisions/open.md)
-- Mockups: [docs/reference](docs/reference)
-
-## Status key
-
-| Status | Meaning |
-|---|---|
-| Locked | Current rule. Follow it. |
-| Locked direction | Chosen in conversation, full roster not finished. |
-| Proposed | Suggested wording, waiting for review. |
-| Open | Not decided yet. |
-| Rejected | Considered and turned down. |
-| Superseded | Was decided, then replaced. |
-| Keep | Vanilla text or name stays. |
-
-## Current build rule
-
-The current build is a resource pack: costumes, language, block and lava textures, and softer death messages. No new mobs, no new terrain generator, no new structures.
+- [language/](language/) — names and on-screen text
+  - [language/death-messages.md](language/death-messages.md)
+  - [language/mob-names.md](language/mob-names.md)
+  - [language/place-names.md](language/place-names.md)
+- [norther.md](norther.md) — Norther look
+- [mobs.md](mobs.md) — mob presentation
+- [scope.md](scope.md) — what the plan does and does not change
+- [OPEN.md](OPEN.md) — questions still unanswered
