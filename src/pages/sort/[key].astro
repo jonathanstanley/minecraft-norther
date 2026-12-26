@@ -8,6 +8,8 @@ export function getStaticPaths() {
   return [
     { params: { key: "name" } },
     { params: { key: "proposed" } },
+    { params: { key: "concept" } },
+    { params: { key: "role" } },
     { params: { key: "creep" } },
     { params: { key: "group" } },
   ];
@@ -20,5 +22,5 @@ const list = sortMobs(mobs, key);
   <h1>Mob names</h1>
   <p>{list.length} mobs. Sorted by {key}.</p>
   <Filters current="all" />
-  <MobTable mobs={list} sort={key} />
+  <MobTable mobs={list} sort={key} group="all" />
 </Layout>

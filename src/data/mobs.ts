@@ -109,7 +109,9 @@ export function sortMobs(list: Mob[], key: string): Mob[] {
   const copy = [...list];
   copy.sort((a, b) => {
     if (key === "name") return a.current.localeCompare(b.current);
-    if (key === "proposed") return a.proposed.localeCompare(b.proposed);
+    if (key === "proposed") return a.proposed.localeCompare(b.proposed) || a.current.localeCompare(b.current);
+    if (key === "concept") return a.concept.localeCompare(b.concept) || a.current.localeCompare(b.current);
+    if (key === "role") return a.role.localeCompare(b.role) || a.current.localeCompare(b.current);
     if (key === "group") return a.group.localeCompare(b.group) || a.current.localeCompare(b.current);
     return b.creep - a.creep || a.current.localeCompare(b.current);
   });

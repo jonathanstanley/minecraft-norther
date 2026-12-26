@@ -8,7 +8,7 @@ const list = sortMobs(mobs, "creep");
 ---
 <Layout title="Mob names">
   <h1>Mob names</h1>
-  <p>{list.length} mobs. Proposed names are ideas.</p>
+  <p>{list.length} mobs. Proposed names are ideas. Click a heading to sort.</p>
   <Filters current="all" />
-  <MobTable mobs={list} sort="creep" />
+  <MobTable mobs={list} sort="creep" group="all" />
 </Layout>
