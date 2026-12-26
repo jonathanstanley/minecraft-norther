@@ -4,9 +4,6 @@ interface Props {
 }
 
 const { title } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith("/")
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -24,21 +21,22 @@ const base = import.meta.env.BASE_URL.endsWith("/")
         --chip: color-mix(in srgb, CanvasText 8%, Canvas);
         --radius: 10px;
       }
-      html, body { margin: 0; padding: 12px; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; }
+      html, body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 16px/1.45 system-ui, sans-serif; }
       main { padding: 0; }
-      h1 { font-size: 1.05rem; margin: 0 0 0.25rem; font-weight: 650; }
-      p { font-size: 0.8rem; line-height: 1.35; margin: 0 0 0.5rem; color: var(--muted); }
-      nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
-      a.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--fg); text-decoration: none; font-size: 0.75rem; }
+      h1 { font-size: 1.25rem; margin: 0 0 0.35rem; font-weight: 650; }
+      p { margin: 0 0 0.55rem; }
+      main > p { color: var(--muted); }
+      nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+      a.chip { border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; color: var(--fg); text-decoration: none; font-size: 0.85rem; }
       a.chip.on { background: var(--chip); }
-      .scroll { overflow: auto; max-height: 780px; border: 1px solid var(--line); border-radius: var(--radius); }
-      table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
-      th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-      th { position: sticky; top: 0; background: var(--chip); }
-      th a { color: inherit; }
-      td.pic { width: 52px; }
-      td.pic img { display: block; width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; }
-      .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+      .card { display: grid; grid-template-columns: 88px 1fr; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+      .card-pic { display: flex; align-items: center; justify-content: center; min-height: 88px; }
+      .card img { display: block; width: 80px; height: 80px; object-fit: contain; image-rendering: pixelated; }
+      .card h2 { font-size: 1.05rem; margin: 0 0 0.2rem; }
+      .card p { font-size: 0.92rem; margin: 0 0 0.35rem; }
+      .card .proposed { font-weight: 650; }
+      .card .meta { color: var(--muted); margin: 0; }
       .lightbox { display: none; }
       .lightbox:target {
         display: flex;
@@ -51,6 +49,9 @@ const base = import.meta.env.BASE_URL.endsWith("/")
         background: color-mix(in srgb, Canvas 82%, transparent);
         z-index: 20;
         padding: 24px;
+        color: var(--fg);
+        text-decoration: none;
+        cursor: pointer;
       }
       .lightbox img {
         display: block;
@@ -62,21 +63,22 @@ const base = import.meta.env.BASE_URL.endsWith("/")
         image-rendering: pixelated;
       }
       .lightbox p { margin: 0; color: var(--fg); }
-      a.lightbox-close {
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 4px 10px;
-        color: var(--fg);
-        text-decoration: none;
-        font-size: 0.75rem;
-      }
-      table.ideas { width: 100%; border-collapse: collapse; font-size: 0.76rem; margin: 0 0 1rem; }
-      h2 { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
+      table.ideas { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0 0 1rem; }
+      th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      th { background: var(--chip); }
+      h2 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
     </style>
   </head>
   <body>
     <main id="top">
       <slot />
     </main>
+    <script>
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && location.hash.startsWith("#pic-")) {
+          location.hash = "top";
+        }
+      });
+    </script>
   </body>
 </html>

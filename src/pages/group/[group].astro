@@ -26,12 +26,12 @@ const filtered = mobs.filter((mob) => {
 });
 const list = sortMobs(filtered, "creep");
 const note = group === "neutral"
-  ? " Neutral means they can turn hostile. The hostile state column says when."
+  ? " Neutral means they can turn hostile. Each card says when."
   : "";
 ---
 <Layout title={`Mob names: ${group}`}>
   <h1>Mob names</h1>
-  <p>{list.length} mobs. Click a heading to sort. Click a picture to enlarge.{note}</p>
+  <p>{list.length} mobs. Click a picture to enlarge. Click anywhere or press Escape to close.{note}</p>
   <Filters current={group} />
   <MobTable mobs={list} sort="creep" group={group} />
 </Layout>

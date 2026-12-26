@@ -13,45 +13,39 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   : `${import.meta.env.BASE_URL}/`;
 const sortHref = (key: string) =>
   group === "all" ? `${base}sort/${key}/` : `${base}group/${group}/sort/${key}/`;
+const sorts = [
+  ["creep", "Creepiness"],
+  ["name", "Current name"],
+  ["proposed", "Proposed name"],
+  ["hostile", "Hostile state"],
+  ["group", "Group"],
+];
 ---
-<div class="scroll">
-  <table>
-    <thead>
-      <tr>
-        <th>Picture</th>
-        <th><a href={sortHref("name")}>Current name</a></th>
-        <th><a href={sortHref("proposed")}>Proposed name</a></th>
-        <th><a href={sortHref("concept")}>Concept</a></th>
-        <th><a href={sortHref("role")}>Unique job</a></th>
-        <th><a href={sortHref("hostile")}>Hostile state</a></th>
-        <th><a href={sortHref("creep")}>Creepiness</a></th>
-        <th><a href={sortHref("group")}>Group</a></th>
-      </tr>
-    </thead>
-    <tbody>
-      {mobs.map((mob) => (
-        <tr>
-          <td class="pic">
-            <a href={`#pic-${slug(mob.current)}`}>
-              <img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} />
-            </a>
-          </td>
-          <td>{mob.current}</td>
-          <td>{mob.proposed}</td>
-          <td>{mob.concept}</td>
-          <td>{mob.role}</td>
-          <td>{mob.hostile}</td>
-          <td class="num">{mob.creep}</td>
-          <td>{mob.group}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+<nav class="sorts">
+  {sorts.map(([key, label]) => (
+    <a class:list={["chip", sort === key && "on"]} href={sortHref(key)}>{label}</a>
+  ))}
+</nav>
+<div class="cards">
+  {mobs.map((mob) => (
+    <article class="card">
+      <a class="card-pic" href={`#pic-${slug(mob.current)}`}>
+        <img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} />
+      </a>
+      <div class="card-body">
+        <h2>{mob.current}</h2>
+        {mob.proposed && <p class="proposed">{mob.proposed}</p>}
+        {mob.concept && <p>{mob.concept}</p>}
+        {mob.role && <p><strong>Job.</strong> {mob.role}</p>}
+        <p><strong>Hostile state.</strong> {mob.hostile}</p>
+        <p class="meta">{mob.group} · creepiness {mob.creep}</p>
+      </div>
+    </article>
+  ))}
 </div>
 {mobs.map((mob) => (
-  <div class="lightbox" id={`pic-${slug(mob.current)}`}>
-    <a class="lightbox-close" href="#top">Close</a>
+  <a class="lightbox" id={`pic-${slug(mob.current)}`} href="#top">
     <img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} />
     <p>{mob.current}</p>
-  </div>
+  </a>
 ))}
