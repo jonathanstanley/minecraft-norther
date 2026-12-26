@@ -26,7 +26,7 @@ const list = sortMobs(filtered, "creep");
 ---
 <Layout title={`Mob names: ${group}`}>
   <h1>Mob names</h1>
-  <p>{list.length} mobs. Click a heading to sort.</p>
+  <p>{list.length} mobs. Click a heading to sort. Click a picture to enlarge.</p>
   <Filters current={group} />
   <MobTable mobs={list} sort="creep" group={group} />
 </Layout>

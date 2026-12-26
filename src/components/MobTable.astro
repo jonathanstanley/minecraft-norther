@@ -30,7 +30,11 @@ const sortHref = (key: string) =>
     <tbody>
       {mobs.map((mob) => (
         <tr>
-          <td class="pic"><img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} /></td>
+          <td class="pic">
+            <a href={`#pic-${slug(mob.current)}`}>
+              <img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} />
+            </a>
+          </td>
           <td>{mob.current}</td>
           <td>{mob.proposed}</td>
           <td>{mob.concept}</td>
@@ -42,3 +46,10 @@ const sortHref = (key: string) =>
     </tbody>
   </table>
 </div>
+{mobs.map((mob) => (
+  <div class="lightbox" id={`pic-${slug(mob.current)}`}>
+    <a class="lightbox-close" href="#top">Close</a>
+    <img src={`${base}mobs/${slug(mob.current)}.png`} alt={mob.current} />
+    <p>{mob.current}</p>
+  </div>
+))}

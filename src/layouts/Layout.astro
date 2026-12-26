@@ -37,12 +37,45 @@ const base = import.meta.env.BASE_URL.endsWith("/")
       th { position: sticky; top: 0; background: var(--chip); }
       th a { color: inherit; }
       td.pic { width: 52px; }
-      img { display: block; width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; }
+      td.pic img { display: block; width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; }
       .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .lightbox { display: none; }
+      .lightbox:target {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: fixed;
+        inset: 0;
+        background: color-mix(in srgb, Canvas 82%, transparent);
+        z-index: 20;
+        padding: 24px;
+      }
+      .lightbox img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: min(420px, 90vw);
+        max-height: 70vh;
+        object-fit: contain;
+        image-rendering: pixelated;
+      }
+      .lightbox p { margin: 0; color: var(--fg); }
+      a.lightbox-close {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 10px;
+        color: var(--fg);
+        text-decoration: none;
+        font-size: 0.75rem;
+      }
+      table.ideas { width: 100%; border-collapse: collapse; font-size: 0.76rem; margin: 0 0 1rem; }
+      h2 { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
     </style>
   </head>
   <body>
-    <main>
+    <main id="top">
       <slot />
     </main>
   </body>

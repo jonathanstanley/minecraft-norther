@@ -1,0 +1,208 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Filters from "../components/Filters.astro";
+
+const undead = [
+  ["Zombie", "Night walker. Can infect villagers."],
+  ["Zombie Villager", "Same cure loop."],
+  ["Husk", "Desert zombie. Hunger on hit."],
+  ["Drowned", "Water hunter. Trident."],
+  ["Zombified Piglin", "Same group-anger rule."],
+  ["Zombie Horse", "Undead horse mount."],
+  ["Camel Husk", "Undead camel mount."],
+  ["Zombie Nautilus", "Mount for drowned."],
+  ["Zoglin", "Hoglin after leaving the dimension."],
+  ["Giant", "Unused giant zombie."],
+];
+
+const bones = [
+  ["Skeleton", "Bow. Bones and arrows."],
+  ["Stray", "Slowness arrows."],
+  ["Bogged", "Poison arrows."],
+  ["Parched", "Weakness arrows."],
+  ["Wither Skeleton", "Sword. Rare head drop used to summon the wither."],
+  ["Skeleton Horse", "Skeleton trap mount."],
+  ["Wither", "Summoned with three wither skeleton heads. Nether star."],
+];
+---
+<Layout title="Theme ideas">
+  <h1>Theme ideas</h1>
+  <p>None of these are chosen. Same fights, drops, and recipes. Only the look and words change.</p>
+  <Filters current="themes" />
+
+  <h2>Dead and zombified</h2>
+  <p>These currently read as undead. A shared theme would make the night set feel like one family.</p>
+  <table class="ideas">
+    <thead>
+      <tr><th>Current</th><th>What stays</th></tr>
+    </thead>
+    <tbody>
+      {undead.map(([name, keep]) => (
+        <tr><td>{name}</td><td>{keep}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <table class="ideas">
+    <thead>
+      <tr><th>Theme</th><th>Example names</th><th>Look</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Toy / wind-up</td>
+        <td>Wind-up Walker, Wind-up Villager, Dusty Wind-up, Soaked Wind-up, Wind-up Elf, Wind-up Horse</td>
+        <td>Painted wood or tin. A key in the back. They keep walking because the spring is still going.</td>
+      </tr>
+      <tr>
+        <td>Silly</td>
+        <td>Silly Walker, Dizzy Villager, Dusty Goof, Soaked Goof, Dizzy Elf, Goofy Horse</td>
+        <td>Same bodies, goofy faces, mismatched clothes. Harmless-looking, still dangerous.</td>
+      </tr>
+      <tr>
+        <td>Sleepy / worn out</td>
+        <td>Night Wanderer, Sleepy Villager, Dusty Traveler, Soaked Sailor, Tired Horse</td>
+        <td>Current table direction. Tired people and animals, not corpses.</td>
+      </tr>
+      <tr>
+        <td>Clockwork</td>
+        <td>Clockwork Walker, Clockwork Villager, Sandy Clockwork, Rusty Clockwork, Clockwork Elf</td>
+        <td>Gears and tin. Fits a workshop Norther. Can share a look with copper golems.</td>
+      </tr>
+      <tr>
+        <td>Stuffed / ragdoll</td>
+        <td>Stuffed Walker, Yarn Villager, Dusty Doll, Soaked Doll, Stuffed Elf, Stuffed Horse</td>
+        <td>Cloth and stuffing. Soft look. Drops can be cloth scraps that still craft the same items.</td>
+      </tr>
+      <tr>
+        <td>Costume party</td>
+        <td>Costume Walker, Costume Villager, Dusty Costume, Soaked Costume, Elf Costume</td>
+        <td>Kids or villagers in night costumes. The costume is the scary part, not the person.</td>
+      </tr>
+      <tr>
+        <td>Snow-day clothes</td>
+        <td>Bundled Walker, Bundled Villager, Dusty Coat, Soaked Coat, Snowsuit Elf</td>
+        <td>Ordinary people in heavy winter clothes. Works in the Overworld without a toy look.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Skeletons and bones</h2>
+  <p>Bones can stay as a crafting material. The mob look does not have to be bones. Pieces can still smash into bone meal.</p>
+  <table class="ideas">
+    <thead>
+      <tr><th>Current</th><th>What stays</th></tr>
+    </thead>
+    <tbody>
+      {bones.map(([name, keep]) => (
+        <tr><td>{name}</td><td>{keep}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <table class="ideas">
+    <thead>
+      <tr><th>Theme</th><th>Example names</th><th>Look and drops</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Nutcracker guards</td>
+        <td>Nutcracker Archer, Snowy Nutcracker, Holly Nutcracker, Dry Nutcracker, Nutcracker Royal Guard, Nutcracker Horse</td>
+        <td>Toy soldiers with a shared uniform. Variants keep bow, frost, poison, weakness, and sword. Broken pieces smash into bone meal. Skulls become collectible nutcracker hats.</td>
+      </tr>
+      <tr>
+        <td>Wooden toy soldiers</td>
+        <td>Toy Archer, Snowy Toy Archer, Holly Toy Archer, Dry Toy Archer, Toy Captain, Toy Horse</td>
+        <td>Same family as nutcrackers, less Christmas-specific. Pieces still smash into bone meal.</td>
+      </tr>
+      <tr>
+        <td>Marionettes</td>
+        <td>Marionette Archer, Frost Marionette, Holly Marionette, Dry Marionette, Royal Marionette</td>
+        <td>Visible strings. Same ranged roles. Drop wooden limbs.</td>
+      </tr>
+      <tr>
+        <td>Ice statues</td>
+        <td>Ice Archer, Frost Statue, Holly Statue, Dry Statue, Palace Ice Guard</td>
+        <td>Carved ice. Fits the Norther. Drops ice chips that still craft bone meal if the recipe stays.</td>
+      </tr>
+      <tr>
+        <td>Snow figures</td>
+        <td>Snow Archer, Packed Snow Archer, Holly Snow Archer, Dry Snow Archer, Snow Guard</td>
+        <td>Stick arms and coal smiles. Soft winter look. Less military than nutcrackers.</td>
+      </tr>
+      <tr>
+        <td>Tin wind-ups</td>
+        <td>Tin Archer, Snowy Tin Archer, Holly Tin Archer, Dry Tin Archer, Tin Royal Guard</td>
+        <td>Matches a wind-up undead theme, so night mobs share one toy language.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Hats instead of skulls</h2>
+  <p>Skulls are the creepy collectible. Hats keep the same wear, display, and summon rules.</p>
+  <table class="ideas">
+    <thead>
+      <tr><th>Idea</th><th>Skeleton skull</th><th>Wither skeleton skull</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Nutcracker hats</td>
+        <td>Nutcracker hat</td>
+        <td>Royal guard hat</td>
+      </tr>
+      <tr>
+        <td>Toy soldier hats</td>
+        <td>Toy soldier hat</td>
+        <td>Captain hat</td>
+      </tr>
+      <tr>
+        <td>Winter caps</td>
+        <td>Archer cap</td>
+        <td>Guard cap</td>
+      </tr>
+      <tr>
+        <td>Party hats</td>
+        <td>Silly hat</td>
+        <td>Fancy silly hat</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Drops and items</h2>
+  <table class="ideas">
+    <thead>
+      <tr><th>Current</th><th>Idea</th><th>What stays</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bone</td>
+        <td>Nutcracker piece, toy piece, or wooden bit</td>
+        <td>Same drop count. Still crafts bone meal, or the meal item keeps its recipe under a new label.</td>
+      </tr>
+      <tr>
+        <td>Bone meal</td>
+        <td>Keep bone meal, or call it fertilizer / wood dust</td>
+        <td>Same crop growth and same recipes.</td>
+      </tr>
+      <tr>
+        <td>Bone block</td>
+        <td>Toy-piece block or painted wood block</td>
+        <td>Same craft from nine pieces.</td>
+      </tr>
+      <tr>
+        <td>Skeleton skull</td>
+        <td>Nutcracker hat</td>
+        <td>Same wearable decoration. Collect hats instead of skulls.</td>
+      </tr>
+      <tr>
+        <td>Wither skeleton skull</td>
+        <td>Royal guard hat, or captain hat</td>
+        <td>Still wearable. Three hats still summon the wither.</td>
+      </tr>
+      <tr>
+        <td>Other mob heads</td>
+        <td>Matching hats or caps</td>
+        <td>Same charged-creeper drops and same decoration uses.</td>
+      </tr>
+    </tbody>
+  </table>
+</Layout>

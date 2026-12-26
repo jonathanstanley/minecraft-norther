@@ -21,7 +21,7 @@ const list = sortMobs(filtered, key);
 ---
 <Layout title={`Mob names: ${group}, sorted by ${key}`}>
   <h1>Mob names</h1>
-  <p>{list.length} mobs. Sorted by {key}.</p>
+  <p>{list.length} mobs. Sorted by {key}. Click a picture to enlarge.</p>
   <Filters current={group} />
   <MobTable mobs={list} sort={key} group={group} />
 </Layout>
