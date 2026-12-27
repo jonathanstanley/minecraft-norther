@@ -193,7 +193,7 @@ const relationMembers: Record<string, string[]> = {
   wild: ["Fox", "Panda", "Polar Bear", "Goat", "Armadillo", "Sniffer", "Bee", "Ocelot", "Spider", "Cave Spider"],
 };
 
-export const defaultSatisfiedWild = [
+export const defaultSettledWild = [
   "fox",
   "panda",
   "aggressive-panda",
@@ -207,7 +207,7 @@ export const defaultSatisfiedWild = [
   "ocelot",
 ] as const;
 
-export const defaultSatisfiedSea = [
+export const defaultSettledSea = [
   "dolphin",
   "angry-dolphin",
   "axolotl",
@@ -223,16 +223,16 @@ export const defaultSatisfiedSea = [
   "guardian",
 ] as const;
 
-export const defaultSatisfiedSquids = [
+export const defaultSettledSquids = [
   "squid",
   "glow-squid",
 ] as const;
 
-export const defaultSatisfiedGuardian = [
+export const defaultSettledGuardian = [
   "guardian",
 ] as const;
 
-export const defaultSatisfiedTamable = [
+export const defaultSettledTamable = [
   "wolf",
   "angry-wolf",
   "cat",
@@ -243,7 +243,7 @@ export const defaultSatisfiedTamable = [
   "angry-trader-llama",
 ] as const;
 
-export const defaultSatisfiedFood = [
+export const defaultSettledFood = [
   "cow",
   "sheep",
   "chicken",
@@ -254,38 +254,38 @@ export const defaultSatisfiedFood = [
   "tropical-fish",
 ] as const;
 
-export const defaultSatisfiedVillager = [
+export const defaultSettledVillager = [
   "villager",
   "wandering-trader",
   "zombie-villager",
 ] as const;
 
-export const defaultSatisfiedCube = [
+export const defaultSettledCube = [
   "slime",
   "magma-cube",
   "sulfur-cube",
 ] as const;
 
-export const defaultSatisfiedHorse = [
+export const defaultSettledHorse = [
   "horse",
   "donkey",
   "mule",
   "camel",
 ] as const;
 
-export const defaultSatisfiedIllager = [
+export const defaultSettledIllager = [
   "pillager",
   "vindicator",
   "evoker",
   "ravager",
 ] as const;
 
-export const defaultSatisfiedSkeleton = [
+export const defaultSettledSkeleton = [
   "wither-skeleton",
   "wither",
 ] as const;
 
-export const defaultSatisfiedNamed = [
+export const defaultSettledNamed = [
   "phantom",
   "vex",
   "blaze",
@@ -299,7 +299,7 @@ export const defaultSatisfiedNamed = [
   "shulker",
 ] as const;
 
-export const defaultSatisfiedEndermenGolems = [
+export const defaultSettledEndermenGolems = [
   "enderman",
   "angry-enderman",
   "witch",
@@ -309,22 +309,22 @@ export const defaultSatisfiedEndermenGolems = [
   "snow-golem",
 ] as const;
 
-export const defaultSatisfiedGas = [
+export const defaultSettledGas = [
   "ghast",
   "happy-ghast",
 ] as const;
 
-export const defaultSatisfiedCreeperWarden = [
+export const defaultSettledCreeperWarden = [
   "creeper",
   "warden",
 ] as const;
 
-export const defaultSatisfiedGuard = [
+export const defaultSettledGuard = [
   "piglin",
   "hostile-piglin",
 ] as const;
 
-export const defaultSatisfiedYak = [
+export const defaultSettledYak = [
   "hoglin",
   "angry-hoglin",
 ] as const;

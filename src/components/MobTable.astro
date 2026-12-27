@@ -223,7 +223,7 @@ const mobCount = countLabel(mobs.length, "mob");
             )}
             {card.dropped && <span class="dropped-tag">Dropped</span>}
             <span class="meta-actions">
-              <button class="ok" type="button" data-id={card.id} aria-pressed="false" aria-label="Satisfied" title="Satisfied">✓</button>
+              <button class="ok" type="button" data-id={card.id} aria-pressed="false" aria-label="Settled" title="Settled">✓</button>
               <span class="info">
                 <a class="info-btn" href={relationHref} aria-label={`Info and ${rels.map((rel) => relationLabels[rel]).join(" and ")} filter`}>i</a>
               </span>

@@ -1,22 +1,22 @@
 ---
 import {
-  defaultSatisfiedCreeperWarden,
-  defaultSatisfiedCube,
-  defaultSatisfiedEndermenGolems,
-  defaultSatisfiedFood,
-  defaultSatisfiedGas,
-  defaultSatisfiedGuard,
-  defaultSatisfiedHorse,
-  defaultSatisfiedIllager,
-  defaultSatisfiedNamed,
-  defaultSatisfiedSea,
-  defaultSatisfiedSkeleton,
-  defaultSatisfiedSquids,
-  defaultSatisfiedGuardian,
-  defaultSatisfiedTamable,
-  defaultSatisfiedVillager,
-  defaultSatisfiedWild,
-  defaultSatisfiedYak,
+  defaultSettledCreeperWarden,
+  defaultSettledCube,
+  defaultSettledEndermenGolems,
+  defaultSettledFood,
+  defaultSettledGas,
+  defaultSettledGuard,
+  defaultSettledHorse,
+  defaultSettledIllager,
+  defaultSettledNamed,
+  defaultSettledSea,
+  defaultSettledSkeleton,
+  defaultSettledSquids,
+  defaultSettledGuardian,
+  defaultSettledTamable,
+  defaultSettledVillager,
+  defaultSettledWild,
+  defaultSettledYak,
 } from "../data/mobs";
 import SiteNav from "../components/SiteNav.astro";
 
@@ -26,25 +26,25 @@ interface Props {
 }
 
 const { title, section = "mobs" } = Astro.props;
-const satisfySeeds = [
-  { key: "norther-satisfied-seed-wild", ids: defaultSatisfiedWild },
-  { key: "norther-satisfied-seed-sea", ids: defaultSatisfiedSea },
-  { key: "norther-satisfied-seed-tamable", ids: defaultSatisfiedTamable },
-  { key: "norther-satisfied-seed-food", ids: defaultSatisfiedFood },
-  { key: "norther-satisfied-seed-villager", ids: defaultSatisfiedVillager },
-  { key: "norther-satisfied-seed-cube", ids: defaultSatisfiedCube },
-  { key: "norther-satisfied-seed-horse", ids: defaultSatisfiedHorse },
-  { key: "norther-satisfied-seed-illager", ids: defaultSatisfiedIllager },
-  { key: "norther-satisfied-seed-skeleton", ids: defaultSatisfiedSkeleton },
-  { key: "norther-satisfied-seed-named", ids: defaultSatisfiedNamed },
-  { key: "norther-satisfied-seed-angry-yak", ids: ["angry-hoglin"] },
-  { key: "norther-satisfied-seed-endermen-golems", ids: defaultSatisfiedEndermenGolems },
-  { key: "norther-satisfied-seed-gas", ids: defaultSatisfiedGas },
-  { key: "norther-satisfied-seed-creeper-warden", ids: defaultSatisfiedCreeperWarden },
-  { key: "norther-satisfied-seed-guard", ids: defaultSatisfiedGuard },
-  { key: "norther-satisfied-seed-squids", ids: defaultSatisfiedSquids },
-  { key: "norther-satisfied-seed-guardian", ids: defaultSatisfiedGuardian },
-  { key: "norther-satisfied-seed-yak", ids: defaultSatisfiedYak },
+const settleSeeds = [
+  { key: "norther-settled-seed-wild", ids: defaultSettledWild },
+  { key: "norther-settled-seed-sea", ids: defaultSettledSea },
+  { key: "norther-settled-seed-tamable", ids: defaultSettledTamable },
+  { key: "norther-settled-seed-food", ids: defaultSettledFood },
+  { key: "norther-settled-seed-villager", ids: defaultSettledVillager },
+  { key: "norther-settled-seed-cube", ids: defaultSettledCube },
+  { key: "norther-settled-seed-horse", ids: defaultSettledHorse },
+  { key: "norther-settled-seed-illager", ids: defaultSettledIllager },
+  { key: "norther-settled-seed-skeleton", ids: defaultSettledSkeleton },
+  { key: "norther-settled-seed-named", ids: defaultSettledNamed },
+  { key: "norther-settled-seed-angry-yak", ids: ["angry-hoglin"] },
+  { key: "norther-settled-seed-endermen-golems", ids: defaultSettledEndermenGolems },
+  { key: "norther-settled-seed-gas", ids: defaultSettledGas },
+  { key: "norther-settled-seed-creeper-warden", ids: defaultSettledCreeperWarden },
+  { key: "norther-settled-seed-guard", ids: defaultSettledGuard },
+  { key: "norther-settled-seed-squids", ids: defaultSettledSquids },
+  { key: "norther-settled-seed-guardian", ids: defaultSettledGuardian },
+  { key: "norther-settled-seed-yak", ids: defaultSettledYak },
 ];
 ---
 <!DOCTYPE html>
@@ -359,17 +359,35 @@ const satisfySeeds = [
       <SiteNav current={section} />
       <slot />
     </main>
-    <script type="application/json" id="satisfy-seeds" set:html={JSON.stringify(satisfySeeds)} />
+    <script type="application/json" id="settle-seeds" set:html={JSON.stringify(settleSeeds)} />
     <script>
-      const satisfyKey = "norther-satisfied";
-      const modeKey = "norther-satisfy-mode";
+      const settleKey = "norther-settled";
+      const modeKey = "norther-settle-mode";
       const usualModeKey = "norther-usual-mode";
-      const seeds = JSON.parse(document.getElementById("satisfy-seeds")?.textContent || "[]");
-      const readMode = () => sessionStorage.getItem(modeKey) || "";
+      const legacySettleKey = "norther-satisfied";
+      const legacyModeKey = "norther-satisfy-mode";
+      const seeds = JSON.parse(document.getElementById("settle-seeds")?.textContent || "[]");
+      if (!localStorage.getItem(settleKey) && localStorage.getItem(legacySettleKey)) {
+        localStorage.setItem(settleKey, localStorage.getItem(legacySettleKey));
+      }
+      seeds.forEach((seed) => {
+        const legacySeedKey = seed.key.replace("norther-settled-seed-", "norther-satisfied-seed-");
+        if (!localStorage.getItem(seed.key) && localStorage.getItem(legacySeedKey)) {
+          localStorage.setItem(seed.key, "1");
+        }
+      });
+      const readMode = () => {
+        const mode = sessionStorage.getItem(modeKey) || "";
+        if (mode) return mode;
+        const legacy = sessionStorage.getItem(legacyModeKey) || "";
+        if (legacy === "satisfied") return "settled";
+        if (legacy === "unsatisfied") return "unsettled";
+        return "";
+      };
       const writeMode = (mode) => {
         if (mode) sessionStorage.setItem(modeKey, mode);
         else sessionStorage.removeItem(modeKey);
-        document.body.dataset.satisfy = mode;
+        document.body.dataset.settle = mode;
       };
       const readUsualMode = () => sessionStorage.getItem(usualModeKey) || "";
       const writeUsualMode = (mode) => {
@@ -377,46 +395,46 @@ const satisfySeeds = [
         else sessionStorage.removeItem(usualModeKey);
         document.body.dataset.usual = mode;
       };
-      const readSatisfied = () => {
+      const readSettled = () => {
         try {
-          const stored = JSON.parse(localStorage.getItem(satisfyKey) || "[]");
+          const stored = JSON.parse(localStorage.getItem(settleKey) || "[]");
           return Array.isArray(stored) ? stored : [];
         } catch {
           return [];
         }
       };
-      const writeSatisfied = (ids) => localStorage.setItem(satisfyKey, JSON.stringify(ids));
+      const writeSettled = (ids) => localStorage.setItem(settleKey, JSON.stringify(ids));
       const pending = seeds.filter((seed) => !localStorage.getItem(seed.key));
       if (pending.length) {
-        const ids = new Set(readSatisfied());
+        const ids = new Set(readSettled());
         pending.forEach((seed) => {
           seed.ids.forEach((id) => ids.add(id));
           localStorage.setItem(seed.key, "1");
         });
-        writeSatisfied([...ids]);
+        writeSettled([...ids]);
       }
-      const paintSatisfied = () => {
-        const ids = new Set(readSatisfied());
+      const paintSettled = () => {
+        const ids = new Set(readSettled());
         document.querySelectorAll(".ok").forEach((btn) => {
           const on = ids.has(btn.dataset.id || "");
           btn.classList.toggle("on", on);
           btn.setAttribute("aria-pressed", on ? "true" : "false");
-          btn.closest(".card")?.classList.toggle("satisfied", on);
+          btn.closest(".card")?.classList.toggle("settled", on);
         });
         const mode = readMode();
         const usualMode = document.querySelector(".usual") ? readUsualMode() : "";
-        document.body.dataset.satisfy = mode;
+        document.body.dataset.settle = mode;
         document.body.dataset.usual = usualMode;
         document.querySelectorAll("article.card").forEach((card) => {
-          const on = card.classList.contains("satisfied");
-          const hideSatisfy = mode === "satisfied" ? !on : mode === "unsatisfied" ? on : false;
+          const on = card.classList.contains("settled");
+          const hideSettle = mode === "settled" ? !on : mode === "unsettled" ? on : false;
           const usual = card.dataset.usual !== "0";
           const hideUsual = usualMode === "usual" ? !usual : usualMode === "unusual" ? usual : false;
-          card.hidden = hideSatisfy || hideUsual;
+          card.hidden = hideSettle || hideUsual;
         });
-        document.querySelectorAll(".satisfy").forEach((btn) => {
+        document.querySelectorAll(".settle").forEach((btn) => {
           btn.classList.toggle("on", Boolean(mode));
-          btn.textContent = mode === "unsatisfied" ? "Not satisfied" : "Satisfied";
+          btn.textContent = mode === "unsettled" ? "Not settled" : "Settled";
         });
         document.querySelectorAll(".usual").forEach((btn) => {
           btn.classList.toggle("on", Boolean(usualMode));
@@ -430,43 +448,43 @@ const satisfySeeds = [
           shown.textContent = `${visible} ${visible === 1 ? one : many}`;
         }
       };
-      const onSatisfyClick = (event) => {
+      const onSettleClick = (event) => {
         const target = event.target;
         const ok = target?.closest?.(".ok");
         if (ok?.dataset.id) {
-          const ids = new Set(readSatisfied());
+          const ids = new Set(readSettled());
           if (ids.has(ok.dataset.id)) ids.delete(ok.dataset.id);
           else ids.add(ok.dataset.id);
-          writeSatisfied([...ids]);
-          paintSatisfied();
+          writeSettled([...ids]);
+          paintSettled();
           return;
         }
-        const filter = target?.closest?.(".satisfy");
+        const filter = target?.closest?.(".settle");
         if (filter) {
           const mode = readMode();
-          writeMode(mode === "satisfied" ? "unsatisfied" : mode === "unsatisfied" ? "" : "satisfied");
-          paintSatisfied();
+          writeMode(mode === "settled" ? "unsettled" : mode === "unsettled" ? "" : "settled");
+          paintSettled();
           return;
         }
         const usualFilter = target?.closest?.(".usual");
         if (usualFilter) {
           const mode = readUsualMode();
           writeUsualMode(mode === "usual" ? "unusual" : mode === "unusual" ? "" : "usual");
-          paintSatisfied();
+          paintSettled();
         }
       };
-      const onSatisfyKey = (event) => {
+      const onSettleKey = (event) => {
         if (event.key === "Escape" && location.hash.startsWith("#pic-")) {
           location.hash = "top";
         }
       };
-      if (window.__northerSatisfyClick) document.removeEventListener("click", window.__northerSatisfyClick);
-      if (window.__northerSatisfyKey) document.removeEventListener("keydown", window.__northerSatisfyKey);
-      window.__northerSatisfyClick = onSatisfyClick;
-      window.__northerSatisfyKey = onSatisfyKey;
-      document.addEventListener("click", onSatisfyClick);
-      document.addEventListener("keydown", onSatisfyKey);
-      paintSatisfied();
+      if (window.__northerSettleClick) document.removeEventListener("click", window.__northerSettleClick);
+      if (window.__northerSettleKey) document.removeEventListener("keydown", window.__northerSettleKey);
+      window.__northerSettleClick = onSettleClick;
+      window.__northerSettleKey = onSettleKey;
+      document.addEventListener("click", onSettleClick);
+      document.addEventListener("keydown", onSettleKey);
+      paintSettled();
     </script>
   </body>
 </html>

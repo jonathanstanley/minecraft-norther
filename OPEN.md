@@ -27,8 +27,8 @@
 - Piglin becomes Guard and uses the red wind-up toy look with metal legs. The face is emotionless, with no mouth. Piglin Brute is dropped. Hoglin becomes Yak. They share the Guard relation.
 - Yak starts neutral and can become an angry yak. Same charge and breeding. Charges if hit.
 - Angry yak eyes are closed a bit. The calm yak keeps the open eyes.
-- Satisfaction is a manual toggle. A rename or a like does not mark a mob satisfied. The checkmark turns on. The card outline stays the same.
-- The Satisfied filter cycles through all cards, only satisfied cards, and only not satisfied cards.
+- Settled is a manual toggle. Settled means the design and parameters are no longer being reconsidered and are believed sufficient as a reference to develop an implementation. A rename or a like does not mark a mob settled. The checkmark turns on. The card outline stays the same.
+- The Settled filter cycles through all cards, only settled cards, and only not settled cards.
 - The Usual filter cycles through all cards, only mobs seen in most gameplay, and only the rest. Usual hides player-spawned mobs such as Wither, Snowman, Copper Golem, and Happy Gas; illagers, Ravager, and Vex; Buzzard, which appears after sleepless nights and not on Peaceful; and Warden.
 - The Changed filter shows kept mobs that have a new name, a new look, or a changed fight group, plus angry states with a changed skin.
 - Neutral does not show angry cards. Mobs with another state use a different card outline.
@@ -77,22 +77,22 @@
 - Spider and Cave Spider belonged to Wild. Both are dropped.
 - Strider keeps the Minecraft name. The winter coat look stays.
 - Strider is not Wild. It is not a real creature. It belongs in Unrelated.
-- Wild family is Fox, Panda, Polar Bear, Goat, Armadillo, Sniffer, Bee, and Ocelot. Those wild mobs are satisfied.
-- Sea mobs are satisfied, including Guardian. Squid and Glow Squid are satisfied.
-- Tamable mobs are satisfied: Wolf, Cat, Parrot, Llama, and Trader Llama.
-- Food mobs are satisfied: Cow, Sheep, Chicken, Pig, Rabbit, Cod, Salmon, and Tropical Fish.
-- Villager mobs are satisfied: Villager, Wandering Trader, and Sick Villager.
-- Cube mobs are satisfied: Slime, Hail Cube, and Sulfur Cube.
-- Horse family is satisfied: Horse, Donkey, Mule, and Camel.
-- Illager family is satisfied: Pillager, Vindicator, Politician, and Ravager.
-- Skeleton family is satisfied: Royal Guard and Wither.
-- Satisfied: Buzzard, Vex, Frost, Ender Dragon, Yak, Snowman, Strider, Allay, Breeze, and Shulker.
-- Satisfied: Enderman, Bureaucrat, Iron Golem, Copper Golem, and Snowman.
-- Satisfied: both Gas, Ghast and Happy Ghast.
-- Satisfied: Creeper and Warden.
-- Satisfied: Guard.
-- Satisfied: Yak, including Angry Yak.
-- Satisfied: Guardian.
+- Wild family is Fox, Panda, Polar Bear, Goat, Armadillo, Sniffer, Bee, and Ocelot. Those wild mobs are settled.
+- Sea mobs are settled, including Guardian. Squid and Glow Squid are settled.
+- Tamable mobs are settled: Wolf, Cat, Parrot, Llama, and Trader Llama.
+- Food mobs are settled: Cow, Sheep, Chicken, Pig, Rabbit, Cod, Salmon, and Tropical Fish.
+- Villager mobs are settled: Villager, Wandering Trader, and Sick Villager.
+- Cube mobs are settled: Slime, Hail Cube, and Sulfur Cube.
+- Horse family is settled: Horse, Donkey, Mule, and Camel.
+- Illager family is settled: Pillager, Vindicator, Politician, and Ravager.
+- Skeleton family is settled: Royal Guard and Wither.
+- Settled: Buzzard, Vex, Frost, Ender Dragon, Yak, Snowman, Strider, Allay, Breeze, and Shulker.
+- Settled: Enderman, Bureaucrat, Iron Golem, Copper Golem, and Snowman.
+- Settled: both Gas, Ghast and Happy Ghast.
+- Settled: Creeper and Warden.
+- Settled: Guard.
+- Settled: Yak, including Angry Yak.
+- Settled: Guardian.
 - No creepy filter.
 - Drop killer bunny
 - Hostile filter includes angry and hostile states, including Angry Iron Golem.
