@@ -10,7 +10,6 @@ import {
   type Asset,
 } from "../data/assets";
 import { siteBase } from "../lib/base";
-import Preview3D from "./Preview3D.astro";
 
 interface Props {
   assets: Asset[];
@@ -44,16 +43,7 @@ const countMany = `${countOne}s`;
           {pending ? (
             <span class="scene-pending">Scene pending</span>
           ) : (
-            <Preview3D
-              kind={asset.kind}
-              name={asset.current}
-              slug={slug(asset.current)}
-              mode={look && !dropped ? "proposed" : "original"}
-              size="card"
-              fallback={pic(asset)}
-              fallbackProposed={lookPic(asset)}
-              alt={renamed ? next : asset.current}
-            />
+            <img src={look && !dropped ? lookPic(asset) : pic(asset)} alt={renamed ? next : asset.current} />
           )}
         </a>
         <div class="card-body">
@@ -106,28 +96,18 @@ const countMany = `${countOne}s`;
       {pending ? (
         <span class="scene-pending">Scene pending</span>
       ) : look && !dropped ? (
-        <Preview3D
-          kind={asset.kind}
-          name={asset.current}
-          slug={slug(asset.current)}
-          mode="pair"
-          size="lightbox"
-          fallback={pic(asset)}
-          fallbackProposed={lookPic(asset)}
-          originalLabel={`Original · ${asset.current}`}
-          proposedLabel={`Proposed · ${next}`}
-          alt={next}
-        />
+        <span class="lightbox-pair">
+          <span class="lightbox-shot">
+            <img src={pic(asset)} alt={asset.current} />
+            <span>Before · {asset.current}</span>
+          </span>
+          <span class="lightbox-shot">
+            <img src={lookPic(asset)} alt={next} />
+            <span>After · {next}</span>
+          </span>
+        </span>
       ) : (
-        <Preview3D
-          kind={asset.kind}
-          name={asset.current}
-          slug={slug(asset.current)}
-          mode="original"
-          size="lightbox"
-          fallback={pic(asset)}
-          alt={asset.current}
-        />
+        <img src={pic(asset)} alt={asset.current} />
       )}
       <p>
         {dropped

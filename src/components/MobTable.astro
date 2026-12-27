@@ -22,7 +22,6 @@ import {
   extraAngryMobCards,
   hideAngryMobCards,
 } from "../lib/mob-cards";
-import Preview3D from "./Preview3D.astro";
 
 interface Props {
   mobs: Mob[];
@@ -190,17 +189,7 @@ const mobCount = countLabel(mobs.length, "mob");
     return (
       <article class:list={["card", card.parent && "variant", !card.parent && variantFor(card.current) && "states", card.dropped && "dropped"]} data-id={card.id} data-usual={isUsualMob(card.parent || card.current) ? "1" : "0"}>
         <a class="card-pic" href={`#pic-${card.id}`}>
-          <Preview3D
-            kind="mob"
-            name={card.parent || card.current}
-            slug={card.parent ? slug(card.parent) : card.id}
-            variant={card.parent ? card.id : undefined}
-            mode={card.proposed || card.lookChanged ? "proposed" : "original"}
-            size="card"
-            fallback={cardSrc(card)}
-            fallbackProposed={cardSrc(card)}
-            alt={card.proposed || card.current}
-          />
+          <img src={cardSrc(card)} alt={card.proposed || card.current} />
         </a>
         <div class="card-body">
           <p class="names">
@@ -271,62 +260,37 @@ const mobCount = countLabel(mobs.length, "mob");
   <a class="lightbox" id={`pic-${card.id}`} href="#top">
     {states ? (
       <span class="lightbox-states">
-        <span class="lightbox-state">
-          <span class="state-name">{blocks[0]?.title}</span>
-          <Preview3D
-            kind="mob"
-            name={states.parent.current}
-            slug={slug(states.parent.current)}
-            mode={isChanged(states.parent) ? "pair" : "original"}
-            size="lightbox"
-            fallback={pic(slug(states.parent.current))}
-            fallbackProposed={renamedPic(states.parent.current)}
-            originalLabel={`Original · ${states.parent.current}`}
-            proposedLabel={`Proposed · ${states.parent.proposed || states.parent.current}`}
-            alt={states.parent.proposed || states.parent.current}
-          />
-        </span>
-        <span class="lightbox-state">
-          <span class="state-name">{blocks[1]?.title}</span>
-          <Preview3D
-            kind="mob"
-            name={states.parent.current}
-            slug={slug(states.parent.current)}
-            variant={slug(states.variant.current)}
-            mode={states.variant.skinChanged || isChanged(states.parent) ? "pair" : "original"}
-            size="lightbox"
-            fallback={pic(states.variant.image)}
-            fallbackProposed={states.variant.skinChanged ? renamedPic(states.variant.current) : renamedPic(states.parent.current)}
-            originalLabel={`Original · ${states.variant.current}`}
-            proposedLabel={`Proposed · ${states.variant.proposed || states.variant.current}`}
-            alt={states.variant.proposed || states.variant.current}
-          />
-        </span>
+        {blocks.map((block) => (
+          <span class="lightbox-state">
+            <span class="state-name">{block.title}</span>
+            {block.shots.length > 1 ? (
+              <span class="lightbox-pair">
+                {block.shots.map((shot) => (
+                  <span class="lightbox-shot">
+                    <img class={shot.preview ? "preview" : undefined} src={shot.src} alt={shot.label} />
+                    <span>{shot.label}</span>
+                  </span>
+                ))}
+              </span>
+            ) : (
+              <img src={block.shots[0].src} alt={block.shots[0].label} />
+            )}
+          </span>
+        ))}
       </span>
     ) : (card.proposed || card.lookChanged) && !card.parent ? (
-      <Preview3D
-        kind="mob"
-        name={card.current}
-        slug={card.id}
-        mode="pair"
-        size="lightbox"
-        fallback={pic(card.image)}
-        fallbackProposed={renamedPic(card.dropName)}
-        originalLabel={`Original · ${card.current}`}
-        proposedLabel={`Proposed · ${card.proposed || card.current}`}
-        alt={card.proposed || card.current}
-      />
+      <span class="lightbox-pair">
+        <span class="lightbox-shot">
+          <img src={pic(card.image)} alt={card.current} />
+          <span>Before · {card.current}</span>
+        </span>
+        <span class="lightbox-shot">
+          <img class="preview" src={renamedPic(card.dropName)} alt={card.proposed || card.current} />
+          <span>After · {card.proposed || card.current}</span>
+        </span>
+      </span>
     ) : (
-      <Preview3D
-        kind="mob"
-        name={card.parent || card.current}
-        slug={card.parent ? slug(card.parent) : card.id}
-        variant={card.parent ? card.id : undefined}
-        mode="original"
-        size="lightbox"
-        fallback={cardSrc(card)}
-        alt={card.proposed || card.current}
-      />
+      <img src={cardSrc(card)} alt={card.proposed || card.current} />
     )}
     <p>
       {card.dropped

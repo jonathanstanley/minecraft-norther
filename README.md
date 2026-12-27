@@ -7,7 +7,7 @@ Kid-friendly Minecraft presentation notes.
 The mob list is an Astro site:
 
 - Local: `bun install && bun run dev`
-- 3D originals come from `public/vanilla/`, copied from the local Horizon 26.4.1 files
+- Catalog cards use the baked designed images in `public/assets/renamed/` and `public/mobs/renamed/`
 - Pack rebuild: `bun run pack`
 - Horizon trial instance: `Norther`
 - Live: https://jonathanstanley.github.io/minecraft-norther/
