@@ -26,6 +26,10 @@
           "minecraft:enderman": {
             "charge": 1,
             "energy_budget": 0.12
+          },
+          "minecraft:creeper": {
+            "charge": 0.7,
+            "energy_budget": 0.12
           }
         },
         "spawns_by_category": {
@@ -67,7 +71,7 @@
   "carvers": "minecraft:nether_cave",
   "downfall": 0,
   "effects": {
-    "water_color": "#3f76e4"
+    "water_color": "#4aa8c8"
   },
   "features": [
     [],

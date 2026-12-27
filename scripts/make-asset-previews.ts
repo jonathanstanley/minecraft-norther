@@ -1,9 +1,10 @@
 import { existsSync, mkdirSync, readdirSync, unlinkSync } from "fs";
+import { join } from "path";
 import sharp from "sharp";
 import { assets, hasNewLook, slug } from "../src/data/assets";
 import { applyLook } from "../src/lib/look-render";
 
-const root = "/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536";
+const root = join(import.meta.dir, "..");
 const srcDir = `${root}/public/assets`;
 const outDir = `${root}/public/assets/renamed`;
 mkdirSync(outDir, { recursive: true });

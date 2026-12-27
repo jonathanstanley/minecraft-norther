@@ -1,0 +1,690 @@
+{
+  "block.note_block.imitate.skeleton": {
+    "replace": true,
+    "sounds": []
+  },
+  "block.note_block.imitate.zombie": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bat.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bat.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bat.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bat.loop": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bat.takeoff": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bogged.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bogged.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bogged.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bogged.shear": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.bogged.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.dash": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.dash_ready": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.eat": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.saddle": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.sit": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.stand": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.camel_husk.step_sand": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.activate": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.attack": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.deactivate": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.freeze": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.spawn": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.sway": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.twitch": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.creaking.unfreeze": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.ambient_water": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.converted_to_zombie": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.death_water": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.hurt_water": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.shoot": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.drowned.swim": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.elder_guardian.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.elder_guardian.ambient_land": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.elder_guardian.curse": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.elder_guardian.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.elder_guardian.death_land": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.elder_guardian.flop": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.elder_guardian.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.elder_guardian.hurt_land": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.endermite.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.endermite.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.endermite.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.endermite.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.frostbite.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.frostbite.converted_to_zombie": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.frostbite.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.frostbite.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.frostbite.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.frostbite.throw": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.husk.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.husk.converted_to_zombie": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.husk.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.husk.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.husk.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.mooshroom.convert": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.mooshroom.eat": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.mooshroom.milk": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.mooshroom.shear": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.mooshroom.suspicious_milk": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parched.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parched.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parched.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parched.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.bogged": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.camel_husk": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.creaking": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.drowned": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.elder_guardian": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.endermite": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.frostbite": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.husk": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.parched": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.piglin_brute": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.silverfish": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.skeleton": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.spider": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.stray": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.zoglin": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.zombie": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.zombie_horse": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.zombie_nautilus": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.parrot.imitate.zombie_villager": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.piglin_brute.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.piglin_brute.angry": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.piglin_brute.converted_to_zombified": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.piglin_brute.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.piglin_brute.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.piglin_brute.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.silverfish.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.silverfish.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.silverfish.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.silverfish.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton.converted_to_stray": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton.shoot": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton_horse.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton_horse.ambient_water": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton_horse.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton_horse.gallop_water": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton_horse.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton_horse.jump_water": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton_horse.step_water": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.skeleton_horse.swim": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.spider.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.spider.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.spider.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.spider.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.stray.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.stray.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.stray.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.stray.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zoglin.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zoglin.angry": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zoglin.attack": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zoglin.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zoglin.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zoglin.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.attack_iron_door": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.attack_wooden_door": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.break_wooden_door": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.converted_to_drowned": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.converted_to_frostbite": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.destroy_egg": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.infect": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_horse.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_horse.angry": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_horse.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_horse.eat": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_horse.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.ambient_land": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.dash": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.dash_land": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.dash_ready": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.dash_ready_land": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.death_land": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.eat": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.hurt_land": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.riding": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_nautilus.swim": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_villager.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_villager.converted": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_villager.cure": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_villager.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_villager.hurt": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombie_villager.step": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombified_piglin.ambient": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombified_piglin.angry": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombified_piglin.death": {
+    "replace": true,
+    "sounds": []
+  },
+  "entity.zombified_piglin.hurt": {
+    "replace": true,
+    "sounds": []
+  }
+}

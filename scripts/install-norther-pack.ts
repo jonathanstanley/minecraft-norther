@@ -22,6 +22,16 @@ async function run(args: string[]) {
 
 await zipDir(resourceDir, resourceZip);
 await zipDir(dataDir, dataZip);
+
+const listed = Bun.spawnSync([launcher, "packs", "list", "--instance", "Norther", "--json"]);
+if (listed.exitCode !== 0) throw new Error("horizon-launcher packs list failed");
+const packs = JSON.parse(listed.stdout.toString()) as { file: string }[];
+for (const pack of packs) {
+  if (pack.file === "norther-resource.zip" || pack.file.startsWith("norther-resource (")) {
+    await run(["packs", "remove", pack.file, "--instance", "Norther"]);
+  }
+}
+
 await run(["packs", "add", resourceZip, "--instance", "Norther"]);
 await run(["packs", "on", "norther-resource.zip", "--instance", "Norther"]);
 console.log(`installed ${resourceZip} into Norther`);

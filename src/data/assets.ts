@@ -222,7 +222,7 @@ export const assets: Asset[] = [
   {
     current: "Bastion Remnant",
     proposed: "Guard Hall",
-    concept: "Same bastion loot and guards. Icestone takes the cliff slate skin. Lava takes the frigid skin.",
+    concept: "Same bastion loot and guards. Icestone takes the cliff slate skin. Generated Norther lava becomes frigid water.",
     role: "Guard housing, gold, northerite scrap, and Pigstep.",
     kind: "Structure",
     family: "hall",
@@ -251,7 +251,7 @@ export const assets: Asset[] = [
   {
     current: "Lava Sea",
     proposed: "Frigid Sea",
-    concept: "Lava oceans become frigid aqua water with ice. Same harm, same strider walking.",
+    concept: "Norther lava oceans generate as frigid aqua water. Overworld lava stays lava.",
     role: "Sea level hazard. Strider travel.",
     kind: "Feature",
     family: "fire",
@@ -277,14 +277,14 @@ export const assets: Asset[] = [
     concept: "Keep the Minecraft basalt look.",
   }),
   keep("Delta", "Basalt delta lava sheets and magma.", "Feature", "basalt", 4, {
-    concept: "Basalt and magma stay. Lava takes the frigid aqua skin.",
+    concept: "Basalt and magma stay. Norther delta lava generates as frigid water.",
     lookChanged: true,
     palette: "keep",
   }),
   {
     current: "Hidden Lava",
     proposed: "Hidden Frigid Water",
-    concept: "Buried lava pockets become buried frigid water. Same mining hazard.",
+    concept: "Buried Norther lava pockets generate as frigid water. Overworld lava stays lava.",
     role: "Hidden fluid pockets in Norther stone.",
     kind: "Feature",
     family: "fire",
@@ -319,9 +319,9 @@ export const assets: Asset[] = [
   },
   {
     current: "Lava",
-    proposed: "Frigid Water",
-    concept: "In the Norther, lava becomes frigid aqua water with ice. Same fast harm. Overworld lava is still open.",
-    role: "Hazard fluid. Striders walk on it. Buckets still pick it up.",
+    proposed: "Lava",
+    concept: "Overworld lava stays lava. Norther generated lava becomes frigid water, a different fluid in the same places.",
+    role: "Overworld hazard fluid. Norther generated seas, springs, and pockets use frigid water instead.",
     kind: "Fluid",
     family: "fire",
     impact: 10,
@@ -332,7 +332,7 @@ export const assets: Asset[] = [
   {
     current: "Fire",
     proposed: "Fire",
-    concept: "Keep the fire name. The Norther flame can still take a cooler look. Same burn damage.",
+    concept: "Keep the fire name. Overworld fire stays fire. A blue Norther flame is catalog-only, because a resource pack cannot swap fire by dimension.",
     role: "Burns forever on Northerrack. Lights portals.",
     kind: "Fluid",
     family: "fire",
@@ -381,9 +381,7 @@ export const assets: Asset[] = [
     concept: "Keep the Minecraft gravel look.",
   }),
   keep("Bedrock", "Norther floor and ceiling.", "Block", "other", 4, {
-    concept: "Norther floor and ceiling take the cliff slate skin.",
-    lookChanged: true,
-    palette: "icestone",
+    concept: "Keep the Minecraft bedrock look. Bedrock is available before the Nether.",
   }),
   keep("Obsidian", "Portal frames. Ruined portals.", "Block", "other", 8, {
     proposed: "Obsidian",
@@ -700,23 +698,13 @@ export const assets: Asset[] = [
     lookChanged: true,
     palette: "glacial",
   }),
-  {
-    current: "Bone Block",
-    proposed: "Frost Bone Block",
-    concept: "Fossil bone becomes pale frozen ice. Same block.",
-    role: "Norther fossil blocks.",
-    kind: "Block",
-    family: "soul",
-    impact: 2,
-    wiki: "Bone Block",
-    lookChanged: true,
-    palette: "frost",
-  },
+  keep("Bone Block", "Norther fossil blocks.", "Block", "soul", 2, {
+    proposed: "Bone Block",
+    concept: "Keep the Minecraft bone block look. Bone blocks are available before the Nether.",
+  }),
   keep("Monster Spawner", "Blaze spawners in fortresses.", "Block", "castle", 8, {
-    proposed: "Spawner",
-    concept: "Same cage and spawn rules. Shorter name. The cage takes cliff slate. The flame takes aurora.",
-    lookChanged: true,
-    palette: "icestone",
+    proposed: "Monster Spawner",
+    concept: "Keep the Minecraft monster spawner look. Spawners are available before the Nether.",
   }),
   {
     current: "Soul Torch",
@@ -766,30 +754,14 @@ export const assets: Asset[] = [
     lookChanged: true,
     palette: "soul",
   },
-  {
-    current: "Brown Mushroom",
-    proposed: "Cocoa Bloom",
-    concept: "Brown mushroom stays and becomes a cocoa bloom. Same stew plant.",
-    role: "Norther wastes plant. Bloom stew.",
-    kind: "Block",
-    family: "wastes",
-    impact: 1,
-    wiki: "Brown Mushroom",
-    lookChanged: true,
-    palette: "cocoa",
-  },
-  {
-    current: "Red Mushroom",
-    proposed: "Berry Bloom",
-    concept: "Red mushroom stays and becomes a berry bloom. Same stew plant.",
-    role: "Norther wastes plant. Bloom stew.",
-    kind: "Block",
-    family: "wastes",
-    impact: 1,
-    wiki: "Red Mushroom",
-    lookChanged: true,
-    palette: "berry",
-  },
+  keep("Brown Mushroom", "Norther wastes plant. Mushroom stew.", "Block", "wastes", 1, {
+    proposed: "Brown Mushroom",
+    concept: "Keep the Minecraft brown mushroom look. Mushrooms are available before the Nether.",
+  }),
+  keep("Red Mushroom", "Norther wastes plant. Mushroom stew.", "Block", "wastes", 1, {
+    proposed: "Red Mushroom",
+    concept: "Keep the Minecraft red mushroom look. Mushrooms are available before the Nether.",
+  }),
   {
     current: "Nether Wart",
     proposed: "Norther Sparkle Berry",
@@ -1010,6 +982,11 @@ export function isRenamed(asset: Asset): boolean {
 
 export function hasNewLook(asset: Asset): boolean {
   return Boolean(asset.lookChanged) && !asset.dropped;
+}
+
+export function hasPackLook(asset: Asset): boolean {
+  if (!hasNewLook(asset)) return false;
+  return asset.current !== "Fire" && asset.current !== "Lava" && asset.current !== "Lava Sea" && asset.current !== "Hidden Lava";
 }
 
 export function isScenePending(asset: Asset): boolean {

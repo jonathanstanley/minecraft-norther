@@ -24,6 +24,10 @@ Other words in the name may still change for the Norther theme, but the `Norther
 - `Crimson Stem` → `Dusted Stem`
 - `Weeping Vines` → `Holly`
 
+## Overworld-available names stay
+
+Items available before the Nether keep their Minecraft names. Do not rename fire, lava, brown mushroom, red mushroom, bone block, bedrock, or monster spawner. Norther scene names such as Frigid Sea can still change.
+
 ## Forbidden regressions
 
 - `Nether Wart Block` → `Sparkle Leaves`

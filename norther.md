@@ -6,7 +6,9 @@
 - The original Norther rendering was the best one.
 - Keep the aurora, the castle, and the frozen water.
 - Instead of lava, use frigid water, maybe with a little ice mixed in. It should look different from normal water, because it harms the player very fast.
-- Mushrooms stay and become blooms. Fungus becomes fir sprouts and firs. Wart becomes berries and leaves.
+- Items that originate in the Nether should be changed. Items available before the Nether should not be changed.
+- Overworld fire stays fire. Overworld lava stays lava. In the Norther, generated lava becomes frigid water.
+- Mushrooms stay mushrooms. Fungus becomes fir sprouts and firs. Wart becomes berries and leaves.
 - No candy canes.
 - Crystals were not a favorite. There are already enough crystals.
 - Evergreens were considered. The forest mockup had too many trees, and they all looked the same.

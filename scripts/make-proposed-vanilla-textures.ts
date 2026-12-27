@@ -1,11 +1,11 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, unlinkSync } from "fs";
 import { dirname, join } from "path";
 import sharp from "sharp";
-import { assets, hasNewLook } from "../src/data/assets";
+import { assets, hasPackLook } from "../src/data/assets";
 import { vanillaPreviewForAsset } from "../src/data/vanilla-preview";
 import { applyLook } from "../src/lib/look-render";
 
-const root = "/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536";
+const root = join(import.meta.dir, "..");
 const vanillaRoot = `${root}/public/vanilla`;
 const outRoot = `${root}/public/vanilla/proposed`;
 
@@ -22,13 +22,14 @@ function ownerRank(kind: string, current: string, texture: string) {
 function keepVanillaTexture(texture: string) {
   if (texture.endsWith("/palettes/trim_base.png")) return true;
   if (texture.includes("/palettes/trim/") && !texture.includes("/netherite")) return true;
-  return /\/(obsidian|crying_obsidian|gravel|magma\.png|basalt_|smooth_basalt|polished_basalt|quartz_block|quartz_bricks|quartz_pillar|chiseled_quartz|smooth_quartz)/.test(
+  if (/\/(fire_0|fire_1|lava_still|lava_flow)\.png$/.test(texture)) return true;
+  return /\/(obsidian|crying_obsidian|gravel|magma\.png|basalt_|smooth_basalt|polished_basalt|quartz_block|quartz_bricks|quartz_pillar|chiseled_quartz|smooth_quartz|bone_block|brown_mushroom|red_mushroom|bedrock|spawner)/.test(
     texture,
   );
 }
 
 for (const asset of assets) {
-  if (!hasNewLook(asset) || !asset.palette || asset.palette === "keep") continue;
+  if (!hasPackLook(asset) || !asset.palette || asset.palette === "keep") continue;
   const preview = vanillaPreviewForAsset(asset.current);
   for (const texture of preview?.textures ?? []) {
     if (!texture.endsWith(".png")) continue;

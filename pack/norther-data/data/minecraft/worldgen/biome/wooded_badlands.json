@@ -10,7 +10,12 @@
     "minecraft:gameplay/creature_world_gen_spawn_probability": 0.04,
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
-        "spawn_costs": {},
+        "spawn_costs": {
+          "minecraft:creeper": {
+            "charge": 0.7,
+            "energy_budget": 0.12
+          }
+        },
         "spawns_by_category": {
           "ambient": [],
           "creature": [
@@ -55,19 +60,14 @@
           ],
           "monster": [
             {
-              "type": "minecraft:zombie_villager",
-              "count": 1,
-              "weight": 5
-            },
-            {
               "type": "minecraft:creeper",
-              "count": 4,
-              "weight": 100
+              "count": 1,
+              "weight": 6
             },
             {
               "type": "minecraft:slime",
-              "count": 4,
-              "weight": 100
+              "count": 2,
+              "weight": 18
             },
             {
               "type": "minecraft:enderman",

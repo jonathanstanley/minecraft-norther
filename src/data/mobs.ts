@@ -98,13 +98,13 @@ export const mobs: Mob[] = [
   { current: "Witch", proposed: "Bureaucrat", concept: "Same bottles and drinks. Bureaucrat costume, not a spellcaster. Add paper to the drops on defeat.", role: "Potion ingredients.", hostile: "Always hostile.", creep: 9, group: "Hostile" },
   { current: "Wither Skeleton", proposed: "Royal Guard", concept: "Same sword and wither effect. Human royal guard in the navy and gold outfit.", role: "Wither skeleton skulls. Needed to summon the wither.", hostile: "Always hostile.", creep: 10, group: "Hostile" },
   { current: "Zoglin", proposed: "", concept: "No significant effect on gameplay.", role: "", hostile: "Always hostile.", creep: 8, group: "Hostile" },
-  { current: "Zombie", proposed: "", concept: "Rotten flesh and rare iron go away. Food and iron have other sources. Zombie Villager stays.", role: "Can infect villagers.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
+  { current: "Zombie", proposed: "", concept: "Rotten flesh and rare iron go away. Food and iron have other sources.", role: "Can infect villagers.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
   { current: "Zombie Villager", proposed: "Sick Villager", concept: "Same cure loop. Sick villager look.", role: "Can be cured back into a villager.", hostile: "Always hostile.", creep: 8, group: "Hostile" },
   { current: "Ender Dragon", proposed: "", concept: "Keep the Minecraft original unchanged.", role: "End fight. Dragon egg. Exit portal.", hostile: "Boss fight.", creep: 6, group: "Boss" },
   { current: "Wither", proposed: "", concept: "Keep the Minecraft name.", role: "Only source of the nether star. Beacons.", hostile: "Boss fight.", creep: 10, group: "Boss" },
 ];
 
-export const droppedNames = ["Bat", "Mooshroom", "Endermite", "Silverfish", "Creaking", "Zombie", "Husk", "Frostbite", "Zombie Horse", "Camel Husk", "Zombie Nautilus", "Zombified Piglin", "Zoglin", "Skeleton Horse", "Spider", "Cave Spider", "Skeleton", "Stray", "Bogged", "Parched", "Drowned", "Piglin Brute", "Elder Guardian"] as const;
+export const droppedNames = ["Bat", "Mooshroom", "Endermite", "Silverfish", "Creaking", "Zombie", "Zombie Villager", "Husk", "Frostbite", "Zombie Horse", "Camel Husk", "Zombie Nautilus", "Zombified Piglin", "Zoglin", "Skeleton Horse", "Spider", "Cave Spider", "Skeleton", "Stray", "Bogged", "Parched", "Drowned", "Piglin Brute", "Elder Guardian"] as const;
 
 export function isDropped(name: string): boolean {
   return (droppedNames as readonly string[]).includes(name);

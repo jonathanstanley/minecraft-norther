@@ -1,0 +1,6 @@
+id = "norther"
+name = "Norther"
+version = "0.2.1"
+api = "0.2"
+capabilities = ["registries"]
+description = "Removes dropped Norther mobs and keeps night hostiles rare."

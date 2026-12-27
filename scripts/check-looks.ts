@@ -150,10 +150,8 @@ const badNames = assets.filter((asset) => {
     next.includes("Crimson") ||
     next.includes("Warped") ||
     next.includes("Ancient") ||
-    next.includes("Monster Spawner") ||
     next.includes("Fungus") ||
     next.includes("Wart") ||
-    next.includes("Mushroom") ||
     next.includes("Hyphae") ||
     next.includes("Nylium") ||
     next.includes("Shroom")
@@ -189,7 +187,16 @@ if (!portal || portal.proposed !== "Norther Portal" || portal.lookChanged) {
   throw new Error("Norther Portal must keep the original look");
 }
 const spawner = assets.find((asset) => asset.current === "Monster Spawner");
-if (!spawner || spawner.proposed !== "Spawner") throw new Error("Monster Spawner must become Spawner");
+if (!spawner || spawner.lookChanged || (spawner.proposed && spawner.proposed !== "Monster Spawner")) {
+  throw new Error("Monster Spawner must keep the Minecraft name and look");
+}
+for (const name of ["Fire", "Lava", "Brown Mushroom", "Red Mushroom", "Bone Block", "Bedrock"]) {
+  const asset = assets.find((row) => row.current === name);
+  if (!asset) throw new Error(`${name} is missing`);
+  if (name !== "Fire" && name !== "Lava" && asset.lookChanged) {
+    throw new Error(`${name} is available before the Nether and must keep the original look`);
+  }
+}
 
 for (const name of [
   "Block of Quartz",
@@ -249,7 +256,10 @@ for (const name of samples) {
     name === "Obsidian" ||
     name === "Crying Obsidian" ||
     name === "Gravel" ||
-    name === "Magma Block"
+    name === "Magma Block" ||
+    name === "Bedrock" ||
+    name === "Bone Block" ||
+    name === "Monster Spawner"
   ) {
     if (after.sat !== before.sat || after.light !== before.light) throw new Error(`${name} look changed`);
     continue;
@@ -296,7 +306,7 @@ for (const name of samples) {
     if (after.sat < 0.22) throw new Error("Frost soil is too gray");
     if (after.gray > 0.35) throw new Error("Frost soil still looks like a gray overlay");
   }
-  if (["Bedrock", "Block of Netherite", "Netherite Ingot", "Netherite Scrap", "Lodestone", "Dried Ghast"].includes(name)) {
+  if (["Block of Netherite", "Netherite Ingot", "Netherite Scrap", "Lodestone", "Dried Ghast"].includes(name)) {
     if (after.b <= after.r) throw new Error(`${name} is not blue enough`);
     if (after.sat < 0.18) throw new Error(`${name} is too gray`);
   }
@@ -365,7 +375,6 @@ for (const name of samples) {
     if (!lavaN || lavaB / lavaN <= lavaR / lavaN) throw new Error("Guard hall lava is not frigid aqua");
     if (colors.size < 80) throw new Error("Guard hall lost the bastion grain");
   }
-  if (name === "Monster Spawner" && after.b <= after.r) throw new Error("Spawner cage is not cliff blue");
   if (name === "Netherrack") {
     const { width, height } = info;
     const seen = new Uint8Array(width * height);
@@ -405,14 +414,13 @@ for (const name of samples) {
     }
     if (!total || large / total < 0.92) throw new Error("Northerrack lost the square Minecraft texels");
   }
-  if (name === "Nether Bricks" || name === "Bone Block" || name === "Soul Soil") {
+  if (name === "Nether Bricks" || name === "Soul Soil") {
     const colors = new Set<string>();
     for (let i = 0; i < copy.length; i += 4) {
       if (copy[i + 3] < 16) continue;
       colors.add(`${copy[i]},${copy[i + 1]},${copy[i + 2]}`);
     }
     if (name === "Nether Bricks" && colors.size < 10) throw new Error("Norther bricks lost the brick grain");
-    if (name === "Bone Block" && colors.size < 8) throw new Error("Frost bone lost the bone grain");
     if (name === "Soul Soil" && colors.size < 16) throw new Error("Frost soil lost the soil grain");
   }
   if (name === "Warped Nylium") {
@@ -479,11 +487,6 @@ for (const name of samples) {
     if (after.g <= after.r) throw new Error("Glow Ice is missing aurora cyan");
     if (after.light < 0.62) throw new Error("Glow Ice is not bright enough");
     if (after.hue < 170 || after.hue > 205) throw new Error("Glow Ice missed the aurora ice band");
-  }
-  if (name === "Bone Block") {
-    if (after.b <= after.r) throw new Error("Frost bone is not blue");
-    if (after.light < 0.68) throw new Error("Frost bone is not pale ice");
-    if (bands.midY - bands.darkY < 8) throw new Error("Frost bone lost the bone grain");
   }
   if (name === "Huge Crimson Fungus" && after.g <= after.r) {
     throw new Error("Huge Dusted Fir canopy is not evergreen");
@@ -661,9 +664,10 @@ async function paintWorld(file: string, palette: LookPalette, asset: string) {
   if (bricks.stats.b <= bricks.stats.r) throw new Error("World Norther bricks are not blue");
   if (bricks.stats.light < 0.62 || bricks.stats.light > 0.86) throw new Error("World Norther bricks missed the castle ice");
 
-  const lava = await paintWorld("lava_still.png", "frigid", "Lava");
-  if (lava.stats.hue < 198 || lava.stats.hue > 210) throw new Error("World frigid water missed the lake aqua");
-  if (lava.stats.g <= lava.stats.r + 28) throw new Error("World frigid water is missing aqua");
+  const lava = await paintWorld("lava_still.png", "keep", "Lava");
+  if (lava.stats.r <= lava.stats.b) throw new Error("World Overworld lava must stay lava");
+  const fire = await paintWorld("fire_0.png", "keep", "Fire");
+  if (fire.stats.r <= fire.stats.b) throw new Error("World Overworld fire must stay fire");
 
   const nylium = await paintWorld("crimson_nylium.png", "sparkle", "Crimson Nylium");
   if (nylium.stats.g <= nylium.stats.r || nylium.stats.hue < 90 || nylium.stats.hue > 160) {
@@ -705,9 +709,10 @@ async function paintWorld(file: string, palette: LookPalette, asset: string) {
   if (glow.stats.g <= glow.stats.r) throw new Error("World Glow Ice is missing aurora cyan");
   if (glow.stats.light < 0.62) throw new Error("World Glow Ice is not bright enough");
 
-  const bone = await paintWorld("bone_block_side.png", "frost", "Bone Block");
-  if (bone.stats.b <= bone.stats.r) throw new Error("World Frost Bone is not blue");
-  if (bone.stats.light < 0.68) throw new Error("World Frost Bone is not pale ice");
+  const bone = await paintWorld("bone_block_side.png", "keep", "Bone Block");
+  if (!bone.after.every((value, index) => value === bone.before[index])) {
+    throw new Error("World bone block must keep the Minecraft look");
+  }
 
   const sand = await paintWorld("soul_sand.png", "soul", "Soul Sand");
   if (sand.stats.b <= sand.stats.r) throw new Error("World Frost Sand is not cool");

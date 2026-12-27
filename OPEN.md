@@ -5,7 +5,6 @@
 - If skeletons are dropped, where do music discs come from?
 - Hostile mobs still need names that can fight. Friendly names such as elf or kid should not attack.
 - Should item names such as blaze rod change on screen?
-- Should Overworld lava stay as lava?
 - How should the remaining death messages be softened, beyond the lines already rewritten?
 - Treehouse village and hollow giant were liked or interesting, but the plan also says no structure generator. Which one wins?
 - If drowned are dropped, should tridents get another source?
@@ -66,7 +65,9 @@
 - Weeping vines hang from the ceiling and become Holly. Same climb.
 - Nether always becomes Norther. Nether Wart becomes Norther Sparkle Berry. Nether Wart Block becomes Norther Sparkle Block. Warped Wart Block becomes Frost Leaves.
 - Real-world blocks keep the Minecraft look: quartz, basalt, obsidian, crying obsidian, gravel, and magma. Red Nether Bricks become Deep Norther Bricks. Frost items take the pale ice color.
-- Brown Mushroom becomes Cocoa Bloom. Red Mushroom becomes Berry Bloom. Mushroom Stew becomes Bloom Stew.
+- Items that originate in the Nether should be changed. Items available before the Nether keep the Minecraft name and look.
+- Overworld fire stays fire. Overworld lava stays lava. In the Norther, generated lava becomes frigid water. A blue Norther fire is catalog-only, because a vanilla pack cannot swap fire by dimension.
+- Brown Mushroom, Red Mushroom, Bone Block, Bedrock, and Monster Spawner keep the Minecraft name and look.
 - Other animals are grouped as Tamable, Sea, and Wild.
 - Nautilus, Zombie Nautilus, and Guardian belong to Sea. Elder Guardian is dropped.
 - Ghast, Happy Ghast, Iron Golem, Snow Golem, and Copper Golem belong to Unrelated.

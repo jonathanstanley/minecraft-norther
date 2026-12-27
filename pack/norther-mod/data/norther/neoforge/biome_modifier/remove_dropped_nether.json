@@ -1,0 +1,30 @@
+{
+  "type": "neoforge:remove_spawns",
+  "biomes": "#minecraft:is_nether",
+  "entity_types": [
+    "minecraft:bat",
+    "minecraft:mooshroom",
+    "minecraft:endermite",
+    "minecraft:silverfish",
+    "minecraft:creaking",
+    "minecraft:zombie",
+    "minecraft:zombie_villager",
+    "minecraft:husk",
+    "minecraft:frostbite",
+    "minecraft:zombie_horse",
+    "minecraft:camel_husk",
+    "minecraft:zombie_nautilus",
+    "minecraft:zombified_piglin",
+    "minecraft:zoglin",
+    "minecraft:skeleton_horse",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:bogged",
+    "minecraft:parched",
+    "minecraft:drowned",
+    "minecraft:piglin_brute",
+    "minecraft:elder_guardian"
+  ]
+}

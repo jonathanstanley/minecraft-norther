@@ -22,7 +22,12 @@
     },
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
-        "spawn_costs": {},
+        "spawn_costs": {
+          "minecraft:creeper": {
+            "charge": 0.7,
+            "energy_budget": 0.12
+          }
+        },
         "spawns_by_category": {
           "creature": [
             {
@@ -75,7 +80,7 @@
   "carvers": "minecraft:nether_cave",
   "downfall": 0,
   "effects": {
-    "water_color": "#3f76e4"
+    "water_color": "#4aa8c8"
   },
   "features": [
     [],

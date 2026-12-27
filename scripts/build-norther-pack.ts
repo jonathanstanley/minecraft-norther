@@ -61,6 +61,7 @@ function buildLang() {
 
   for (const asset of assets) {
     if (!assetRenamed(asset) && asset.proposed !== "The Norther") continue;
+    if (asset.kind === "Feature" || asset.kind === "Biome" || asset.kind === "Structure" || asset.kind === "Place") continue;
     const preview = vanillaPreviewForAsset(asset.current);
     const proposed = asset.proposed || netherToNorther(asset.current);
     if (!preview) continue;
@@ -131,10 +132,35 @@ function buildDatapack() {
     if (!name.endsWith(".json")) continue;
     const json = JSON.parse(readFileSync(join(biomeDir, name), "utf8"));
     const next = stripDropped(json) as Record<string, unknown>;
+    const natural = ((next.attributes ?? {}) as Record<string, unknown>)["minecraft:gameplay/natural_mob_spawns"] as
+      | { argument?: { spawn_costs?: Record<string, unknown>; spawns_by_category?: Record<string, { type: string; weight: number; count: unknown }[]> } }
+      | undefined;
+    const monsters = natural?.argument?.spawns_by_category?.monster;
+    if (monsters) {
+      for (const spawn of monsters) {
+        if (spawn.type === "minecraft:creeper") {
+          spawn.weight = 6;
+          spawn.count = 1;
+        }
+        if (spawn.type === "minecraft:slime") {
+          spawn.weight = 18;
+          spawn.count = 2;
+        }
+      }
+      if (natural?.argument) {
+        natural.argument.spawn_costs = {
+          ...(natural.argument.spawn_costs ?? {}),
+          "minecraft:creeper": { charge: 0.7, energy_budget: 0.12 },
+        };
+      }
+    }
     if (name === "nether_wastes.json" || name === "soul_sand_valley.json" || name === "crimson_forest.json" || name === "warped_forest.json" || name === "basalt_deltas.json") {
       const attributes = (next.attributes ?? {}) as Record<string, unknown>;
       attributes["minecraft:visual/fog_color"] = name === "basalt_deltas.json" ? "#1d2839" : "#325682";
       next.attributes = attributes;
+      const effects = (next.effects ?? {}) as Record<string, unknown>;
+      effects.water_color = "#4aa8c8";
+      next.effects = effects;
     }
     writeJson(`${dataRoot}/data/minecraft/worldgen/biome/${name}`, next);
     biomes += 1;
@@ -171,7 +197,56 @@ function buildDatapack() {
   });
   writeJson(`${dataRoot}/data/minecraft/loot_table/entities/chicken.json`, chicken);
 
+  writeNortherWater();
+
   return biomes;
+}
+
+function replaceGeneratedLava(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(replaceGeneratedLava);
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+      if ((key === "id" || key === "result_state" || key === "contents" || key === "blocks" || key === "default_fluid") && child === "minecraft:lava") {
+        out[key] = "minecraft:water";
+      } else {
+        out[key] = replaceGeneratedLava(child);
+      }
+    }
+    return out;
+  }
+  return value;
+}
+
+function writeNortherWater() {
+  const nether = JSON.parse(readFileSync(`${vanillaData}/dimension_type/the_nether.json`, "utf8")) as {
+    attributes: Record<string, unknown>;
+  };
+  nether.attributes["minecraft:gameplay/water_evaporates"] = false;
+  writeJson(`${dataRoot}/data/minecraft/dimension_type/the_nether.json`, nether);
+
+  writeJson(
+    `${dataRoot}/data/minecraft/worldgen/noise_settings/nether.json`,
+    replaceGeneratedLava(JSON.parse(readFileSync(`${vanillaData}/worldgen/noise_settings/nether.json`, "utf8"))),
+  );
+  writeJson(
+    `${dataRoot}/data/minecraft/worldgen/material_rule/nether.json`,
+    replaceGeneratedLava(JSON.parse(readFileSync(`${vanillaData}/worldgen/material_rule/nether.json`, "utf8"))),
+  );
+
+  for (const name of [
+    "delta.json",
+    "spring_lava_nether.json",
+    "spring_nether_open.json",
+    "spring_nether_closed.json",
+    "small_basalt_columns.json",
+    "large_basalt_columns.json",
+  ]) {
+    writeJson(
+      `${dataRoot}/data/minecraft/worldgen/feature/${name}`,
+      replaceGeneratedLava(JSON.parse(readFileSync(`${vanillaData}/worldgen/feature/${name}`, "utf8"))),
+    );
+  }
 }
 
 rmSync(resourceRoot, { recursive: true, force: true });
@@ -195,6 +270,11 @@ writeJson(`${dataRoot}/pack.mcmeta`, {
 });
 
 const textures = copyTree(`${proposedRoot}/assets`, `${resourceRoot}/assets`);
+const mobLooks = Bun.spawnSync(["bun", `${root}/scripts/make-norther-mob-assets.ts`], {
+  stdout: "inherit",
+  stderr: "inherit",
+});
+if (mobLooks.exitCode !== 0) throw new Error("make-norther-mob-assets failed");
 const langCount = buildLang();
 const biomeCount = buildDatapack();
 const lookCount = assets.filter(hasNewLook).length;

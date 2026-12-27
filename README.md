@@ -20,5 +20,7 @@ The mob list is an Astro site:
 - [mobs.md](mobs.md)
 - [scope.md](scope.md)
 - [OPEN.md](OPEN.md)
+- [AGENTS.md](AGENTS.md)
 - [language/looks.md](language/looks.md)
 - [language/names.md](language/names.md)
+- Nether-origin assets change. Overworld-available assets stay vanilla. Overworld fire and lava stay vanilla. Norther generated lava becomes frigid water.
