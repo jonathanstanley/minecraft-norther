@@ -65,10 +65,6 @@ const voices: Record<string, Record<string, Cue>> = {
     ...guards, ambient: play(["windup", "click"], 0.78), step: play("tick", 0.8),
   },
   blaze: { ambient: ["puff", "crunch"], burn: "crunch", shoot: "gust", hurt: "whisk", death: "flutter" },
-  magma_cube: {
-    jump: "whisk", squish: "crunch", squish_small: play("crunch", 1.4),
-    hurt: "click", hurt_small: "tick", death: "flutter", death_small: "crunch",
-  },
   phantom: {
     ambient: play(["bird", "call"], 1.15, 0.72), hurt: "call", death: "drop",
     bite: "click", flap: "flutter", swoop: "gust",
@@ -79,12 +75,6 @@ const voices: Record<string, Record<string, Cue>> = {
   },
   evoker_fangs: { attack: "click" },
   witch: { ...raider, ambient: ["hum", "keys"], celebrate: "ding" },
-  vindicator: { ...raider, ambient: play(["huff", "mutter"], 0.85), celebrate: "hoot" },
-  ravager: {
-    ...animal, ambient: play(["low", "grunt"], 0.8), attack: "huff", celebrate: "hoot",
-    roar: play("call", 0.7), stunned: "drop",
-  },
-  guardian: { ...splashes, ambient_land: "plop", hurt_land: "pop", death_land: "splat" },
   ghast: { ambient: ["hoot", "hum"], hurt: "puff", death: "drop", scream: "rise", warn: "whisk" },
 };
 

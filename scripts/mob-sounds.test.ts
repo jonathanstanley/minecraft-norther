@@ -5,7 +5,10 @@ import { soundingMobs, soundsForMob } from "../src/lib/mob-sounds";
 import sounds from "../pack/norther-resource/assets/minecraft/sounds.json";
 
 test("original voices stay out of the replacement catalog", () => {
-  const unchanged = ["creeper", "enderman", "shulker", "parrot", "vex", "hoglin", "wither", "warden", "slime", "pillager", "breeze"];
+  const unchanged = [
+    "creeper", "enderman", "shulker", "parrot", "vex", "hoglin", "wither",
+    "warden", "slime", "pillager", "breeze", "ravager", "vindicator", "magma_cube", "guardian",
+  ];
   for (const [key, event] of Object.entries(sounds)) {
     const [kind, id] = key.split(".");
     if (kind !== "entity" || !unchanged.includes(id)) continue;
@@ -14,8 +17,7 @@ test("original voices stay out of the replacement catalog", () => {
     for (const clip of event.sounds) expect(clip.name).not.toStartWith("norther/");
   }
   expect(soundingMobs.map(mob => mob.current).sort()).toEqual([
-    "Blaze", "Evoker", "Ghast", "Guardian", "Magma Cube", "Phantom", "Piglin", "Ravager",
-    "Vindicator", "Witch", "Wither Skeleton", "Zombie Villager",
+    "Blaze", "Evoker", "Ghast", "Phantom", "Piglin", "Witch", "Wither Skeleton", "Zombie Villager",
   ]);
 });
 
@@ -40,17 +42,26 @@ test("zombie sounds replace the full sound pool except parrot imitations", () =>
 test("the catalog plays the same clips as the resource pack", () => {
   const src = join(import.meta.dir, "../src/audio/mobs");
   const pack = join(import.meta.dir, "../pack/norther-resource/assets/minecraft/sounds/norther");
-  const names = new Set<string>();
+  const catalogNames = new Set<string>();
   for (const mob of soundingMobs) {
     for (const clip of soundsForMob(mob.current)) {
       expect(clip.pitch).toBeGreaterThan(0);
       expect(clip.volume).toBeGreaterThan(0);
       expect(clip.volume).toBeLessThanOrEqual(1);
-      names.add(clip.name + ".ogg");
+      catalogNames.add(clip.name + ".ogg");
     }
   }
-  expect([...names].sort()).toEqual(readdirSync(src).filter(name => name.endsWith(".ogg")).sort());
-  for (const name of names) {
+  const packNames = new Set<string>();
+  for (const event of Object.values(sounds)) {
+    for (const clip of event.sounds) {
+      if (clip.name.startsWith("norther/")) packNames.add(clip.name.slice("norther/".length) + ".ogg");
+    }
+  }
+  expect(catalogNames.size).toBeGreaterThan(0);
+  for (const name of catalogNames) expect(packNames.has(name)).toBe(true);
+  expect([...packNames].sort()).toEqual(readdirSync(src).filter(name => name.endsWith(".ogg")).sort());
+  expect([...packNames].sort()).toEqual(readdirSync(pack).filter(name => name.endsWith(".ogg")).sort());
+  for (const name of packNames) {
     expect(readFileSync(join(src, name)).equals(readFileSync(join(pack, name)))).toBe(true);
   }
 });

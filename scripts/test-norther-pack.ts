@@ -294,7 +294,10 @@ function checkMobSounds() {
   const patient = "entity.zombie_villager.";
   const required = new Set(["ambient", "hurt", "death", "step", "cure", "converted"].map(action => patient + action));
   required.add("block.note_block.imitate.zombie");
-  const unchanged = new Set(["creeper", "enderman", "shulker", "vex", "hoglin", "wither", "warden", "slime", "pillager", "breeze"]);
+  const unchanged = new Set([
+    "creeper", "enderman", "shulker", "vex", "hoglin", "wither", "warden",
+    "slime", "pillager", "breeze", "ravager", "vindicator", "magma_cube", "guardian",
+  ]);
   for (const mob of mobs.filter(m => m.group === "Hostile" && !(droppedNames as readonly string[]).includes(m.current))) {
     const id = vanillaPreviewForMob(mob.current)?.vanillaId.replace(/^minecraft:/, "");
     if (id && unchanged.has(id)) continue;
