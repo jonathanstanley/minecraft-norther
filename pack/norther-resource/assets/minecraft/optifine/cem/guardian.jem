@@ -1,0 +1,234 @@
+{
+  "texture": "textures/entity/guardian/guardian.png",
+  "textureSize": [
+    64,
+    64
+  ],
+  "models": [
+    {
+      "part": "body",
+      "id": "body",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": [
+        {
+          "coordinates": [
+            -8,
+            0,
+            -8,
+            16,
+            16,
+            16
+          ],
+          "textureOffset": [
+            0,
+            0
+          ]
+        },
+        {
+          "coordinates": [
+            8,
+            6,
+            -4,
+            4,
+            3,
+            8
+          ],
+          "textureOffset": [
+            0,
+            32
+          ]
+        },
+        {
+          "coordinates": [
+            -12,
+            6,
+            -4,
+            4,
+            3,
+            8
+          ],
+          "textureOffset": [
+            0,
+            32
+          ]
+        },
+        {
+          "coordinates": [
+            -4,
+            16,
+            -4,
+            8,
+            2,
+            8
+          ],
+          "textureOffset": [
+            16,
+            40
+          ]
+        },
+        {
+          "coordinates": [
+            -2,
+            18,
+            -2,
+            4,
+            4,
+            4
+          ],
+          "textureOffset": [
+            28,
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "part": "eye",
+      "id": "eye",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine1",
+      "id": "spine1",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine2",
+      "id": "spine2",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine3",
+      "id": "spine3",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine4",
+      "id": "spine4",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine5",
+      "id": "spine5",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine6",
+      "id": "spine6",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine7",
+      "id": "spine7",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine8",
+      "id": "spine8",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine9",
+      "id": "spine9",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine10",
+      "id": "spine10",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine11",
+      "id": "spine11",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "spine12",
+      "id": "spine12",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    }
+  ]
+}

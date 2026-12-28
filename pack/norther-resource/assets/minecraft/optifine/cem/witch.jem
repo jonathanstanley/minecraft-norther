@@ -1,0 +1,71 @@
+{
+  "texture": "textures/entity/witch/witch.png",
+  "textureSize": [
+    64,
+    128
+  ],
+  "models": [
+    {
+      "part": "headwear",
+      "id": "headwear",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": [
+        {
+          "coordinates": [
+            -5,
+            33.5,
+            -5,
+            10,
+            1.5,
+            10
+          ],
+          "textureOffset": [
+            0,
+            64
+          ]
+        },
+        {
+          "coordinates": [
+            -3.8,
+            35,
+            -3.8,
+            7.6,
+            3.5,
+            7.6
+          ],
+          "textureOffset": [
+            0,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "part": "headwear2",
+      "id": "headwear2",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    },
+    {
+      "part": "mole",
+      "id": "mole",
+      "invertAxis": "xy",
+      "translate": [
+        0,
+        -24,
+        0
+      ],
+      "boxes": []
+    }
+  ]
+}
