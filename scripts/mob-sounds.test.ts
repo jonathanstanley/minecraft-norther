@@ -2,13 +2,24 @@ import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { soundingMobs, soundsForMob } from "../src/lib/mob-sounds";
-import { listedMobs } from "../src/data/mobs";
 import sounds from "../pack/norther-resource/assets/minecraft/sounds.json";
 
-test("every kept hostile mob has a player, including the Sick Villager", () => {
-  for (const mob of listedMobs().filter(mob => mob.group === "Hostile")) {
-    expect(soundingMobs).toContain(mob);
+test("original voices stay out of the replacement catalog", () => {
+  const unchanged = ["creeper", "enderman", "shulker", "parrot", "vex", "hoglin", "wither", "warden", "slime", "pillager", "breeze"];
+  for (const [key, event] of Object.entries(sounds)) {
+    const [kind, id] = key.split(".");
+    if (kind !== "entity" || !unchanged.includes(id)) continue;
+    expect(key).toStartWith("entity.parrot.imitate.");
+    expect(event.sounds.length).toBeGreaterThan(0);
+    for (const clip of event.sounds) expect(clip.name).not.toStartWith("norther/");
   }
+  expect(soundingMobs.map(mob => mob.current).sort()).toEqual([
+    "Blaze", "Evoker", "Ghast", "Guardian", "Magma Cube", "Phantom", "Piglin", "Ravager",
+    "Vindicator", "Witch", "Wither Skeleton", "Zombie Villager",
+  ]);
+});
+
+test("Sick Villager and Guard variants remain playable", () => {
   expect(soundingMobs.some(mob => mob.proposed === "Sick Villager")).toBe(true);
   const options = soundsForMob("Zombie Villager");
   expect(options.map(option => option.name)).toEqual(expect.arrayContaining(["cough", "weary", "remedy", "relief"]));
@@ -17,9 +28,9 @@ test("every kept hostile mob has a player, including the Sick Villager", () => {
   expect(soundsForMob("Villager")).toHaveLength(0);
 });
 
-test("zombie sounds replace the full sound pool, including imitations and shared events", () => {
+test("zombie sounds replace the full sound pool except parrot imitations", () => {
   for (const [key, event] of Object.entries(sounds)) {
-    if (!/zomb|husk|drowned|zoglin|frostbite|wither\.break_block/.test(key)) continue;
+    if (key.startsWith("entity.parrot.") || !/zomb|husk|drowned|zoglin|frostbite/.test(key)) continue;
     expect(event.replace).toBe(true);
     expect(event.sounds.length).toBeGreaterThan(0);
     for (const clip of event.sounds) expect(clip.name).toStartWith("norther/");

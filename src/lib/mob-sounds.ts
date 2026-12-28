@@ -5,8 +5,7 @@ import { vanillaPreviewForMob } from "../data/vanilla-preview";
 const labels: Record<string, string> = {
   ambient: "Idle", hurt: "Hurt", death: "Fall", step: "Step", cure: "Start cure", converted: "Recovered",
   converted_to_zombified: "Change", cast_spell: "Trick", prepare_wololo: "Prepare trick",
-  prepare_summon: "Call for help", prepare_attack: "Wind up", break_block: "Break block",
-  "imitate.zombie_villager": "Sick Villager",
+  prepare_summon: "Call for help", prepare_attack: "Wind up",
 };
 const variations: Record<string, string> = {
   cough: "Cough", sniff_cough: "Sniff & cough", muffled: "Soft cough", weary: "Tired hum",
@@ -14,7 +13,7 @@ const variations: Record<string, string> = {
 };
 
 function title(key: string) {
-  const text = key.replace(/^imitate\./, "").replaceAll("_", " ");
+  const text = key.replaceAll("_", " ");
   return labels[key] ?? text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -27,6 +26,7 @@ export function soundsForMob(current: string, hostile = false) {
     if (!key.startsWith(prefix)) continue;
     const action = key.slice(prefix.length);
     for (const [index, clip] of event.sounds.entries()) {
+      if (!clip.name.startsWith("norther/")) continue;
       const name = clip.name.replace(/^norther\//, "");
       const take = event.sounds.length > 1 ? ` ${index + 1}` : "";
       const label = (id === "zombie_villager" && variations[name]) || title(action) + take;

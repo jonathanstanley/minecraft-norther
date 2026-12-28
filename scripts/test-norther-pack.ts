@@ -3,7 +3,6 @@ import { join } from "path";
 import sharp from "sharp";
 import { droppedNames, mobs } from "../src/data/mobs";
 import { vanillaPreviewForMob } from "../src/data/vanilla-preview";
-import { resolveVanillaClientRoot } from "./norther-atmosphere";
 
 const root = "/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536";
 const resourceRoot = `${root}/pack/norther-resource`;
@@ -294,25 +293,49 @@ function checkMobSounds() {
   const lang = JSON.parse(unzipText(resourceZip, `${prefix}/lang/en_us.json`));
   const patient = "entity.zombie_villager.";
   const required = new Set(["ambient", "hurt", "death", "step", "cure", "converted"].map(action => patient + action));
-  required.add("entity.parrot.imitate.zombie_villager");
   required.add("block.note_block.imitate.zombie");
-  required.add("entity.wither.break_block");
+  const unchanged = new Set(["creeper", "enderman", "shulker", "vex", "hoglin", "wither", "warden", "slime", "pillager", "breeze"]);
   for (const mob of mobs.filter(m => m.group === "Hostile" && !(droppedNames as readonly string[]).includes(m.current))) {
     const id = vanillaPreviewForMob(mob.current)?.vanillaId.replace(/^minecraft:/, "");
+    if (id && unchanged.has(id)) continue;
     for (const action of ["hurt", "death"]) required.add(`entity.${id}.${action}`);
   }
-  // Include indirect references (e.g. woodbreak) whenever the local client catalog is available.
-  const catalog = join(resolveVanillaClientRoot(), prefix, "sounds.json");
-  if (existsSync(catalog)) {
-    for (const [key, row] of Object.entries(readJson(catalog))) {
-      if (/zomb|husk|zoglin|frostbite|drowned/.test(key + JSON.stringify(row))) required.add(key);
+  // Check the event owner, since the Wither and parrots can use zombie assets.
+  const versions = join(process.env.HOME ?? "", "Library/Application Support/horizon-launcher/versions");
+  const catalog = existsSync(versions) && readdirSync(versions).sort().reverse()
+    .map(version => join(versions, version, ".local/horizon-client/26.4.1", prefix, "sounds.json"))
+    .find(path => existsSync(path));
+  if (catalog) {
+    const vanilla = readJson(catalog);
+    const imitations = [];
+    for (const key of Object.keys(vanilla)) {
+      if (key.startsWith("entity.parrot.imitate.")) {
+        const ref = vanilla[key].sounds[0];
+        if (ref.type !== "event" || !events[ref.name]) continue;
+        const original = vanilla[ref.name].sounds;
+        const actual = events[key]?.sounds;
+        if (actual?.length !== original.length || original.some((file: string | { name: string; pitch?: number; volume?: number }, i: number) => {
+          const clip = typeof file === "string" ? { name: file } : file;
+          return actual[i].name !== clip.name ||
+            actual[i].pitch !== (clip.pitch ?? 1) * (ref.pitch ?? 1) ||
+            actual[i].volume !== (clip.volume ?? 1) * (ref.volume ?? 1);
+        })) imitations.push(key);
+      } else if (!unchanged.has(key.split(".")[1]) && /zomb|husk|zoglin|frostbite|drowned/.test(key)) {
+        required.add(key);
+      }
     }
+    check("parrots imitate the original sound pools at vanilla pitch and volume", !imitations.length, imitations.join(","));
   }
   const missing = [...required].filter(key => !events[key]?.sounds?.length);
   check("hostile voices and zombie family have audible replacements", !missing.length, missing.join(",") || `${required.size} events`);
   const problems: string[] = [];
   const files = new Set<string>();
   for (const [key, row] of Object.entries(events) as [string, { replace: boolean; sounds: { name: string }[] }][]) {
+    if (unchanged.has(key.split(".")[1])) problems.push(key);
+    if (key.startsWith("entity.parrot.")) {
+      if (!row.sounds.length || row.sounds.some(sound => sound.name.startsWith("norther/"))) problems.push(key);
+      continue;
+    }
     if (!row.sounds.length) continue;
     if (row.replace !== true) problems.push(key);
     for (const sound of row.sounds) {

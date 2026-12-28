@@ -1,7 +1,8 @@
 import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-type VanillaSound = { subtitle?: string; sounds: (string | { name: string; attenuation_distance?: number })[] };
+type VanillaClip = { name: string; type?: string; pitch?: number; volume?: number; attenuation_distance?: number };
+type VanillaSound = { subtitle?: string; sounds: (string | VanillaClip)[] };
 type Clip = { name: string; pitch: number; volume: number; attenuation_distance?: number };
 type Cue = string | string[] | { names: string[]; pitch: number; volume: number };
 
@@ -63,27 +64,10 @@ const voices: Record<string, Record<string, Cue>> = {
   wither_skeleton: {
     ...guards, ambient: play(["windup", "click"], 0.78), step: play("tick", 0.8),
   },
-  hoglin: {
-    ...animal, angry: "huff", attack: "grunt", retreat: "low", converted_to_zombified: transformed,
-  },
-  // The Wither's block break references mob/zombie/woodbreak directly.
-  wither: { break_block: "crunch" },
-
-  // Change voices while retaining gameplay cues like the Creeper fuse and Warden heartbeat.
-  creeper: { hurt: "puff", death: "gust" },
   blaze: { ambient: ["puff", "crunch"], burn: "crunch", shoot: "gust", hurt: "whisk", death: "flutter" },
-  breeze: {
-    idle_air: play("gust", 1.28), idle_ground: play("puff", 1.25),
-    inhale: "whisk", hurt: "puff", death: "drop",
-  },
   magma_cube: {
     jump: "whisk", squish: "crunch", squish_small: play("crunch", 1.4),
     hurt: "click", hurt_small: "tick", death: "flutter", death_small: "crunch",
-  },
-  slime: {
-    attack: "splat", jump: "plop", jump_small: play("plop", 1.5), squish: "pop",
-    squish_small: play("pop", 1.4), hurt: "splat", hurt_small: "plop",
-    death: "bubble", death_small: "pop",
   },
   phantom: {
     ambient: play(["bird", "call"], 1.15, 0.72), hurt: "call", death: "drop",
@@ -95,22 +79,13 @@ const voices: Record<string, Record<string, Cue>> = {
   },
   evoker_fangs: { attack: "click" },
   witch: { ...raider, ambient: ["hum", "keys"], celebrate: "ding" },
-  pillager: raider,
   vindicator: { ...raider, ambient: play(["huff", "mutter"], 0.85), celebrate: "hoot" },
   ravager: {
     ...animal, ambient: play(["low", "grunt"], 0.8), attack: "huff", celebrate: "hoot",
     roar: play("call", 0.7), stunned: "drop",
   },
-  shulker: { ambient: ["click", "pop"], hurt: "plop", hurt_closed: "tick", death: "unwind" },
-  vex: { ambient: play("squeak", 0.78, 0.6), charge: "rise", death: "drop", hurt: "pop" },
-  warden: {
-    ambient: play("hoot", 0.75), agitated: "ratchet", angry: "windup", roar: play("rise", 0.55),
-    hurt: "thump", death: play("drop", 0.65), listening: "tick", listening_angry: "click",
-    nearby_close: "tick", nearby_closer: "click", nearby_closest: "windup", sniff: "puff",
-  },
   guardian: { ...splashes, ambient_land: "plop", hurt_land: "pop", death_land: "splat" },
   ghast: { ambient: ["hoot", "hum"], hurt: "puff", death: "drop", scream: "rise", warn: "whisk" },
-  enderman: { ambient: ["hoot", "hum"], scream: "rise", stare: "windup", hurt: "huff", death: "drop" },
 };
 
 export function mobSounds(vanilla: Record<string, VanillaSound>, dropped: string[], out: string) {
@@ -130,19 +105,28 @@ export function mobSounds(vanilla: Record<string, VanillaSound>, dropped: string
     };
   }
   for (const key of Object.keys(vanilla)) {
+    if (key.startsWith("entity.parrot.")) continue;
     if (key.split(".").some(id => dropped.includes(id))) result[key] = { replace: true, sounds: [] };
   }
   for (const [id, cues] of Object.entries(voices)) {
     for (const [action, cue] of Object.entries(cues)) replace(`entity.${id}.${action}`, cue);
   }
-  // Some imitations use raw sound files instead of following the mob event.
-  for (const id of ["zombie", "zombie_villager", "husk", "frostbite", "drowned"]) {
-    replace(`entity.parrot.imitate.${id}`, play(["muffled", "sniff_cough"], 1.45, 0.6));
+  // A parrot follows the imitated event, including pack replacements and mutes.
+  // Only for affected imitations, bind the original files with vanilla's pitch and gain.
+  for (const [key, event] of Object.entries(vanilla)) {
+    if (!key.startsWith("entity.parrot.imitate.")) continue;
+    const ref = event.sounds[0];
+    if (typeof ref !== "object" || ref.type !== "event" || !result[ref.name]) continue;
+    const sounds = vanilla[ref.name].sounds.map(entry => {
+      const file = typeof entry === "string" ? { name: entry } : entry;
+      return {
+        ...file,
+        pitch: (ref.pitch ?? 1) * (file.pitch ?? 1),
+        volume: (ref.volume ?? 1) * (file.volume ?? 1),
+      };
+    });
+    result[key] = { replace: true, subtitle: event.subtitle, sounds };
   }
-  for (const id of ["zombie_horse", "camel_husk", "zoglin"]) {
-    replace(`entity.parrot.imitate.${id}`, play("grunt", 1.5, 0.6));
-  }
-  replace("entity.parrot.imitate.zombie_nautilus", play("pop", 1.4, 0.6));
   replace("block.note_block.imitate.zombie", "sniff_cough");
 
   mkdirSync(join(out, "sounds/norther"), { recursive: true });
