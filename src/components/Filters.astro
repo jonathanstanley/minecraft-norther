@@ -1,5 +1,6 @@
 ---
 import { listedMobs, mobsForGroup, relationLabels, relationsFor } from "../data/mobs";
+import { soundingMobs } from "../lib/mob-sounds";
 
 interface Props {
   current: string;
@@ -14,6 +15,7 @@ const base = import.meta.env.BASE_URL.endsWith("/")
 const links = [
   ["all", "All", base, listedMobs().length],
   ["changed", "Changed", `${base}group/changed/`, mobsForGroup("changed").length],
+  ["sounds", "Sounds", `${base}group/sounds/`, soundingMobs.length],
   ["passive", "Passive", `${base}group/passive/`, mobsForGroup("passive").length],
   ["neutral", "Neutral", `${base}group/neutral/`, mobsForGroup("neutral").length],
   ["hostile", "Hostile", `${base}group/hostile/`, mobsForGroup("hostile").length],

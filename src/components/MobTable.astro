@@ -1,5 +1,6 @@
 ---
 import ShownCount from "./ShownCount.astro";
+import MobSounds from "./MobSounds.astro";
 import {
   dropOf,
   hasNewLook,
@@ -165,7 +166,7 @@ function statesFor(card: Card) {
   return { parent, variant };
 }
 
-const hideAngryCards = hideAngryMobCards(group);
+const hideAngryCards = hideAngryMobCards(group) || group === "sounds";
 const parentCards = mobs.flatMap((mob) => {
   const main = mainCard(mob);
   if (extraAngryMobCards(group) || hideAngryCards) return [main];
@@ -206,6 +207,7 @@ const mobCount = countLabel(mobs.length, "mob");
           {card.note && card.note !== "Keep the Minecraft name." && card.note !== "Keep the Minecraft original unchanged." && (
             <p class="change-note">{card.note}</p>
           )}
+          {!card.dropped && <MobSounds current={card.dropName} name={next} hostile={!!card.parent} />}
           <p class="meta">
             {card.vanillaGroup !== card.group ? (
               <>

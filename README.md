@@ -8,6 +8,8 @@ The mob list is an Astro site:
 
 - Local: `bun install && bun run dev`
 - Catalog cards use the baked designed images in `public/assets/renamed/` and `public/mobs/renamed/`
+- Choose **Sounds** on the mob catalog to browse replacement voices and effects. Select a sound on a card and press Play. The same button stops playback.
+- Astro reads the event list from `pack/norther-resource/assets/minecraft/sounds.json` and serves the original clips in `src/audio/mobs/`. Run `bun test scripts/mob-sounds.test.ts` to check that the catalog and resource pack agree.
 - Pack rebuild: `bun run pack`
 - Horizon trial instance: `Norther`
 - Live: https://jonathanstanley.github.io/minecraft-norther/

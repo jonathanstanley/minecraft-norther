@@ -1,0 +1,112 @@
+---
+import { soundsForMob } from "../lib/mob-sounds";
+
+interface Props {
+  current: string;
+  name: string;
+  hostile: boolean;
+}
+
+const { current, name, hostile } = Astro.props;
+const clips = import.meta.glob<string>("../audio/mobs/*.ogg", { eager: true, query: "?url", import: "default" });
+const options = soundsForMob(current, hostile).map(sound => {
+  const url = clips[`../audio/mobs/${sound.name}.ogg`];
+  if (!url) throw new Error(`Missing audio for ${current}: ${sound.name}`);
+  return { ...sound, url };
+});
+---
+{options.length > 0 && (
+  <div class="mob-sounds" data-mob-sounds={name}>
+    <button type="button" aria-label={`Play ${name} sound`} title="Play sound">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="play" d="M4 2l10 6-10 6z" />
+        <path class="stop" d="M3 3h10v10H3z" />
+      </svg>
+    </button>
+    <select aria-label={`${name} sound`}>
+      {options.map(sound => (
+        <option value={sound.url} data-pitch={sound.pitch} data-volume={sound.volume}>{sound.label}</option>
+      ))}
+    </select>
+    <span role="status"></span>
+  </div>
+)}
+
+<style>
+  .mob-sounds {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: stretch;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  button, select {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font: 500 0.8rem/1.2 system-ui, sans-serif;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    height: 34px;
+    background: var(--chip);
+    border-radius: 8px 0 0 8px;
+  }
+  select { border-radius: 0 8px 8px 0; border-left: none; padding: 0 4px; min-width: 0; }
+  button:hover, button.playing { background: color-mix(in srgb, #3d8fd1 24%, var(--bg)); }
+  button:focus-visible, select:focus-visible { z-index: 1; }
+  button:not(.playing) .stop, button.playing .play { display: none; }
+  [role="status"] { grid-column: 1 / -1; font-size: 0.75rem; }
+</style>
+
+<script>
+  let active: { audio: HTMLAudioElement; reset: () => void } | undefined;
+
+  function stop() {
+    active?.audio.pause();
+    active?.reset();
+    active = undefined;
+  }
+  window.addEventListener("pagehide", stop);
+
+  document.querySelectorAll<HTMLElement>("[data-mob-sounds]").forEach(row => {
+    const button = row.querySelector("button")!;
+    const select = row.querySelector("select")!;
+    const status = row.querySelector('[role="status"]')!;
+    const update = (playing: boolean) => {
+      const verb = playing ? "Stop" : "Play";
+      button.classList.toggle("playing", playing);
+      button.title = `${verb} ${select.selectedOptions[0].text}`;
+      button.setAttribute("aria-label", `${verb} ${row.dataset.mobSounds} – ${select.selectedOptions[0].text}`);
+    };
+    update(false);
+    select.addEventListener("change", () => {
+      if (button.classList.contains("playing")) stop();
+      status.textContent = "";
+      update(false);
+    });
+    button.addEventListener("click", async () => {
+      const playing = button.classList.contains("playing");
+      stop();
+      if (playing) return;
+      const option = select.selectedOptions[0];
+      const audio = new Audio(option.value);
+      audio.preservesPitch = false;
+      audio.playbackRate = Number(option.dataset.pitch);
+      audio.volume = Number(option.dataset.volume);
+      active = { audio, reset: () => update(false) };
+      status.textContent = "";
+      update(true);
+      audio.onended = () => { if (active?.audio === audio) stop(); };
+      try {
+        await audio.play();
+      } catch {
+        if (active?.audio !== audio) return;
+        stop();
+        status.textContent = "Could not play this sound.";
+      }
+    });
+  });
+</script>

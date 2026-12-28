@@ -5,7 +5,14 @@
   },
   "block.note_block.imitate.zombie": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.ambient",
+    "sounds": [
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.bat.ambient": {
     "replace": true,
@@ -49,47 +56,149 @@
   },
   "entity.camel_husk.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.ambient",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/grunt",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.dash": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.dash",
+    "sounds": [
+      {
+        "name": "norther/gust",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.dash_ready": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.dash_ready",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.death",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.eat": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.eat",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.hurt",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.saddle": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.saddle",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.sit": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.sit",
+    "sounds": [
+      {
+        "name": "norther/thump",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.stand": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.camel_husk.stand",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.step": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/step1",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step2",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step3",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.camel_husk.step_sand": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/step1",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step2",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step3",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.creaking.activate": {
     "replace": true,
@@ -137,43 +246,148 @@
   },
   "entity.drowned.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.ambient",
+    "sounds": [
+      {
+        "name": "norther/cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/muffled",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/weary",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_hum",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.ambient_water": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.ambient_water",
+    "sounds": [
+      {
+        "name": "norther/bubble",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.converted_to_zombie": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.converted_to_zombie",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.death",
+    "sounds": [
+      {
+        "name": "norther/sigh",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.death_water": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.death",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.hurt",
+    "sounds": [
+      {
+        "name": "norther/wince",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.hurt_water": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.hurt",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.shoot": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.shoot",
+    "sounds": [
+      {
+        "name": "norther/whisk",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.step": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/step1",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step2",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step3",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.drowned.swim": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.drowned.swim",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.elder_guardian.ambient": {
     "replace": true,
@@ -225,47 +439,194 @@
   },
   "entity.frostbite.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.frostbite.ambient",
+    "sounds": [
+      {
+        "name": "norther/cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/muffled",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/weary",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_hum",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.frostbite.converted_to_zombie": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.frostbite.converted_to_zombie",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.frostbite.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.frostbite.death",
+    "sounds": [
+      {
+        "name": "norther/sigh",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.frostbite.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.frostbite.hurt",
+    "sounds": [
+      {
+        "name": "norther/wince",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.frostbite.step": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/step1",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step2",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step3",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.frostbite.throw": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.frostbite.throw",
+    "sounds": [
+      {
+        "name": "norther/whisk",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.husk.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.husk.ambient",
+    "sounds": [
+      {
+        "name": "norther/cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/muffled",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/weary",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_hum",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.husk.converted_to_zombie": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.husk.converted_to_zombie",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.husk.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.husk.death",
+    "sounds": [
+      {
+        "name": "norther/sigh",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.husk.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.husk.hurt",
+    "sounds": [
+      {
+        "name": "norther/wince",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.husk.step": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/step1",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step2",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step3",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.mooshroom.convert": {
     "replace": true,
@@ -309,7 +670,14 @@
   },
   "entity.parrot.imitate.camel_husk": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.parrot.imitate.camel_husk",
+    "sounds": [
+      {
+        "name": "norther/grunt",
+        "pitch": 1.5,
+        "volume": 0.6
+      }
+    ]
   },
   "entity.parrot.imitate.creaking": {
     "replace": true,
@@ -317,7 +685,19 @@
   },
   "entity.parrot.imitate.drowned": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.parrot.imitate.drowned",
+    "sounds": [
+      {
+        "name": "norther/muffled",
+        "pitch": 1.45,
+        "volume": 0.6
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1.45,
+        "volume": 0.6
+      }
+    ]
   },
   "entity.parrot.imitate.elder_guardian": {
     "replace": true,
@@ -329,11 +709,35 @@
   },
   "entity.parrot.imitate.frostbite": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.parrot.imitate.frostbite",
+    "sounds": [
+      {
+        "name": "norther/muffled",
+        "pitch": 1.45,
+        "volume": 0.6
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1.45,
+        "volume": 0.6
+      }
+    ]
   },
   "entity.parrot.imitate.husk": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.parrot.imitate.husk",
+    "sounds": [
+      {
+        "name": "norther/muffled",
+        "pitch": 1.45,
+        "volume": 0.6
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1.45,
+        "volume": 0.6
+      }
+    ]
   },
   "entity.parrot.imitate.parched": {
     "replace": true,
@@ -361,23 +765,52 @@
   },
   "entity.parrot.imitate.zoglin": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.parrot.imitate.zoglin",
+    "sounds": [
+      {
+        "name": "norther/grunt",
+        "pitch": 1.5,
+        "volume": 0.6
+      }
+    ]
   },
   "entity.parrot.imitate.zombie": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.parrot.imitate.zombie",
+    "sounds": [
+      {
+        "name": "norther/muffled",
+        "pitch": 1.45,
+        "volume": 0.6
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1.45,
+        "volume": 0.6
+      }
+    ]
   },
   "entity.parrot.imitate.zombie_horse": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.parrot.imitate.zombie_horse",
+    "sounds": [
+      {
+        "name": "norther/grunt",
+        "pitch": 1.5,
+        "volume": 0.6
+      }
+    ]
   },
   "entity.parrot.imitate.zombie_nautilus": {
     "replace": true,
-    "sounds": []
-  },
-  "entity.parrot.imitate.zombie_villager": {
-    "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.parrot.imitate.zombie_nautilus",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1.4,
+        "volume": 0.6
+      }
+    ]
   },
   "entity.piglin_brute.ambient": {
     "replace": true,
@@ -389,7 +822,14 @@
   },
   "entity.piglin_brute.converted_to_zombified": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.piglin_brute.converted_to_zombified",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.piglin_brute.death": {
     "replace": true,
@@ -509,182 +949,1993 @@
   },
   "entity.zoglin.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zoglin.ambient",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/grunt",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zoglin.angry": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zoglin.angry",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zoglin.attack": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zoglin.attack",
+    "sounds": [
+      {
+        "name": "norther/grunt",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zoglin.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zoglin.death",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zoglin.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zoglin.hurt",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zoglin.step": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/step1",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step2",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step3",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.ambient",
+    "sounds": [
+      {
+        "name": "norther/cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/muffled",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/weary",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_hum",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.attack_iron_door": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.block.generic.break",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.attack_wooden_door": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.attack_wooden_door",
+    "sounds": [
+      {
+        "name": "norther/thump",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.break_wooden_door": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.break_wooden_door",
+    "sounds": [
+      {
+        "name": "norther/unwind",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.converted_to_drowned": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.converted_to_drowned",
+    "sounds": [
+      {
+        "name": "norther/bubble",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.converted_to_frostbite": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.converted_to_frostbite",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.death",
+    "sounds": [
+      {
+        "name": "norther/sigh",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.destroy_egg": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.destroy_egg",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.hurt",
+    "sounds": [
+      {
+        "name": "norther/wince",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.infect": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie.infect",
+    "sounds": [
+      {
+        "name": "norther/cough",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie.step": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/step1",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step2",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step3",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_horse.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_horse.ambient",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/grunt",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_horse.angry": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_horse.angry",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_horse.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_horse.death",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_horse.eat": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_horse.eat",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_horse.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_horse.hurt",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.ambient",
+    "sounds": [
+      {
+        "name": "norther/bubble",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.ambient_land": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.ambient_land",
+    "sounds": [
+      {
+        "name": "norther/plop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.dash": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.dash",
+    "sounds": [
+      {
+        "name": "norther/bubble",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.dash_land": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.dash_land",
+    "sounds": [
+      {
+        "name": "norther/gust",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.dash_ready": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.dash_ready",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.dash_ready_land": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.dash_ready_land",
+    "sounds": [
+      {
+        "name": "norther/plop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.death",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.death_land": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.death_land",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.eat": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.eat",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.hurt",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.hurt_land": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.hurt_land",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.riding": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.riding",
+    "sounds": [
+      {
+        "name": "norther/bubble",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombie_nautilus.swim": {
     "replace": true,
-    "sounds": []
-  },
-  "entity.zombie_villager.ambient": {
-    "replace": true,
-    "sounds": []
-  },
-  "entity.zombie_villager.converted": {
-    "replace": true,
-    "sounds": []
-  },
-  "entity.zombie_villager.cure": {
-    "replace": true,
-    "sounds": []
-  },
-  "entity.zombie_villager.death": {
-    "replace": true,
-    "sounds": []
-  },
-  "entity.zombie_villager.hurt": {
-    "replace": true,
-    "sounds": []
-  },
-  "entity.zombie_villager.step": {
-    "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombie_nautilus.swim",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombified_piglin.ambient": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombified_piglin.ambient",
+    "sounds": [
+      {
+        "name": "norther/windup",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/ratchet",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombified_piglin.angry": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombified_piglin.angry",
+    "sounds": [
+      {
+        "name": "norther/ratchet",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombified_piglin.death": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombified_piglin.death",
+    "sounds": [
+      {
+        "name": "norther/unwind",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
   },
   "entity.zombified_piglin.hurt": {
     "replace": true,
-    "sounds": []
+    "subtitle": "subtitles.entity.zombified_piglin.hurt",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.zombie_villager.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.zombie_villager.ambient",
+    "sounds": [
+      {
+        "name": "norther/cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/muffled",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/weary",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/sniff_hum",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.zombie_villager.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.zombie_villager.hurt",
+    "sounds": [
+      {
+        "name": "norther/wince",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.zombie_villager.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.zombie_villager.death",
+    "sounds": [
+      {
+        "name": "norther/sigh",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.zombie_villager.step": {
+    "replace": true,
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/step1",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step2",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/step3",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.zombie_villager.cure": {
+    "replace": true,
+    "subtitle": "subtitles.entity.zombie_villager.cure",
+    "sounds": [
+      {
+        "name": "norther/remedy",
+        "pitch": 1.35,
+        "volume": 0.75
+      }
+    ]
+  },
+  "entity.zombie_villager.converted": {
+    "replace": true,
+    "subtitle": "subtitles.entity.zombie_villager.converted",
+    "sounds": [
+      {
+        "name": "norther/relief",
+        "pitch": 1,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.piglin.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.ambient",
+    "sounds": [
+      {
+        "name": "norther/windup",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/ratchet",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.hurt",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.death",
+    "sounds": [
+      {
+        "name": "norther/unwind",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.step": {
+    "replace": true,
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/tick",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.admiring_item": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.admiring_item",
+    "sounds": [
+      {
+        "name": "norther/chime",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.angry": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.angry",
+    "sounds": [
+      {
+        "name": "norther/ratchet",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.celebrate": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.celebrate",
+    "sounds": [
+      {
+        "name": "norther/ding",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.jealous": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.jealous",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.retreat": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.retreat",
+    "sounds": [
+      {
+        "name": "norther/unwind",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.piglin.converted_to_zombified": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.converted_to_zombified",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.wither_skeleton.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither_skeleton.ambient",
+    "sounds": [
+      {
+        "name": "norther/windup",
+        "pitch": 0.78,
+        "volume": 1
+      },
+      {
+        "name": "norther/click",
+        "pitch": 0.78,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.wither_skeleton.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither_skeleton.hurt",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.wither_skeleton.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither_skeleton.death",
+    "sounds": [
+      {
+        "name": "norther/unwind",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.wither_skeleton.step": {
+    "replace": true,
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "norther/tick",
+        "pitch": 0.8,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hoglin.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.ambient",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/grunt",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hoglin.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.hurt",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hoglin.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.death",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hoglin.angry": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.angry",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hoglin.attack": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.attack",
+    "sounds": [
+      {
+        "name": "norther/grunt",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hoglin.retreat": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.retreat",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hoglin.converted_to_zombified": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.converted_to_zombified",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.wither.break_block": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither.shoot",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.creeper.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.creeper.hurt",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.creeper.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.creeper.death",
+    "sounds": [
+      {
+        "name": "norther/gust",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.blaze.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.blaze.ambient",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.blaze.burn": {
+    "replace": true,
+    "subtitle": "subtitles.entity.blaze.burn",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.blaze.shoot": {
+    "replace": true,
+    "subtitle": "subtitles.entity.blaze.shoot",
+    "sounds": [
+      {
+        "name": "norther/gust",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.blaze.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.blaze.hurt",
+    "sounds": [
+      {
+        "name": "norther/whisk",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.blaze.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.blaze.death",
+    "sounds": [
+      {
+        "name": "norther/flutter",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.breeze.idle_air": {
+    "replace": true,
+    "subtitle": "subtitles.entity.breeze.idle_air",
+    "sounds": [
+      {
+        "name": "norther/gust",
+        "pitch": 1.28,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.breeze.idle_ground": {
+    "replace": true,
+    "subtitle": "subtitles.entity.breeze.idle_ground",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1.25,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.breeze.inhale": {
+    "replace": true,
+    "subtitle": "subtitles.entity.breeze.inhale",
+    "sounds": [
+      {
+        "name": "norther/whisk",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.breeze.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.breeze.hurt",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.breeze.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.breeze.death",
+    "sounds": [
+      {
+        "name": "norther/drop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.magma_cube.jump": {
+    "replace": true,
+    "subtitle": "subtitles.entity.magma_cube.squish",
+    "sounds": [
+      {
+        "name": "norther/whisk",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.magma_cube.squish": {
+    "replace": true,
+    "subtitle": "subtitles.entity.magma_cube.squish",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.magma_cube.squish_small": {
+    "replace": true,
+    "subtitle": "subtitles.entity.magma_cube.squish",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1.4,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.magma_cube.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.magma_cube.hurt",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.magma_cube.hurt_small": {
+    "replace": true,
+    "subtitle": "subtitles.entity.magma_cube.hurt",
+    "sounds": [
+      {
+        "name": "norther/tick",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.magma_cube.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.magma_cube.death",
+    "sounds": [
+      {
+        "name": "norther/flutter",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.magma_cube.death_small": {
+    "replace": true,
+    "subtitle": "subtitles.entity.magma_cube.death",
+    "sounds": [
+      {
+        "name": "norther/crunch",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.attack": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.attack",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.jump": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.squish",
+    "sounds": [
+      {
+        "name": "norther/plop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.jump_small": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.squish",
+    "sounds": [
+      {
+        "name": "norther/plop",
+        "pitch": 1.5,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.squish": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.squish",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.squish_small": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.squish",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1.4,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.hurt",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.hurt_small": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.hurt",
+    "sounds": [
+      {
+        "name": "norther/plop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.death",
+    "sounds": [
+      {
+        "name": "norther/bubble",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.slime.death_small": {
+    "replace": true,
+    "subtitle": "subtitles.entity.slime.death",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.phantom.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.phantom.ambient",
+    "sounds": [
+      {
+        "name": "norther/bird",
+        "pitch": 1.15,
+        "volume": 0.72
+      },
+      {
+        "name": "norther/call",
+        "pitch": 1.15,
+        "volume": 0.72
+      }
+    ]
+  },
+  "entity.phantom.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.phantom.hurt",
+    "sounds": [
+      {
+        "name": "norther/call",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.phantom.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.phantom.death",
+    "sounds": [
+      {
+        "name": "norther/drop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.phantom.bite": {
+    "replace": true,
+    "subtitle": "subtitles.entity.phantom.bite",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.phantom.flap": {
+    "replace": true,
+    "subtitle": "subtitles.entity.phantom.flap",
+    "sounds": [
+      {
+        "name": "norther/flutter",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.phantom.swoop": {
+    "replace": true,
+    "subtitle": "subtitles.entity.phantom.swoop",
+    "sounds": [
+      {
+        "name": "norther/gust",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker.ambient",
+    "sounds": [
+      {
+        "name": "norther/mutter",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/paper",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker.hurt",
+    "sounds": [
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker.death",
+    "sounds": [
+      {
+        "name": "norther/mutter",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker.celebrate": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker.celebrate",
+    "sounds": [
+      {
+        "name": "norther/happy",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker.cast_spell": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker.cast_spell",
+    "sounds": [
+      {
+        "name": "norther/thump",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker.prepare_attack": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker.prepare_attack",
+    "sounds": [
+      {
+        "name": "norther/keys",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker.prepare_summon": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker.prepare_summon",
+    "sounds": [
+      {
+        "name": "norther/paper",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker.prepare_wololo": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker.prepare_wololo",
+    "sounds": [
+      {
+        "name": "norther/question",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.evoker_fangs.attack": {
+    "replace": true,
+    "subtitle": "subtitles.entity.evoker_fangs.attack",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.witch.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.witch.ambient",
+    "sounds": [
+      {
+        "name": "norther/hum",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/keys",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.witch.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.witch.hurt",
+    "sounds": [
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.witch.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.witch.death",
+    "sounds": [
+      {
+        "name": "norther/mutter",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.witch.celebrate": {
+    "replace": true,
+    "subtitle": "subtitles.entity.witch.celebrate",
+    "sounds": [
+      {
+        "name": "norther/ding",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.pillager.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.pillager.ambient",
+    "sounds": [
+      {
+        "name": "norther/question",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.pillager.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.pillager.hurt",
+    "sounds": [
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.pillager.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.pillager.death",
+    "sounds": [
+      {
+        "name": "norther/mutter",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.pillager.celebrate": {
+    "replace": true,
+    "subtitle": "subtitles.entity.pillager.celebrate",
+    "sounds": [
+      {
+        "name": "norther/happy",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.vindicator.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.vindicator.ambient",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 0.85,
+        "volume": 1
+      },
+      {
+        "name": "norther/mutter",
+        "pitch": 0.85,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.vindicator.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.vindicator.hurt",
+    "sounds": [
+      {
+        "name": "norther/startled",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.vindicator.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.vindicator.death",
+    "sounds": [
+      {
+        "name": "norther/mutter",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.vindicator.celebrate": {
+    "replace": true,
+    "subtitle": "subtitles.entity.vindicator.celebrate",
+    "sounds": [
+      {
+        "name": "norther/hoot",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ravager.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ravager.ambient",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 0.8,
+        "volume": 1
+      },
+      {
+        "name": "norther/grunt",
+        "pitch": 0.8,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ravager.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ravager.hurt",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ravager.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ravager.death",
+    "sounds": [
+      {
+        "name": "norther/low",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ravager.attack": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ravager.attack",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ravager.celebrate": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ravager.celebrate",
+    "sounds": [
+      {
+        "name": "norther/hoot",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ravager.roar": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ravager.roar",
+    "sounds": [
+      {
+        "name": "norther/call",
+        "pitch": 0.7,
+        "volume": 1,
+        "attenuation_distance": 35
+      }
+    ]
+  },
+  "entity.ravager.stunned": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ravager.stunned",
+    "sounds": [
+      {
+        "name": "norther/drop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.shulker.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.shulker.ambient",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.shulker.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.shulker.hurt",
+    "sounds": [
+      {
+        "name": "norther/plop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.shulker.hurt_closed": {
+    "replace": true,
+    "subtitle": "subtitles.entity.shulker.hurt",
+    "sounds": [
+      {
+        "name": "norther/tick",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.shulker.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.shulker.death",
+    "sounds": [
+      {
+        "name": "norther/unwind",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.vex.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.vex.ambient",
+    "sounds": [
+      {
+        "name": "norther/squeak",
+        "pitch": 0.78,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.vex.charge": {
+    "replace": true,
+    "subtitle": "subtitles.entity.vex.charge",
+    "sounds": [
+      {
+        "name": "norther/rise",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.vex.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.vex.death",
+    "sounds": [
+      {
+        "name": "norther/drop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.vex.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.vex.hurt",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.ambient",
+    "sounds": [
+      {
+        "name": "norther/hoot",
+        "pitch": 0.75,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.agitated": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.agitated",
+    "sounds": [
+      {
+        "name": "norther/ratchet",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.angry": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.angry",
+    "sounds": [
+      {
+        "name": "norther/windup",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.roar": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.roar",
+    "sounds": [
+      {
+        "name": "norther/rise",
+        "pitch": 0.55,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.hurt",
+    "sounds": [
+      {
+        "name": "norther/thump",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.death",
+    "sounds": [
+      {
+        "name": "norther/drop",
+        "pitch": 0.65,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.listening": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.listening",
+    "sounds": [
+      {
+        "name": "norther/tick",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.listening_angry": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.listening_angry",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.nearby_close": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.nearby_close",
+    "sounds": [
+      {
+        "name": "norther/tick",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.nearby_closer": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.nearby_closer",
+    "sounds": [
+      {
+        "name": "norther/click",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.nearby_closest": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.nearby_closest",
+    "sounds": [
+      {
+        "name": "norther/windup",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.warden.sniff": {
+    "replace": true,
+    "subtitle": "subtitles.entity.warden.sniff",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.guardian.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.guardian.ambient",
+    "sounds": [
+      {
+        "name": "norther/bubble",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.guardian.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.guardian.hurt",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.guardian.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.guardian.death",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.guardian.ambient_land": {
+    "replace": true,
+    "subtitle": "subtitles.entity.guardian.ambient_land",
+    "sounds": [
+      {
+        "name": "norther/plop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.guardian.hurt_land": {
+    "replace": true,
+    "subtitle": "subtitles.entity.guardian.hurt",
+    "sounds": [
+      {
+        "name": "norther/pop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.guardian.death_land": {
+    "replace": true,
+    "subtitle": "subtitles.entity.guardian.death",
+    "sounds": [
+      {
+        "name": "norther/splat",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ghast.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ghast.ambient",
+    "sounds": [
+      {
+        "name": "norther/hoot",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/hum",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ghast.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ghast.hurt",
+    "sounds": [
+      {
+        "name": "norther/puff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ghast.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ghast.death",
+    "sounds": [
+      {
+        "name": "norther/drop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ghast.scream": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "norther/rise",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.ghast.warn": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ghast.shoot",
+    "sounds": [
+      {
+        "name": "norther/whisk",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.enderman.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.enderman.ambient",
+    "sounds": [
+      {
+        "name": "norther/hoot",
+        "pitch": 1,
+        "volume": 1
+      },
+      {
+        "name": "norther/hum",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.enderman.scream": {
+    "replace": true,
+    "subtitle": "subtitles.entity.enderman.scream",
+    "sounds": [
+      {
+        "name": "norther/rise",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.enderman.stare": {
+    "replace": true,
+    "subtitle": "subtitles.entity.enderman.stare",
+    "sounds": [
+      {
+        "name": "norther/windup",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.enderman.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.enderman.hurt",
+    "sounds": [
+      {
+        "name": "norther/huff",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.enderman.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.enderman.death",
+    "sounds": [
+      {
+        "name": "norther/drop",
+        "pitch": 1,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.parrot.imitate.zombie_villager": {
+    "replace": true,
+    "subtitle": "subtitles.entity.parrot.imitate.zombie_villager",
+    "sounds": [
+      {
+        "name": "norther/muffled",
+        "pitch": 1.45,
+        "volume": 0.6
+      },
+      {
+        "name": "norther/sniff_cough",
+        "pitch": 1.45,
+        "volume": 0.6
+      }
+    ]
   }
 }

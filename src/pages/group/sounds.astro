@@ -1,0 +1,13 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Filters from "../../components/Filters.astro";
+import MobTable from "../../components/MobTable.astro";
+import { soundingMobs } from "../../lib/mob-sounds";
+
+const list = [...soundingMobs].sort((a, b) => (a.proposed || a.current).localeCompare(b.proposed || b.current));
+---
+<Layout title="Mob sounds">
+  <h1>Mob sounds</h1>
+  <Filters current="sounds" />
+  <MobTable mobs={list} sort="proposed" group="sounds" />
+</Layout>
