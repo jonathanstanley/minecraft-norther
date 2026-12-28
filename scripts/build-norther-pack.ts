@@ -8,6 +8,7 @@ import { screens } from "../src/data/screens";
 import { subtitles } from "../src/data/subtitles";
 import { droppedNames, isRenamed as mobRenamed, mobs } from "../src/data/mobs";
 import { vanillaPreviewForAsset, vanillaPreviewForMob } from "../src/data/vanilla-preview";
+import { writeNortherTitle } from "./build-norther-title";
 
 const root = "/Users/work/.t3/scratch/2026-12-25-i-want-to-mod-my-d7867536";
 const vanillaLangPath =
@@ -270,6 +271,7 @@ writeJson(`${dataRoot}/pack.mcmeta`, {
 });
 
 const textures = copyTree(`${proposedRoot}/assets`, `${resourceRoot}/assets`);
+await writeNortherTitle(resourceRoot);
 const mobLooks = Bun.spawnSync(["bun", `${root}/scripts/make-norther-mob-assets.ts`], {
   stdout: "inherit",
   stderr: "inherit",

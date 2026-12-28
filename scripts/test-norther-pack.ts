@@ -656,6 +656,18 @@ if (!existsSync(resourceZip) || !existsSync(dataZip) || !existsSync(hmod)) {
   const hmodEntries = unzipList(hmod);
   check("built zips exist", true, "resource, data, hmod");
   check("resource zip has pack.mcmeta at root", resourceEntries.includes("pack.mcmeta"), resourceEntries.filter((name) => !name.includes("/")).join(","));
+  const title = "assets/minecraft/textures/gui/title";
+  const overrides = ["minecraft", "minceraft", "edition"].filter(name => resourceEntries.includes(`${title}/${name}.png`));
+  check("Horizon supplies the logo and Rust Edition label", !overrides.length, overrides.join(", ") || "original artwork");
+  const wrongFaces = [0, 1, 2, 3, 4, 5].filter(i => {
+    const face = `panorama_${i}.png`;
+    const entry = `${title}/background/${face}`;
+    return !resourceEntries.includes(entry) || !unzipBytes(resourceZip, entry).equals(readFileSync(join(root, "src/title", face)));
+  });
+  check("Norther panorama matches all six captured faces", !wrongFaces.length, wrongFaces.join(", ") || "all match");
+  const splashPath = "assets/minecraft/texts/splashes.txt";
+  const splash = resourceEntries.includes(splashPath) ? unzipText(resourceZip, splashPath).trim() : "";
+  check("title splash reads Norther Mod", splash === "Norther Mod", splash || "missing");
   check("resource zip has entity-models.json", resourceEntries.includes("entity-models.json"), resourceEntries.includes("entity-models.json") ? "present" : "missing");
   if (resourceEntries.includes("entity-models.json")) {
     const models = JSON.parse(unzipText(resourceZip, "entity-models.json")) as Record<string, ModelPart>;
